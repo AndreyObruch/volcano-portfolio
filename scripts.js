@@ -12,7 +12,8 @@
         stars: document.getElementById('pres-stars'),
         prompts: document.getElementById('pres-prompts'),
         footprint: document.getElementById('pres-footprint'),
-        twin: document.getElementById('pres-twin')
+        twin: document.getElementById('pres-twin'),
+        crm: document.getElementById('pres-crm')
     };
 
     function showToast(msg) {

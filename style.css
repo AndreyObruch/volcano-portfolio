@@ -197,6 +197,7 @@ a:focus-visible, button:focus-visible {
 .project-card.cover-prompts { background-image: url('img/prompts-bg.jpg'); }
 .project-card.cover-footprint { background-image: url('img/footprint-bg.jpg'); }
 .project-card.cover-twin { background-image: url('img/twin-bg.jpg'); }
+.project-card.cover-crm { background-image: url('img/crm-bg.jpg'); }
 .project-card.is-cover::before {
     content: "";
     position: absolute;
@@ -369,6 +370,30 @@ a:focus-visible, button:focus-visible {
     line-height: 1.55;
     color: #ffc9b8;
 }
+.perm-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.2rem 0;
+    font-size: 0.9rem;
+}
+.perm-table th, .perm-table td {
+    border: 1px solid rgba(240, 180, 41, 0.22);
+    padding: 0.55rem 0.8rem;
+    text-align: left;
+    color: #d6d6d6;
+    vertical-align: top;
+}
+.perm-table th {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    background: rgba(6, 26, 32, 0.55);
+}
+.perm-table td.yes { color: #7ef0b0; }
+.perm-table td.no { color: #8a8a8a; }
+.perm-table td.part { color: var(--gold-light); }
 .swatch-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
 .swatch {
     display: inline-flex;
@@ -395,6 +420,8 @@ a:focus-visible, button:focus-visible {
     .stat-grid { grid-template-columns: repeat(2, 1fr); }
     .modal-scroll { padding: 2rem 1.5rem 2.5rem; }
     .deck-head h3 { font-size: 1.8rem; }
+    .perm-table { font-size: 0.8rem; }
+    .perm-table th, .perm-table td { padding: 0.4rem 0.5rem; }
 }
 
 /* Footer */

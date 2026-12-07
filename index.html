@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=12">
+    <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
     <header class="header">
@@ -96,12 +96,12 @@
                     <p>Личный ИИ с памятью, рассудком и настроением в MAX: спросите — вспомнит, расскажите — сохранит.</p>
                     <span class="card-link">Подробнее →</span>
                 </article>
-                <article class="project-card"
-                         data-title="Проект 9"
-                         data-desc="Описание сути проекта."
-                         data-url="projects/project9.html">
-                    <h3>Проект 9</h3>
-                    <p>Описание сути проекта.</p>
+                <article class="project-card is-cover cover-crm"
+                         data-pres="crm"
+                         data-bg="img/crm-bg.jpg"
+                         data-mode="deck">
+                    <h3>Green Gold CRM</h3>
+                    <p>Задачи, чат и файлы в одном месте: статус, исполнители и переписка рядом с задачей.</p>
                     <span class="card-link">Подробнее →</span>
                 </article>
             </div>
@@ -1024,10 +1024,164 @@
         </div>
     </template>
 
+    <template id="pres-crm">
+        <div class="deck">
+            <header class="deck-head">
+                <span class="kicker">Проект 9 · CRM · рабочая система</span>
+                <h3>Green Gold CRM</h3>
+                <p class="deck-lead">Задачи, чат и файлы — в одном месте. Система для небольшой команды, где у каждой задачи есть статус, исполнители и своя переписка, а не разрозненные сообщения в мессенджерах.</p>
+                <div class="chip-row">
+                    <span class="chip">Node.js + Express</span>
+                    <span class="chip">PostgreSQL</span>
+                    <span class="chip">Amvera Cloud</span>
+                    <span class="chip">JWT-доступ</span>
+                    <span class="chip">2 роли</span>
+                    <span class="chip">Чат задачи</span>
+                </div>
+                <div class="deck-actions">
+                    <a class="btn-cta" href="https://green-gold-andrey-obruhc.msk1.amvera.tech" target="_blank" rel="noopener">Открыть проект →</a>
+                    <a class="btn-ghost" href="docs/crm-presentation.html" target="_blank" rel="noopener">Презентация</a>
+                </div>
+            </header>
+
+            <section class="slide">
+                <span class="kicker">01 · Задача</span>
+                <h4>Работа терялась между чатами и таблицами</h4>
+                <ul class="facts">
+                    <li>Поручения жили в мессенджерах: статус задачи нельзя было посмотреть одним взглядом</li>
+                    <li>Файлы к задаче приходили отдельными сообщениями и терялись при смене телефона</li>
+                    <li>Не было границы прав: исполнитель видел чужие задачи и мог править не своё</li>
+                    <li>История обсуждения не сохранялась там, где сама задача — контекст уходил вместе с перепиской</li>
+                </ul>
+                <p>«Задача должна жить в одном месте — статус, люди, файлы и разговор рядом.»</p>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">02 · Решение</span>
+                <h4>Три опоры системы</h4>
+                <ol class="flow">
+                    <li>Задачи со статусом: Новая → В работе → Готово; несколько исполнителей, поиск, фильтры, сохранённые виды, ручной порядок перетаскиванием, архив с восстановлением</li>
+                    <li>Чат внутри задачи: переписка привязана к задаче и хранится в базе; ответ собеседника появляется за 4 секунды; свои сообщения можно удалять, админ правит любые</li>
+                    <li>Файлы по правилам: до 3 файлов в сообщении, каждый до 10 МБ, девять разрешённых форматов; имя в UTF-8, скачивание по клику на вложение</li>
+                </ol>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">03 · Живое демо</span>
+                <h4>Попробуйте прямо здесь</h4>
+                <p>Мини-копия системы с настоящими правилами прав живёт в презентации: переключите роль — и увидите, как меняются доступные действия.</p>
+                <ul class="facts">
+                    <li>Три роли демо: Andrey (admin), Matvey (executor), Alesya (executor)</li>
+                    <li>Фильтры статусов, сортировки, «Все / Мои / Активные», создание задачи</li>
+                    <li>Чат задачи с отправкой и правами на удаление сообщений</li>
+                </ul>
+                <div class="deck-actions">
+                    <a class="btn-ghost" href="docs/crm-presentation.html#demo" target="_blank" rel="noopener">Живое демо в презентации</a>
+                </div>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">04 · Роли и права</span>
+                <h4>Две роли, ясная граница</h4>
+                <table class="perm-table">
+                    <thead>
+                        <tr><th>Действие</th><th>admin</th><th>executor</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Создание задач и назначение исполнителей</td><td class="yes">да</td><td class="no">нет</td></tr>
+                        <tr><td>Видит все задачи</td><td class="yes">да</td><td class="part">только свои</td></tr>
+                        <tr><td>Смена статуса задачи</td><td class="yes">да</td><td class="part">да, у своих</td></tr>
+                        <tr><td>Правка названия, описания, состава исполнителей</td><td class="yes">да</td><td class="no">нет</td></tr>
+                        <tr><td>Архив и восстановление задач</td><td class="yes">да</td><td class="no">нет</td></tr>
+                        <tr><td>Удаление своих сообщений чата</td><td class="yes">да</td><td class="yes">да</td></tr>
+                        <tr><td>Правка и удаление любых сообщений чата</td><td class="yes">да</td><td class="no">нет</td></tr>
+                        <tr><td>Доступ ко всем файлам и чатам</td><td class="yes">да</td><td class="part">только свои задачи</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">05 · Архитектура</span>
+                <h4>Тонкий сервер, честная база</h4>
+                <ol class="flow">
+                    <li>server-pg.js — точка входа, helmet, лимиты</li>
+                    <li>routes/: auth-pg (вход, JWT, аудит входа), tasks-pg (задачи, архив, восстановление), files-pg (загрузка, выдача, скачивание), messages-pg (чат, правка, удаление), users-pg (список)</li>
+                    <li>middleware/ — auth, аудит; db/ — pg-db, pg-migrate, pg-seed</li>
+                    <li>public/ — index.html, app.js, presentation.html</li>
+                </ol>
+                <p>PostgreSQL: пользователи, задачи, назначения, сообщения, файлы, связи сообщение-файл, журнал действий — 7 таблиц, мягкое удаление, аудит. Схема поднимается миграцией при старте, сид наполняет базу только когда она пуста.</p>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">06 · Деплой и палитра</span>
+                <h4>GitHub → Amvera, изумруд и золото</h4>
+                <ul class="facts">
+                    <li>Сборка из GitHub; переменные и секреты — в окружении контейнера</li>
+                    <li>Постоянный том /data для вложений (/data/uploads)</li>
+                    <li>Пароли сида — только в секретах, не в репозитории</li>
+                </ul>
+                <div class="chip-row">
+                    <span class="chip">GitHub → Amvera</span>
+                    <span class="chip">/data/uploads</span>
+                    <span class="chip">секреты env</span>
+                </div>
+                <div class="swatch-row">
+                    <span class="swatch" style="--sw:#05130d"><i></i>#05130d · night</span>
+                    <span class="swatch" style="--sw:#0b2418"><i></i>#0b2418 · panel</span>
+                    <span class="swatch" style="--sw:#f0b429"><i></i>#f0b429 · gold</span>
+                    <span class="swatch" style="--sw:#2fe08a"><i></i>#2fe08a · emerald</span>
+                    <span class="swatch" style="--sw:#ffd97a"><i></i>#ffd97a · glow</span>
+                </div>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">07 · Цифры</span>
+                <h4>Система в числах</h4>
+                <div class="stat-grid">
+                    <div class="stat"><b>7</b><span>таблиц базы данных</span></div>
+                    <div class="stat"><b>4 с</b><span>до ответа в чате</span></div>
+                    <div class="stat"><b>10 МБ</b><span>предел файла</span></div>
+                    <div class="stat"><b>9</b><span>форматов файлов</span></div>
+                </div>
+                <p>Четыре учётные записи, две роли, три файла в одном сообщении — правила зашиты и на сервере, и в интерфейсе.</p>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">08 · Дорожная карта</span>
+                <h4>Что дальше</h4>
+                <ul class="facts">
+                    <li>Сделано: задачи с несколькими исполнителями, чат с файлами, архив с восстановлением, права по ролям, деплой в облако</li>
+                    <li>Сделано: имена файлов в UTF-8, удаление и правка сообщений по правам, экспорт задачи в CSV</li>
+                    <li>Следующий спринт: объектное хранилище для вложений вместо тома контейнера, журнал действий отдельным экраном для админа</li>
+                    <li>Дальше: уведомления о новых сообщениях, мобильная вёрстка карточек, экспорт переписки задачи</li>
+                </ul>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">09 · MVP в бою</span>
+                <h4>Рабочий адрес</h4>
+                <p>Система открыта: войдите под своей ролью и проведите задачу от «Новой» до «Готово» — весь путь занимает меньше минуты. Адрес серверный: после перезапуска контейнера ссылка остаётся прежней.</p>
+                <div class="deck-actions">
+                    <a class="btn-cta" href="https://green-gold-andrey-obruhc.msk1.amvera.tech" target="_blank" rel="noopener">Открыть проект →</a>
+                </div>
+            </section>
+
+            <section class="slide slide-final">
+                <span class="kicker">10 · Итог</span>
+                <h4>«Мы дали задаче голос — она хранит статус, людей и разговор сама»</h4>
+                <p>Green Gold CRM — девятый проект портфолио: рабочая система, а не макет. Статус, исполнители, файлы и переписка живут рядом с задачей, а права проверяются и на сервере, и в интерфейсе.</p>
+                <div class="deck-actions">
+                    <a class="btn-cta" href="https://green-gold-andrey-obruhc.msk1.amvera.tech" target="_blank" rel="noopener">Открыть проект →</a>
+                    <a class="btn-ghost" href="docs/crm-presentation.html" target="_blank" rel="noopener">Презентация</a>
+                </div>
+            </section>
+        </div>
+    </template>
+
     <footer class="footer">
         <p>© 2026 Volcano Portfolio.</p>
     </footer>
 
-    <script src="scripts.js?v=12"></script>
+    <script src="scripts.js?v=13"></script>
 </body>
 </html>
