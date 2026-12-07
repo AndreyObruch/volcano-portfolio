@@ -11,8 +11,24 @@
         summa: document.getElementById('pres-summa'),
         stars: document.getElementById('pres-stars'),
         prompts: document.getElementById('pres-prompts'),
-        footprint: document.getElementById('pres-footprint')
+        footprint: document.getElementById('pres-footprint'),
+        twin: document.getElementById('pres-twin')
     };
+
+    function showToast(msg) {
+        let t = document.getElementById('toast');
+        if (!t) {
+            t = document.createElement('div');
+            t.id = 'toast';
+            t.className = 'toast';
+            t.setAttribute('role', 'status');
+            document.body.appendChild(t);
+        }
+        t.textContent = msg;
+        t.classList.add('is-on');
+        clearTimeout(t._h);
+        t._h = setTimeout(() => t.classList.remove('is-on'), 2600);
+    }
 
     function simpleContent(card) {
         const wrap = document.createElement('div');
@@ -65,5 +81,14 @@
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeModal();
+    });
+
+    document.addEventListener('click', (e) => {
+        const stub = e.target.closest('.btn-stub');
+        if (stub) {
+            e.preventDefault();
+            e.stopPropagation();
+            showToast(stub.dataset.toast || 'Ссылка появится позже.');
+        }
     });
 })();

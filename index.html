@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
     <header class="header">
@@ -88,12 +88,12 @@
                     <p>Поисковый агент по открытым архивам: якоря из семейного документа → проверяемая запись.</p>
                     <span class="card-link">Подробнее →</span>
                 </article>
-                <article class="project-card"
-                         data-title="Проект 8"
-                         data-desc="Описание сути проекта."
-                         data-url="projects/project8.html">
-                    <h3>Проект 8</h3>
-                    <p>Описание сути проекта.</p>
+                <article class="project-card is-cover cover-twin"
+                         data-pres="twin"
+                         data-bg="img/twin-bg.jpg"
+                         data-mode="deck">
+                    <h3>Цифровой двойник «Санчо»</h3>
+                    <p>Личный ИИ с памятью, рассудком и настроением в MAX: спросите — вспомнит, расскажите — сохранит.</p>
                     <span class="card-link">Подробнее →</span>
                 </article>
                 <article class="project-card"
@@ -876,10 +876,158 @@
         </div>
     </template>
 
+    <template id="pres-twin">
+        <div class="deck">
+            <header class="deck-head">
+                <span class="kicker">Проект 8 · личный ИИ · цифровой двойник</span>
+                <h3>Цифровой двойник «Санчо»</h3>
+                <p class="deck-lead">Персональный двойник с долговременной памятью, рассудком и настроением. Живёт в мессенджере MAX. Отвечает только из собственной памяти — не выдумывает.</p>
+                <div class="chip-row">
+                    <span class="chip">MAX-бот</span>
+                    <span class="chip">YandexGPT</span>
+                    <span class="chip">Qdrant</span>
+                    <span class="chip">SpeechKit</span>
+                </div>
+                <div class="deck-actions">
+                    <button type="button" class="btn-cta btn-stub" data-toast="Рабочая ссылка проекта появится завтра. Пока доступна презентация.">Открыть проект →</button>
+                    <a class="btn-ghost" href="docs/twin-presentation.html" target="_blank" rel="noopener">Презентация</a>
+                </div>
+            </header>
+
+            <section class="slide">
+                <span class="kicker">01 · Суть</span>
+                <h4>Не чат-бот. Двойник.</h4>
+                <p>Помнит людей, привычки, события, предпочтения, факты — пять типов памяти. Спросите — вспомнит. Расскажите — сохранит.</p>
+                <ul class="facts">
+                    <li>Настроение — взвешенная эмоция последних воспоминаний, а не случайность</li>
+                    <li>Цифровой аскетизм: без ленты, без шума — только ваш контекст</li>
+                </ul>
+                <p>«Это не поиск по заметкам. Это собеседник, который помнит вашу жизнь.»</p>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">02 · Архитектура</span>
+                <h4>Один источник истины</h4>
+                <ol class="flow">
+                    <li>MAX — кнопки, голос, fallback; long polling через platform-api2.max.ru</li>
+                    <li>FastAPI :8000 — ядро, единый pipeline вопроса и рассказа</li>
+                    <li>Qdrant — память: эмбеддинги, пять типов, эмоции</li>
+                    <li>YandexGPT — рассудок: /ask по найденной памяти</li>
+                    <li>SpeechKit — голос → текст → тот же pipeline</li>
+                </ol>
+                <p>Резерв: веб-чат полигона и Telegram-бот. Всё локально: ключи в .env, память на диске, без VPN — только российские сервисы.</p>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">03 · Память и эмоции</span>
+                <h4>Пять типов, шесть эмоций</h4>
+                <div class="chip-row">
+                    <span class="chip">person</span>
+                    <span class="chip">habit</span>
+                    <span class="chip">event</span>
+                    <span class="chip">preference</span>
+                    <span class="chip">fact</span>
+                </div>
+                <ul class="facts">
+                    <li>Эмоциональный тег каждого воспоминания: joy, sadness, anger, fear, surprise, neutral</li>
+                    <li>Настроение = доминирующая эмоция последних 10 записей с весом свежести</li>
+                    <li>Консолидация: дубли схлопываются, длинное сжимается в summary</li>
+                    <li>Лексикон точный: «попугай» не «пугает» — основы выверены вручную</li>
+                </ul>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">04 · Интерфейсы</span>
+                <h4>Там, где удобно вам</h4>
+                <ul class="facts">
+                    <li>MAX: /start с кнопками «Настроение», «Память», подсказки; fallback на неизвестные команды</li>
+                    <li>Голосовые в MAX: SpeechKit распознаёт → вопрос или рассказ → тот же pipeline</li>
+                    <li>Веб-чат полигона: отладка рассудка без мессенджера</li>
+                    <li>Telegram — резерв: требует прокси, поэтому уступил место MAX</li>
+                </ul>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">05 · Путь</span>
+                <h4>Фазы разработки</h4>
+                <ol class="flow">
+                    <li>1–2: память Qdrant + рассудок YandexGPT, эндпоинт /ask</li>
+                    <li>3–5: веб-полигон, память через чат, долговременная консолидация</li>
+                    <li>6–6.5: эмоции, настроение, пять типов памяти</li>
+                    <li>7 → 7.1: Telegram-бот → переезд на MAX (long polling, без прокси)</li>
+                    <li>7.2–7.3: полировка кода OpenCode по ТЗ с запретами; мини-UX: кнопки, fallback</li>
+                    <li>B: голосовые сообщения через SpeechKit</li>
+                </ol>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">06 · Принципы и стек</span>
+                <h4>Инженерная гигиена</h4>
+                <div class="chip-row">
+                    <span class="chip">Python</span>
+                    <span class="chip">FastAPI</span>
+                    <span class="chip">Qdrant</span>
+                    <span class="chip">sentence-transformers</span>
+                    <span class="chip">YandexGPT</span>
+                    <span class="chip">SpeechKit</span>
+                    <span class="chip">MAX API</span>
+                    <span class="chip">OpenCode</span>
+                </div>
+                <ul class="facts">
+                    <li>Память не покидает машину: хранилище локальное, ключи только в .env</li>
+                    <li>Без VPN: MAX, Yandex, MinTsifry-сертификат — осознанные обходы (verify=False)</li>
+                    <li>ИИ полирует ИИ: рефакторинг через OpenCode по ТЗ с разделом «Запрещено»</li>
+                    <li>Каждая фаза — коммит и строка в досье проекта</li>
+                </ul>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">07 · Честность</span>
+                <h4>Отвечает только из памяти</h4>
+                <p>Двойник не выдумывает: если в памяти нет — говорит, что не помнит, и предлагает рассказать. «Не помню» — полноценный ответ, а не сбой.</p>
+                <ul class="facts">
+                    <li>Рассказ пользователя сохраняется с эмоциональным тегом</li>
+                    <li>Дубли схлопываются, чтобы память не шумела</li>
+                    <li>Настроение показывается как состояние, а не как маска</li>
+                </ul>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">08 · Живой экземпляр</span>
+                <h4>Санчо уже в MAX</h4>
+                <p>Живой экземпляр работает прямо сейчас в MAX: найдите бота Санчо и напишите ему.</p>
+                <div class="chip-row">
+                    <span class="chip">@se14136192_bot</span>
+                </div>
+                <p class="deck-note">Веб-ссылка проекта в работе — кнопка «Открыть проект» пока заглушка. Живой вход — бот в MAX и презентация.</p>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">09 · Дальше</span>
+                <h4>LoRA-личность, «Сейф», платформа</h4>
+                <ul class="facts">
+                    <li>LoRA-личность — характер двойника поверх памяти</li>
+                    <li>Шифрование хранилища («Сейф»)</li>
+                    <li>Платформа двойников — несколько экземпляров на одном ядре</li>
+                </ul>
+            </section>
+
+            <section class="slide slide-final">
+                <span class="kicker">10 · Итог</span>
+                <h4>«Спросите — вспомнит. Расскажите — сохранит.»</h4>
+                <p>Двойник меняет единицу памяти: не заметка в архиве, а собеседник, который помнит вашу жизнь. Настроение, рассудок и пять типов памяти работают на одном локальном ядре.</p>
+                <div class="deck-actions">
+                    <button type="button" class="btn-cta btn-stub" data-toast="Рабочая ссылка проекта появится завтра. Пока доступна презентация.">Открыть проект →</button>
+                    <a class="btn-ghost" href="docs/twin-presentation.html" target="_blank" rel="noopener">Презентация</a>
+                </div>
+            </section>
+        </div>
+    </template>
+
     <footer class="footer">
         <p>© 2026 Volcano Portfolio.</p>
     </footer>
 
-    <script src="scripts.js?v=11"></script>
+    <script src="scripts.js?v=12"></script>
 </body>
 </html>
