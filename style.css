@@ -156,6 +156,8 @@ a:focus-visible, button:focus-visible {
 .project-card.cover-wms { background-image: url('img/wms-bg.jpg'); }
 .project-card.cover-volcano { background-image: url('img/volcano-bg.jpg'); }
 .project-card.cover-summa { background-image: url('img/summa-bg.jpg'); }
+.project-card.cover-sts { background-image: url('img/stars-bg.jpg'); }
+.project-card.cover-stars { background-image: url('img/stars-bg.jpg'); }
 .project-card.is-cover::before {
     content: "";
     position: absolute;

@@ -8,7 +8,8 @@
         history: document.getElementById('pres-history'),
         wms: document.getElementById('pres-wms'),
         volcano: document.getElementById('pres-volcano'),
-        summa: document.getElementById('pres-summa')
+        summa: document.getElementById('pres-summa'),
+        stars: document.getElementById('pres-stars')
     };
 
     function simpleContent(card) {

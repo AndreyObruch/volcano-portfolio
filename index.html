@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
     <header class="header">
@@ -64,12 +64,12 @@
                     <p>Лендинг семинара об ИИ: 7 страниц, 13 докладчиков, заявки в модалке.</p>
                     <span class="card-link">Подробнее →</span>
                 </article>
-                <article class="project-card"
-                         data-title="Проект 5"
-                         data-desc="Описание сути проекта."
-                         data-url="projects/project5.html">
-                    <h3>Проект 5</h3>
-                    <p>Описание сути проекта.</p>
+                <article class="project-card is-cover cover-stars"
+                         data-pres="stars"
+                         data-bg="img/stars-bg.jpg"
+                         data-mode="deck">
+                    <h3>Академия звёздных математиков</h3>
+                    <p>Задача зажигает звезду: созвездия-модули и личная карта неба вместо оценок.</p>
                     <span class="card-link">Подробнее →</span>
                 </article>
                 <article class="project-card"
@@ -474,10 +474,144 @@
         </div>
     </template>
 
+    <template id="pres-stars">
+        <div class="deck">
+            <header class="deck-head">
+                <span class="kicker">Проект 5 · обучающее приложение · академия</span>
+                <h3>Академия звёздных математиков</h3>
+                <p class="deck-lead">Обучающее приложение, где решённая задача зажигает звезду, звёзды складываются в созвездие-модуль, а созвездия — в личную карту неба над обсерваторией. Прогресс виден как небо, а не как процент в журнале.</p>
+                <div class="chip-row">
+                    <span class="chip">Карта неба вместо оценок</span>
+                    <span class="chip">Адаптивная сложность</span>
+                    <span class="chip">6 созвездий-модулей</span>
+                    <span class="chip">Canvas-небо</span>
+                </div>
+                <div class="deck-actions">
+                    <a class="btn-cta" href="docs/stars-presentation.html" target="_blank" rel="noopener">Презентация</a>
+                    <a class="btn-ghost" href="https://github.com/AndreyObruch/Academy-stars-math" target="_blank" rel="noopener">Репозиторий</a>
+                </div>
+            </header>
+
+            <section class="slide">
+                <span class="kicker">01 · Проблема</span>
+                <h4>Математика как штраф, а не как открытие</h4>
+                <p>Тетрадь в клетку и красная ручка превращают ошибку в приговор: ребёнок видит процент и замечание, а не рост. Тренировка без видимого следа усилия не удерживает внимание — любопытство гаснет раньше, чем появляется навык.</p>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">02 · Идея</span>
+                <h4>Небо вместо журнала</h4>
+                <p>Каждая решённая задача зажигает звезду. Звёзды одного модуля соединяются в созвездие, а завершённое созвездие получает имя и место на личной карте неба. Ошибка не гасит небо — она лишь откладывает следующую звезду.</p>
+                <ul class="facts">
+                    <li>Прогресс пространственный: его видно целиком, как небо над обсерваторией</li>
+                    <li>Возврат к модулю виден как тусклые звёзды, ждущие света</li>
+                    <li>Имя созвездию даёт сам ученик — карта становится авторской</li>
+                </ul>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">03 · Механика</span>
+                <h4>Задача → звезда → созвездие</h4>
+                <ol class="flow">
+                    <li>Ученик выбирает созвездие-модуль на карте неба</li>
+                    <li>У телескопа открывается задача текущего шага сложности</li>
+                    <li>Верный ответ зажигает звезду с вспышкой и следом на небе</li>
+                    <li>Серия звёзд замыкает контур созвездия</li>
+                    <li>Созвездие получает имя и остаётся на карте навсегда</li>
+                </ol>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">04 · Адаптивность</span>
+                <h4>Сложность дышит вместе с учеником</h4>
+                <p>Шаг сложности растёт после серии верных ответов и мягко опускается после ошибок — без штрафов и красных меток. Подсказка работает как фокус телескопа: сначала намёк, затем направление, затем разбор.</p>
+                <ul class="facts">
+                    <li>В тренировке нет таймера: скорость появляется только в экспедиции</li>
+                    <li>Ошибка разбирается сразу, пока контекст задачи жив</li>
+                    <li>Шаг сложности виден ученику как яркость звезды, а не как оценка</li>
+                </ul>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">05 · Контур знаний</span>
+                <h4>Шесть созвездий-модулей</h4>
+                <ul class="facts">
+                    <li>Счёт и числовая прямая</li>
+                    <li>Дроби и доли</li>
+                    <li>Геометрия и формы</li>
+                    <li>Логика и множества</li>
+                    <li>Текстовые задачи</li>
+                    <li>Координаты и графики</li>
+                </ul>
+                <p>Каждому модулю — собственный силуэт созвездия; карта модулей образует проектный контур академии и расширяется без пересборки неба.</p>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">06 · Режимы</span>
+                <h4>Тренировка, экспедиция, олимпиада</h4>
+                <ul class="facts">
+                    <li>Тренировка — свободный темп и подсказки, небо растёт спокойно</li>
+                    <li>Экспедиция — маршрут по небу с ограниченным запасом попыток</li>
+                    <li>Олимпиада — забег на время против собственного прошлого результата</li>
+                </ul>
+                <p>Режимы делят одну карту неба: звезда, зажжённая в любом режиме, остаётся общей.</p>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">07 · Визуальный язык</span>
+                <h4>Обсерватория, латунь и циан</h4>
+                <p>Ночная терраса обсерватории: латунный телескоп, свечи, купол собора; над ним — циановые каркасы многогранников, волн и орбит и золотые звёздные карты. Небо живёт: мерцание, параллакс, дрейф туманности.</p>
+                <div class="swatch-row">
+                    <span class="swatch" style="--sw:#050b14"><i></i>#050b14 · night</span>
+                    <span class="swatch" style="--sw:#0b1626"><i></i>#0b1626 · dome</span>
+                    <span class="swatch" style="--sw:#f0b429"><i></i>#f0b429 · brass</span>
+                    <span class="swatch" style="--sw:#2dd4ea"><i></i>#2dd4ea · wire</span>
+                    <span class="swatch" style="--sw:#ff9a3c"><i></i>#ff9a3c · candle</span>
+                    <span class="swatch" style="--sw:#fff6d8"><i></i>#fff6d8 · star</span>
+                </div>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">08 · Инженерия</span>
+                <h4>Небо на Canvas, прогресс локально</h4>
+                <ul class="facts">
+                    <li>Звёздное небо — Canvas с параллаксом и мерцанием, без тяжёлых библиотек</li>
+                    <li>Прогресс и имена созвездий — в localStorage, без бэкенда на MVP</li>
+                    <li>Адаптивный шаг сложности — чистая функция от истории ответов</li>
+                    <li>Reduced-motion: небо статично, интерфейс полностью рабочий</li>
+                    <li>Клавиатура и фокус-кольца — как в остальном портфолио</li>
+                </ul>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">09 · MVP-контур</span>
+                <h4>Что входит в первую версию</h4>
+                <ul class="facts">
+                    <li>Карта неба и первый модуль «Счёт и числовая прямая»</li>
+                    <li>Зажигание звёзд, контур созвездия и именование</li>
+                    <li>Адаптивный шаг и подсказка-фокус</li>
+                    <li>Сохранение прогресса между сессиями</li>
+                    <li>Далее — остальные созвездия и взгляд учителя</li>
+                </ul>
+                <p>Контур собран так, чтобы небо росло модулями: добавление созвездия не трогает ядро.</p>
+            </section>
+
+            <section class="slide slide-final">
+                <span class="kicker">10 · Итог</span>
+                <h4>«Ребёнок поднимает телескоп — и видит, как растёт его небо»</h4>
+                <p>Академия меняет единицу прогресса: не оценка за урок, а звезда на карте. Математика становится наблюдением — тем же жестом, каким астроном ведёт телескоп по небу.</p>
+                <div class="deck-actions">
+                    <a class="btn-cta" href="docs/stars-presentation.html" target="_blank" rel="noopener">Презентация</a>
+                    <a class="btn-ghost" href="https://github.com/AndreyObruch/Academy-stars-math" target="_blank" rel="noopener">Репозиторий</a>
+                </div>
+            </section>
+        </div>
+    </template>
+
     <footer class="footer">
         <p>© 2026 Volcano Portfolio.</p>
     </footer>
 
-    <script src="scripts.js?v=7"></script>
+    <script src="scripts.js?v=8"></script>
 </body>
 </html>
