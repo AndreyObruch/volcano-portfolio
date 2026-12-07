@@ -158,6 +158,7 @@ a:focus-visible, button:focus-visible {
 .project-card.cover-summa { background-image: url('img/summa-bg.jpg'); }
 .project-card.cover-stars { background-image: url('img/stars-bg.jpg'); }
 .project-card.cover-prompts { background-image: url('img/prompts-bg.jpg'); }
+.project-card.cover-footprint { background-image: url('img/footprint-bg.jpg'); }
 .project-card.is-cover::before {
     content: "";
     position: absolute;

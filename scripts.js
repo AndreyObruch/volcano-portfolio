@@ -10,7 +10,8 @@
         volcano: document.getElementById('pres-volcano'),
         summa: document.getElementById('pres-summa'),
         stars: document.getElementById('pres-stars'),
-        prompts: document.getElementById('pres-prompts')
+        prompts: document.getElementById('pres-prompts'),
+        footprint: document.getElementById('pres-footprint')
     };
 
     function simpleContent(card) {

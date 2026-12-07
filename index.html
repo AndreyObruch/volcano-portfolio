@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
     <header class="header">
@@ -78,6 +78,30 @@
                          data-mode="deck">
                     <h3>База промптов</h3>
                     <p>18 микро-промптов и 3 мастер-шаблона: 6 разделов, алгоритм за 5 шагов, связь в один клик.</p>
+                    <span class="card-link">Подробнее →</span>
+                </article>
+                <article class="project-card is-cover cover-footprint"
+                         data-pres="footprint"
+                         data-bg="img/footprint-bg.jpg"
+                         data-mode="deck">
+                    <h3>Цифровой след</h3>
+                    <p>Поисковый агент по открытым архивам: якоря из семейного документа → проверяемая запись.</p>
+                    <span class="card-link">Подробнее →</span>
+                </article>
+                <article class="project-card"
+                         data-title="Проект 8"
+                         data-desc="Описание сути проекта."
+                         data-url="projects/project8.html">
+                    <h3>Проект 8</h3>
+                    <p>Описание сути проекта.</p>
+                    <span class="card-link">Подробнее →</span>
+                </article>
+                <article class="project-card"
+                         data-title="Проект 9"
+                         data-desc="Описание сути проекта."
+                         data-url="projects/project9.html">
+                    <h3>Проект 9</h3>
+                    <p>Описание сути проекта.</p>
                     <span class="card-link">Подробнее →</span>
                 </article>
             </div>
@@ -736,10 +760,126 @@
         </div>
     </template>
 
+    <template id="pres-footprint">
+        <div class="deck">
+            <header class="deck-head">
+                <span class="kicker">Проект 7 · поисковый агент · открытые архивы</span>
+                <h3>Цифровой след</h3>
+                <p class="deck-lead">Агент ищет проверяемые следы предков в открытых архивах: вписываешь якоря из семейного документа — получаешь карточку записи с «что найдено», «почему сошлось», «чего нет» и ссылкой на первоисточник.</p>
+                <div class="chip-row">
+                    <span class="chip">Нет источника — нет факта</span>
+                    <span class="chip">27 карточек → 1 запись</span>
+                    <span class="chip">Секция «Чего нет»</span>
+                    <span class="chip">Уточнение без LLM</span>
+                </div>
+                <div class="deck-actions">
+                    <a class="btn-cta" href="https://andreyobruch.github.io/Digital-Footprint/" target="_blank" rel="noopener">Открыть проект →</a>
+                    <a class="btn-ghost" href="docs/footprint-presentation.html" target="_blank" rel="noopener">Презентация</a>
+                </div>
+            </header>
+
+            <section class="slide">
+                <span class="kicker">01 · Проблема</span>
+                <h4>Однофамильцы вместо предков</h4>
+                <p>Открытые военные и архивные базы возвращают десятки карточек на одну фамилию: одинаковые имена, разные судьбы. Без проверки семейная история превращается в набор догадок, а ошибка однофамильца — в «факт».</p>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">02 · Идея</span>
+                <h4>Якоря из семейного документа</h4>
+                <p>Отчество, точная дата, место, звание или часть — якоря схлопывают шум однофамильцев: десятки карточек в открытых базах превращаются в одну проверяемую запись.</p>
+                <ul class="facts">
+                    <li>Каждый якорь имеет источник: документ, фото, семейная запись</li>
+                    <li>Контрольный кейс: 27 карточек → 1 точная запись</li>
+                    <li>Совпадение объясняется списком якорей, а не «похожестью»</li>
+                </ul>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">03 · Карточка записи</span>
+                <h4>Что найдено · почему сошлось · чего нет</h4>
+                <ol class="flow">
+                    <li>Что найдено — поля записи со ссылкой на первоисточник</li>
+                    <li>Почему сошлось — перечень совпавших якорей</li>
+                    <li>Чего нет — пустые поля и пустой скан показаны честно</li>
+                    <li>Ссылка на источник — скан или карточка базы, а не пересказ</li>
+                </ol>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">04 · Принцип</span>
+                <h4>Нет источника — нет факта</h4>
+                <p>«Не найдено» и «чего не хватает» — полноценные ответы, а не сбой. Карточка не заполняет пробелы правдоподобными версиями: пустое поле остаётся пустым, пока не появится источник.</p>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">05 · Диалог</span>
+                <h4>Один уточняющий вопрос вместо версии</h4>
+                <p>Если якорей мало, агент задаёт один уточняющий вопрос вместо того, чтобы гадать.</p>
+                <ul class="facts">
+                    <li>Уточнение без LLM — правила и словарь якорей</li>
+                    <li>Вопрос конкретен: дата, место, часть, документ</li>
+                    <li>Ответ сразу сужает поиск, без «творческих» гипотез</li>
+                </ul>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">06 · Источники</span>
+                <h4>Открытые архивы, а не пересказы</h4>
+                <ul class="facts">
+                    <li>Открытые военные и архивные базы — как первоисточники</li>
+                    <li>Каждое поле записи привязано к карточке базы или скану</li>
+                    <li>Поиск работает с документами прошлого, а не с профилями живых</li>
+                </ul>
+                <p class="deck-note">Источники — открытые архивы; персональные данные живых людей не собираются. Сделано человеком и ИИ-напарником.</p>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">07 · Инженерия</span>
+                <h4>Статический агент с локальной памятью</h4>
+                <ul class="facts">
+                    <li>GitHub Pages, vanilla HTML/CSS/JS — без сборки и зависимостей</li>
+                    <li>Сохранение: localStorage-заглушка — сессия поиска переживает перезагрузку</li>
+                    <li>Сопоставление якорей — детерминированные правила, воспроизводимый результат</li>
+                    <li>Клавиатура, фокус-кольца и reduced-motion — как в остальном портфолио</li>
+                </ul>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">08 · Контрольный кейс</span>
+                <h4>27 карточек → 1 запись</h4>
+                <p>Контрольный кейс показывает работу якорей: из 27 карточек однофамильцев остаётся одна — с полным совпадением якорей. Остальные уходят в «чего нет» с причиной отказа.</p>
+                <ul class="facts">
+                    <li>Причина отказа хранится рядом с карточкой — аудит поиска</li>
+                    <li>Кейс воспроизводим: те же якоря — тот же результат</li>
+                </ul>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">09 · MVP в бою</span>
+                <h4>Публичный адрес</h4>
+                <p>Агент открыт: ввод якорей, карточка записи, секция «чего нет» и ссылка на первоисточник. Адрес статический — в отличие от серверных проектов портфолио, перезапуски ему не нужны.</p>
+                <div class="deck-actions">
+                    <a class="btn-cta" href="https://andreyobruch.github.io/Digital-Footprint/" target="_blank" rel="noopener">Открыть проект →</a>
+                </div>
+            </section>
+
+            <section class="slide slide-final">
+                <span class="kicker">10 · Итог</span>
+                <h4>«Нет источника — нет факта. И это не ограничение, а метод»</h4>
+                <p>Ценность агента — не в количестве найденных карточек, а в честности каждого поля. Человек приносит семейный документ, агент — дисциплину источника: семейная история становится проверяемой записью.</p>
+                <div class="deck-actions">
+                    <a class="btn-cta" href="https://andreyobruch.github.io/Digital-Footprint/" target="_blank" rel="noopener">Открыть проект →</a>
+                    <a class="btn-ghost" href="docs/footprint-presentation.html" target="_blank" rel="noopener">Презентация</a>
+                </div>
+            </section>
+        </div>
+    </template>
+
     <footer class="footer">
         <p>© 2026 Volcano Portfolio.</p>
     </footer>
 
-    <script src="scripts.js?v=10"></script>
+    <script src="scripts.js?v=11"></script>
 </body>
 </html>
