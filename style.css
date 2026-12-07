@@ -154,6 +154,7 @@ a:focus-visible, button:focus-visible {
 }
 .project-card.cover-history { background-image: url('img/card-history.jpg'); }
 .project-card.cover-wms { background-image: url('img/wms-bg.jpg'); }
+.project-card.cover-volcano { background-image: url('img/volcano-bg.jpg'); }
 .project-card.is-cover::before {
     content: "";
     position: absolute;
@@ -314,6 +315,18 @@ a:focus-visible, button:focus-visible {
 .stat b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; color: var(--gold-light); margin-bottom: 0.4rem; }
 .stat span { font-family: var(--font-mono); font-size: 0.7rem; color: #9fc6d0; }
 .deck-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+.deck-note {
+    margin-top: 1rem;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid rgba(255, 92, 26, 0.4);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+    background: rgba(255, 92, 26, 0.07);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.55;
+    color: #ffc9b8;
+}
 
 @media (max-width: 900px) {
     .stat-grid { grid-template-columns: repeat(2, 1fr); }

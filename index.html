@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
     <header class="header">
@@ -48,12 +48,12 @@
                     <p>WMS с ИИ-прогнозом закупок: склад подсказывает — решает человек.</p>
                     <span class="card-link">Подробнее →</span>
                 </article>
-                <article class="project-card"
-                         data-title="Проект 3"
-                         data-desc="Описание сути проекта."
-                         data-url="projects/project3.html">
-                    <h3>Проект 3</h3>
-                    <p>Описание сути проекта.</p>
+                <article class="project-card is-cover cover-volcano"
+                         data-pres="volcano"
+                         data-bg="img/volcano-bg.jpg"
+                         data-mode="deck">
+                    <h3>Вулкан</h3>
+                    <p>Советник по деривативам: сигнал — гипотеза, решение — за человеком.</p>
                     <span class="card-link">Подробнее →</span>
                 </article>
                 <article class="project-card"
@@ -215,10 +215,133 @@
         </div>
     </template>
 
+    <template id="pres-volcano">
+        <div class="deck">
+            <header class="deck-head">
+                <span class="kicker">Проект 3 · торговый советник · действующий продукт</span>
+                <h3>Вулкан</h3>
+                <p class="deck-lead">Советник по бессрочным фьючерсам Bybit: движок собирает сигнал из четырёх слоёв анализа и трёх горизонтов, журнал ведёт честную статистику, а решение о входе всегда принимает человек.</p>
+                <div class="chip-row">
+                    <span class="chip">3 профиля · 4 слоя</span>
+                    <span class="chip">20 000+ сигналов</span>
+                    <span class="chip">100% аудит-след</span>
+                    <span class="chip">0 автопилота</span>
+                </div>
+                <div class="deck-actions">
+                    <a class="btn-cta" href="http://153.51.171.209:8000" target="_blank" rel="noopener">Открыть проект →</a>
+                    <a class="btn-ghost" href="docs/volcano-presentation.html" target="_blank" rel="noopener">Презентация</a>
+                </div>
+            </header>
+
+            <section class="slide">
+                <span class="kicker">01 · Проблема</span>
+                <h4>Шум вместо сигнала</h4>
+                <p>Розничный трейдер тонет в противоречивых индикаторах, а автопилоты прячут риск за красивой кривой доходности. Мы начали с обратного требования: каждая цифра имеет источник, а каждая гипотеза — право быть отвергнутой.</p>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">02 · Идея</span>
+                <h4>Советник, не автопилот</h4>
+                <p>Сигнал — гипотеза с вероятностью, вход — ручное решение. Три контура проверки:</p>
+                <ul class="facts">
+                    <li>Бумажные сигналы скринера — широкая воронка наблюдений</li>
+                    <li>Гипотезы с автооценкой — правила проверяются до реальных денег</li>
+                    <li>Журнал реальных сделок — раздельно по трейдерам и профилям</li>
+                </ul>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">03 · Движок</span>
+                <h4>Четыре слоя, три горизонта</h4>
+                <ol class="flow">
+                    <li>Контекст — режим рынка и старший горизонт</li>
+                    <li>Базис — структура цены и волатильность</li>
+                    <li>Подтверждение — производные и поток ордеров</li>
+                    <li>Вход — сила сигнала и гейты профиля</li>
+                </ol>
+                <p>Горизонты: 4 часа, 24 часа, 7 суток. Стоп и цель — от волатильности. Вероятность означает согласованность слоёв, а не обещание исхода.</p>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">04 · Данные</span>
+                <h4>Производные как свидетели</h4>
+                <ul class="facts">
+                    <li>Спред и глубина стакана, финансирование, открытый интерес</li>
+                    <li>Кэш рынков и дисциплина срока жизни сигнала</li>
+                    <li>Истёкший сигнал закрывается даже без цены</li>
+                    <li>Недельные отчёты и разбор каждой реальной сделки</li>
+                </ul>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">05 · Честность</span>
+                <h4>Статистика без косметики</h4>
+                <p>Бумажный результат — без издержек, реальный — валовой; оба раскрываются явно.</p>
+                <ul class="facts">
+                    <li>Невалидные сигналы размечаются, а не удаляются: аудит сохраняется</li>
+                    <li>Чёрный список из восьми символов пересматривается только по форвард-данным</li>
+                </ul>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">06 · Риск</span>
+                <h4>Пауза дешевле просадки</h4>
+                <ul class="facts">
+                    <li>Размер позиции — по силе сигнала</li>
+                    <li>Одна пара — одна позиция; уровни из карточки не двигаются</li>
+                    <li>Убыточные ячейки уходят на паузу</li>
+                    <li>Свинг удерживает ручная защёлка до подтверждения на вневыборочном окне</li>
+                </ul>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">07 · Проверки</span>
+                <h4>Право сказать «нет»</h4>
+                <p>Walk-forward, теневые тесты, предрегистрация правил, вневыборочные окна. Данные отвергли:</p>
+                <ul class="facts">
+                    <li>Скальпинг после издержек</li>
+                    <li>Повторный вход после стопа</li>
+                    <li>Посимвольные списки</li>
+                </ul>
+                <p>Умение отвергнуть собственную гипотезу — часть движка.</p>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">08 · Инженерия</span>
+                <h4>Маленький сервер, железные правила</h4>
+                <ul class="facts">
+                    <li>Три роли и железные правила работы; диагностика — только чтение</li>
+                    <li>Потоковые расчёты на машине с двумя гигабайтами памяти</li>
+                    <li>Журнал инцидентов и семнадцать ревизий единого файла-досье</li>
+                </ul>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">09 · MVP в бою</span>
+                <h4>Рабочий адрес</h4>
+                <p>Вкладки «Рекомендации · Гипотезы · Аналитика · Журнал · Реальные», бейджи пауз и недельные отчёты. Адрес динамический: после перезапуска сервера ссылка обновляется в портфолио.</p>
+                <div class="deck-actions">
+                    <a class="btn-cta" href="http://153.51.171.209:8000" target="_blank" rel="noopener">Открыть проект →</a>
+                </div>
+            </section>
+
+            <section class="slide slide-final">
+                <span class="kicker">10 · Итог</span>
+                <h4>«Движок считает вероятности — решает человек»</h4>
+                <p>Советник не обещает доходность: он делает риск видимым, а статистику — проверяемой. Каждая гипотеза проходит право быть отвергнутой, каждый вход остаётся за человеком.</p>
+                <p class="deck-note">Все приведённые результаты — бумажные и не учитывают комиссии, финансирование и проскальзывание. Гарантий доходности нет, риск потери капитала сохраняется. Материал не является индивидуальной инвестиционной рекомендацией.</p>
+                <div class="deck-actions">
+                    <a class="btn-cta" href="http://153.51.171.209:8000" target="_blank" rel="noopener">Открыть проект →</a>
+                    <a class="btn-ghost" href="docs/volcano-presentation.html" target="_blank" rel="noopener">Презентация</a>
+                </div>
+            </section>
+        </div>
+    </template>
+
     <footer class="footer">
         <p>© 2026 Volcano Portfolio.</p>
     </footer>
 
-    <script src="scripts.js?v=5"></script>
+    <script src="scripts.js?v=6"></script>
 </body>
 </html>

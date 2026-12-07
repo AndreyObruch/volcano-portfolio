@@ -6,7 +6,8 @@
     const cards = document.querySelectorAll('.project-card');
     const templates = {
         history: document.getElementById('pres-history'),
-        wms: document.getElementById('pres-wms')
+        wms: document.getElementById('pres-wms'),
+        volcano: document.getElementById('pres-volcano')
     };
 
     function simpleContent(card) {
