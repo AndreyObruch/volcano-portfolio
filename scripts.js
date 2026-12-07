@@ -9,7 +9,8 @@
         wms: document.getElementById('pres-wms'),
         volcano: document.getElementById('pres-volcano'),
         summa: document.getElementById('pres-summa'),
-        stars: document.getElementById('pres-stars')
+        stars: document.getElementById('pres-stars'),
+        prompts: document.getElementById('pres-prompts')
     };
 
     function simpleContent(card) {

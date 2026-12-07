@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=9">
+    <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
     <header class="header">
@@ -72,12 +72,12 @@
                     <p>Задача зажигает звезду: созвездия-модули и личная карта неба вместо оценок.</p>
                     <span class="card-link">Подробнее →</span>
                 </article>
-                <article class="project-card"
-                         data-title="Проект 6"
-                         data-desc="Описание сути проекта."
-                         data-url="projects/project6.html">
-                    <h3>Проект 6</h3>
-                    <p>Описание сути проекта.</p>
+                <article class="project-card is-cover cover-prompts"
+                         data-pres="prompts"
+                         data-bg="img/prompts-bg.jpg"
+                         data-mode="deck">
+                    <h3>База промптов</h3>
+                    <p>18 микро-промптов и 3 мастер-шаблона: 6 разделов, алгоритм за 5 шагов, связь в один клик.</p>
                     <span class="card-link">Подробнее →</span>
                 </article>
             </div>
@@ -612,10 +612,134 @@
         </div>
     </template>
 
+    <template id="pres-prompts">
+        <div class="deck">
+            <header class="deck-head">
+                <span class="kicker">Проект 6 · веб-ресурс · библиотека промптов</span>
+                <h3>База промптов</h3>
+                <p class="deck-lead">Лендинг-руководство по библиотеке из 18 микро-промптов и 3 мастер-шаблонов: 6 тематических разделов, алгоритм использования за 5 шагов, примеры из жизни и правила адаптации. Тёмный лендинг на GitHub Pages с кнопками обратной связи.</p>
+                <div class="chip-row">
+                    <span class="chip">18 микро-промптов</span>
+                    <span class="chip">6 разделов</span>
+                    <span class="chip">3 мастер-шаблона</span>
+                    <span class="chip">Алгоритм за 5 шагов</span>
+                </div>
+                <div class="deck-actions">
+                    <a class="btn-cta" href="https://andreyobruch.github.io/prompt-library/" target="_blank" rel="noopener">Открыть проект →</a>
+                    <a class="btn-ghost" href="docs/prompts-presentation.html" target="_blank" rel="noopener">Презентация</a>
+                </div>
+            </header>
+
+            <section class="slide">
+                <span class="kicker">01 · Задача</span>
+                <h4>Промпты живут в чатах, а не в базе</h4>
+                <p>Рабочие промпты оседают в историях чатов, заметках и скриншотах: поиск занимает больше времени, чем переписывание с нуля. Задача — собрать проверенную базу с навигацией по типам задач и единым форматом входа.</p>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">02 · Решение</span>
+                <h4>Лендинг-руководство на GitHub Pages</h4>
+                <p>Тёмный лендинг с шестью тематическими разделами, карточками промптов и алгоритмом использования за 5 шагов. Примеры из жизни и правила адаптации показывают, как менять промпт под свой контекст, не ломая его.</p>
+                <ul class="facts">
+                    <li>18 микро-промптов и 3 мастер-шаблона в едином формате карточки</li>
+                    <li>Кнопки «Прислать промпт»: Email, Max, Telegram — в один клик</li>
+                    <li>Тёмная тема и типографика — в общей стилистике портфолио</li>
+                </ul>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">03 · Структура</span>
+                <h4>Шесть папок по типам задач плюс мастер-шаблоны</h4>
+                <ul class="facts">
+                    <li>Шесть тематических разделов — папки по типам задач, а не по моделям</li>
+                    <li>Три мастер-шаблона — каркасы для собственных промптов</li>
+                    <li>Каждый микро-промпт — карточка с плейсхолдерами и примером</li>
+                    <li>Навигация: меню разделов и якоря внутри лендинга</li>
+                </ul>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">04 · Алгоритм</span>
+                <h4>Задача → промпт → плейсхолдеры → LLM → уточнение</h4>
+                <ol class="flow">
+                    <li>Сформулировать задачу и желаемый формат ответа</li>
+                    <li>Выбрать микро-промпт в нужном разделе</li>
+                    <li>Заполнить плейсхолдеры: контекст, ограничения, пример</li>
+                    <li>Прогнать в LLM и получить черновик</li>
+                    <li>Уточнить ограничения и повторить до рабочего результата</li>
+                </ol>
+                <p>Если готового микро-промпта нет — подключается мастер-шаблон: тот же алгоритм, но каркас собирается под задачу.</p>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">05 · Анатомия</span>
+                <h4>Роль, задача, ограничения, формат</h4>
+                <ul class="facts">
+                    <li>Роль и контекст — кто отвечает и на каких данных</li>
+                    <li>Задача — одно действие на промпт, без «и ещё сделай»</li>
+                    <li>Ограничения — объём, стиль, запреты, критерии готовности</li>
+                    <li>Формат ответа — таблица, список, код, план</li>
+                    <li>Плейсхолдеры помечены явно и заполняются за один проход</li>
+                </ul>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">06 · Адаптация</span>
+                <h4>Промпт — гипотеза, а не догма</h4>
+                <p>Примеры из жизни показывают, как промпт меняется под свой контекст: сменить предметную область, ужесточить ограничения, добавить пример желаемого ответа.</p>
+                <ul class="facts">
+                    <li>Одно изменение за итерацию — иначе эффект не атрибутируется</li>
+                    <li>Удачная версия промпта сохраняется рядом с исходной</li>
+                    <li>Нестабильный результат лечится примером ответа, а не новыми прилагательными</li>
+                </ul>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">07 · Обратная связь</span>
+                <h4>«Прислать промпт» в один клик</h4>
+                <ul class="facts">
+                    <li>Email, Max и Telegram — кнопки прямо на лендинге</li>
+                    <li>Присланные промпты проверяются и попадают в разделы с указанием автора</li>
+                    <li>База растёт из практики, а не из генерации ради генерации</li>
+                </ul>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">08 · Инженерия</span>
+                <h4>Статика, скорость, без бэкенда</h4>
+                <ul class="facts">
+                    <li>GitHub Pages, vanilla HTML/CSS/JS — без сборки и зависимостей</li>
+                    <li>Копирование промпта — кнопка с toast-подтверждением</li>
+                    <li>Адаптив, клавиатурная навигация и фокус-кольца</li>
+                    <li>Reduced-motion: анимации отключаются, контент доступен полностью</li>
+                </ul>
+            </section>
+
+            <section class="slide">
+                <span class="kicker">09 · MVP в бою</span>
+                <h4>Публичный адрес</h4>
+                <p>Библиотека открыта: 18 микро-промптов, 3 мастер-шаблона, 6 разделов и кнопки обратной связи. Адрес статический — в отличие от серверных проектов портфолио, перезапуски ему не нужны.</p>
+                <div class="deck-actions">
+                    <a class="btn-cta" href="https://andreyobruch.github.io/prompt-library/" target="_blank" rel="noopener">Открыть проект →</a>
+                </div>
+            </section>
+
+            <section class="slide slide-final">
+                <span class="kicker">10 · Итог</span>
+                <h4>«База, которой пользуются, а не которую коллекционируют»</h4>
+                <p>Ценность библиотеки — не в количестве промптов, а в скорости от задачи до рабочего черновика. Единый формат карточки и правила адаптации превращают базу в инструмент, а не в архив закладок.</p>
+                <div class="deck-actions">
+                    <a class="btn-cta" href="https://andreyobruch.github.io/prompt-library/" target="_blank" rel="noopener">Открыть проект →</a>
+                    <a class="btn-ghost" href="docs/prompts-presentation.html" target="_blank" rel="noopener">Презентация</a>
+                </div>
+            </section>
+        </div>
+    </template>
+
     <footer class="footer">
         <p>© 2026 Volcano Portfolio.</p>
     </footer>
 
-    <script src="scripts.js?v=9"></script>
+    <script src="scripts.js?v=10"></script>
 </body>
 </html>
