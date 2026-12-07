@@ -7,7 +7,8 @@
     const templates = {
         history: document.getElementById('pres-history'),
         wms: document.getElementById('pres-wms'),
-        volcano: document.getElementById('pres-volcano')
+        volcano: document.getElementById('pres-volcano'),
+        summa: document.getElementById('pres-summa')
     };
 
     function simpleContent(card) {

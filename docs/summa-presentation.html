@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Проект 4 — Сумма технологий — сайт семинара</title>
+<style>
+:root{--bg:#0b0b0d;--panel:#131316;--gold:#f5c76a;--cyan:#2dd4ea;--text:#e8e8ea;--muted:#9a9aa2;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;padding:48px 16px;}
+.wrap{max-width:880px;margin:0 auto;background:linear-gradient(180deg,#141418,#101014);border:1px solid rgba(245,199,106,.25);border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6);}
+.cover{display:block;width:100%;height:auto;}
+.body{padding:40px 48px 48px;}
+.eyebrow{font-family:'Consolas','Courier New',monospace;letter-spacing:.35em;color:var(--cyan);font-size:.8rem;text-transform:uppercase;margin:0 0 14px;}
+h1{color:var(--gold);font-size:2.4rem;line-height:1.15;margin:0 0 18px;}
+.desc{font-size:1.1rem;color:var(--text);margin:0 0 26px;}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px;}
+.pill{font-family:'Consolas','Courier New',monospace;font-size:.85rem;color:var(--cyan);border:1px solid rgba(45,212,234,.5);border-radius:999px;padding:8px 16px;background:rgba(45,212,234,.06);}
+.step{margin:0 0 26px;}
+.step-label{font-family:'Consolas','Courier New',monospace;letter-spacing:.3em;color:var(--cyan);font-size:.8rem;text-transform:uppercase;margin:0 0 8px;}
+.step p{margin:0;font-size:1.05rem;}
+hr{border:none;border-top:1px solid rgba(245,199,106,.2);margin:30px 0;}
+.btn{display:inline-block;margin-top:6px;background:linear-gradient(135deg,var(--gold),#e0a83a);color:#141416;font-weight:700;text-decoration:none;padding:14px 30px;border-radius:12px;font-size:1.05rem;box-shadow:0 8px 26px rgba(245,199,106,.25);}
+.btn:hover{filter:brightness(1.08)}
+@media (max-width:640px){.body{padding:28px 22px 34px}h1{font-size:1.7rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="cover" src="summa-cover.jpg" alt="Обложка проекта 4 — сайт «Сумма технологий»">
+  <div class="body">
+    <p class="eyebrow">Проект 4 · Лендинг · Семинар «Сумма технологий»</p>
+    <h1>Сумма технологий — сайт семинара</h1>
+    <p class="desc">Многостраничный лендинг двухдневного семинара об ИИ в Санкт-Петербурге: программа, 13 докладчиков, манифест, цены и приём заявок через модальное окно. Собственный домен с HTTPS.</p>
+    <div class="pills">
+      <span class="pill">7 страниц</span>
+      <span class="pill">13 докладчиков</span>
+      <span class="pill">Анкета в модалке</span>
+      <span class="pill">Домен summatech.spb.ru</span>
+    </div>
+    <hr>
+    <div class="step"><p class="step-label">01 · Задача</p><p>Собрать сайт семинара с нуля: структура, дизайн, приём заявок — до старта мероприятия.</p></div>
+    <div class="step"><p class="step-label">02 · Решение</p><p>Статический многостраничник на GitHub Pages: адаптивная вёрстка, анимации, Яндекс Форма в модалке с детектом отправки, свой домен и SSL.</p></div>
+    <div class="step"><p class="step-label">03 · Результат</p><p>Сайт работает и принимает заявки; программа и адреса обоих дней — со схемами проезда.</p></div>
+    <hr>
+    <a class="btn" href="https://summatech.spb.ru/" target="_blank" rel="noopener">Открыть сайт → summatech.spb.ru</a>
+  </div>
+</div>
+</body>
+</html>
