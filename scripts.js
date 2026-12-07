@@ -1,19 +1,45 @@
 (function () {
     const overlay = document.getElementById('modal');
     const box = overlay.querySelector('.modal-box');
+    const scroll = document.getElementById('modalScroll');
     const closeBtn = document.getElementById('modalClose');
-    const titleEl = document.getElementById('modalTitle');
-    const descEl = document.getElementById('modalDesc');
-    const linkEl = document.getElementById('modalLink');
     const cards = document.querySelectorAll('.project-card');
+    const templates = {
+        history: document.getElementById('pres-history'),
+        wms: document.getElementById('pres-wms')
+    };
+
+    function simpleContent(card) {
+        const wrap = document.createElement('div');
+        wrap.className = 'modal-simple';
+        const h = document.createElement('h3');
+        h.textContent = card.dataset.title || '';
+        const p = document.createElement('p');
+        p.textContent = card.dataset.desc || '';
+        wrap.append(h, p);
+        if (card.dataset.url) {
+            const a = document.createElement('a');
+            a.className = 'btn-cta';
+            a.href = card.dataset.url;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.textContent = 'Открыть проект';
+            wrap.append(a);
+        }
+        return wrap;
+    }
 
     function openModal(card) {
-        titleEl.textContent = card.dataset.title || '';
-        descEl.textContent = card.dataset.desc || '';
-        linkEl.href = card.dataset.url || '#';
+        scroll.innerHTML = '';
+        const tpl = templates[card.dataset.pres];
+        scroll.appendChild(tpl ? tpl.content.cloneNode(true) : simpleContent(card));
+        box.style.backgroundImage = "url('" + (card.dataset.bg || 'img/modal-bg.jpg') + "')";
+        box.classList.toggle('mode-deck', card.dataset.mode === 'deck');
+        scroll.scrollTop = 0;
         overlay.classList.add('is-open');
         overlay.setAttribute('aria-hidden', 'false');
         document.body.classList.add('modal-open');
+        closeBtn.focus();
     }
 
     function closeModal() {
