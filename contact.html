@@ -10,39 +10,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=14">
+    <link rel="stylesheet" href="style.css?v=15">
     <style>
-    /* ===== Header & footer sweep (silver-gold, left -> right) ===== */
-    .header, .footer { position: relative; overflow: hidden; }
-    .header { z-index: 30; }
-    .footer { z-index: 3; }
-    .header::after, .footer::after {
-        content: "";
-        position: absolute;
-        top: 0; left: 0;
-        width: 40%; height: 100%;
-        pointer-events: none;
-        background: linear-gradient(100deg,
-            rgba(255,255,255,0) 0%,
-            rgba(255,250,235,0.10) 35%,
-            rgba(255,236,180,0.34) 50%,
-            rgba(255,250,235,0.10) 65%,
-            rgba(255,255,255,0) 100%);
-        filter: blur(2px);
-        mix-blend-mode: screen;
-        transform: translateX(-130%) skewX(-18deg);
-        animation: sweep 6.5s ease-in-out 0.4s infinite;
-    }
-    .header::after { z-index: 20; }
-    .footer::after { z-index: 1; }
-    @keyframes sweep {
-        0%   { transform: translateX(-130%) skewX(-18deg); opacity: 0; }
-        8%   { opacity: 1; }
-        55%  { opacity: 1; }
-        70%  { transform: translateX(320%) skewX(-18deg); opacity: 0; }
-        100% { transform: translateX(320%) skewX(-18deg); opacity: 0; }
-    }
-
     /* ===== Fixed volcano stage (page background) ===== */
     .vp-stage {
         position: fixed;
@@ -235,10 +204,10 @@
     .vp-title .lead { max-width: 720px; margin: 0 auto; color: #9fb3bd; font-size: 1.05rem; }
 
     .contacts { padding: 1.5rem 5% 4rem; }
-    .contact-grid {
-        display: grid; grid-template-columns: 1fr;
-        gap: 1.6rem; max-width: 880px; margin: 0 auto;
-    }
+    .contact-grid { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.6rem; }
+    .crow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+    /* шахматный сдвиг нижнего ряда из 2 карточек относительно верхнего из 3 */
+    .crow.offset { grid-template-columns: repeat(2, 1fr); padding: 0 16.66%; }
     .contact-card {
         position: relative; display: flex; flex-direction: column; gap: 0.55rem;
         padding: 2rem 1.8rem;
@@ -250,11 +219,11 @@
         transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2,0.8,0.2,1), border-color 0.3s, box-shadow 0.3s;
     }
     .contact-grid.in .contact-card { opacity: 1; transform: none; }
-    .contact-grid.in .contact-card:nth-child(1) { transition-delay: 0.00s; }
-    .contact-grid.in .contact-card:nth-child(2) { transition-delay: 0.10s; }
-    .contact-grid.in .contact-card:nth-child(3) { transition-delay: 0.20s; }
-    .contact-grid.in .contact-card:nth-child(4) { transition-delay: 0.30s; }
-    .contact-grid.in .contact-card:nth-child(5) { transition-delay: 0.40s; }
+    .crow.c1 .contact-card:nth-child(1) { transition-delay: 0.00s; }
+    .crow.c1 .contact-card:nth-child(2) { transition-delay: 0.12s; }
+    .crow.c1 .contact-card:nth-child(3) { transition-delay: 0.24s; }
+    .crow.c2 .contact-card:nth-child(1) { transition-delay: 0.36s; }
+    .crow.c2 .contact-card:nth-child(2) { transition-delay: 0.48s; }
     .contact-card:hover {
         transform: translateY(-6px);
         border-color: var(--gold);
@@ -275,58 +244,21 @@
         font-family: var(--font-mono); font-size: 0.72rem; color: rgba(180,255,210,0.55);
     }
 
-    /* шахматный порядок: две колонки, чётные карточки сдвинуты вниз */
-    @media (min-width: 760px) {
-        .contact-grid { grid-template-columns: repeat(2, 1fr); max-width: 980px; }
-        .contact-card:nth-child(even) { margin-top: 2.6rem; }
+    @media (max-width: 900px) {
+        .crow { grid-template-columns: repeat(2, 1fr); }
+        .crow.offset { grid-template-columns: repeat(2, 1fr); padding: 0; }
     }
-
-    /* ===== Compact footer: icon-only, clickable ===== */
-    .footer {
-        border-top: 1px solid rgba(255, 217, 122, 0.3);
-        background: rgba(6, 26, 18, 0.82);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        padding: 0.9rem 5%;
-    }
-    .footer-icons {
-        position: relative; z-index: 2;
-        display: flex; justify-content: center; align-items: center;
-        flex-wrap: wrap; gap: 1.4rem;
-    }
-    .footer-ico {
-        display: inline-flex; align-items: center; justify-content: center;
-        width: 38px; height: 38px;
-        border: 1px solid rgba(255,217,122,0.30);
-        border-radius: 999px;
-        color: var(--gold-light);
-        background: rgba(8,30,20,0.55);
-        text-decoration: none;
-        transition: border-color 0.3s, box-shadow 0.3s, color 0.3s, background 0.3s;
-    }
-    .footer-ico svg { width: 19px; height: 19px; display: block; }
-    .footer-ico:hover {
-        color: #fff;
-        border-color: var(--gold);
-        background: rgba(240,180,41,0.16);
-        box-shadow: 0 0 16px rgba(240,180,41,0.45), inset 0 0 8px rgba(45,224,138,0.18);
-    }
-    .footer-ico:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
-
-    @media (max-width: 720px) {
+    @media (max-width: 600px) {
+        .crow, .crow.offset { grid-template-columns: 1fr; padding: 0; }
         .vp-title { padding: 3rem 5% 1rem; }
         .contact-card .value { font-size: 0.92rem; }
-        .footer-icons { gap: 1.0rem; }
-        .footer-ico { width: 34px; height: 34px; }
-        .footer-ico svg { width: 17px; height: 17px; }
     }
     @media (prefers-reduced-motion: reduce) {
-        .header::after, .footer::after,
         .vp-sky, .vp-aurora, .vp-glow, .vp-flash, .vp-photo, .vp-bolt, .vp-bolt::before,
         .vp-meteors span, .vp-eruption, .vp-eruption::before, .vp-embers span {
             animation: none !important;
         }
-        .header::after, .footer::after, .vp-bolt, .vp-meteors, .vp-flash, .vp-embers { display: none; }
+        .vp-bolt, .vp-meteors, .vp-flash, .vp-embers { display: none; }
         .vp-photo { opacity: 0.4; transform: none; filter: brightness(0.5) saturate(0.8); }
         .vp-glow { opacity: 0.25; }
         .vp-eruption { opacity: 0.45; }
@@ -379,57 +311,58 @@
 
         <section class="contacts">
             <div class="contact-grid" id="contactGrid">
-                <a class="contact-card" href="mailto:obruc...y.ru" data-copy="obruc...y.ru" data-kind="copy">
-                    <span class="icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-                    </span>
-                    <span class="channel">Почта</span>
-                    <span class="value">obruc...y.ru</span>
-                    <span class="hint">нажмите, чтобы скопировать</span>
-                </a>
-
-                <a class="contact-card" href="tel:+79219075255" data-copy="+79219075255" data-kind="copy">
-                    <span class="icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.8 4.5-2.1 1.4a12 12 0 0 0 5.4 5.4l1.4-2.1L19.5 17V20a1.6 1.6 0 0 1-1.7 1.6A15.5 15.5 0 0 1 3.4 6.7 1.6 1.6 0 0 1 5 4z"/></svg>
-                    </span>
-                    <span class="channel">Телефон</span>
-                    <span class="value">+7 921 907-52-55</span>
-                    <span class="hint">нажмите, чтобы скопировать</span>
-                </a>
-
-                <a class="contact-card" href="https://max.ru/u/f9LHodD0cOKWcntss65WVoA8o01KDEMvTbo-1hdPmdqGAmrMUkt2fN1V4Ew" target="_blank" rel="noopener" data-kind="open">
-                    <span class="icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>
-                    </span>
-                    <span class="channel">MAX</span>
-                    <span class="value">мессенджер MAX</span>
-                    <span class="hint">откроется приглашение в MAX</span>
-                </a>
-
-                <a class="contact-card" href="https://vk.ru/andrey_obruch" target="_blank" rel="noopener" data-kind="open">
-                    <span class="icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><text x="12" y="16" text-anchor="middle" font-size="8.5" font-family="monospace" font-weight="700" fill="currentColor" stroke="none">VK</text></svg>
-                    </span>
-                    <span class="channel">ВКонтакте</span>
-                    <span class="value">vk.ru/andrey_obruch</span>
-                    <span class="hint">откроется профиль ВК</span>
-                </a>
-
-                <a class="contact-card" href="https://t.me/Volcano1965" target="_blank" rel="noopener" data-kind="open">
-                    <span class="icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4L3 11l5.5 2.2L9 19l3.2-3.4 4.3 3.2L21 4z"/><path d="M8.5 13.2L21 4"/></svg>
-                    </span>
-                    <span class="channel">Telegram</span>
-                    <span class="value">@Volcano1965</span>
-                    <span class="hint">откроется диалог в Telegram</span>
-                </a>
+                <div class="crow c1">
+                    <a class="contact-card" href="mailto:obruc...y.ru" data-copy="obruc...y.ru" data-kind="copy">
+                        <span class="icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                        </span>
+                        <span class="channel">Почта</span>
+                        <span class="value">obruc...y.ru</span>
+                        <span class="hint">нажмите, чтобы скопировать</span>
+                    </a>
+                    <a class="contact-card" href="tel:+79219075255" data-copy="+79219075255" data-kind="copy">
+                        <span class="icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.8 4.5-2.1 1.4a12 12 0 0 0 5.4 5.4l1.4-2.1L19.5 17V20a1.6 1.6 0 0 1-1.7 1.6A15.5 15.5 0 0 1 3.4 6.7 1.6 1.6 0 0 1 5 4z"/></svg>
+                        </span>
+                        <span class="channel">Телефон</span>
+                        <span class="value">+7 921 907-52-55</span>
+                        <span class="hint">нажмите, чтобы скопировать</span>
+                    </a>
+                    <a class="contact-card" href="https://max.ru/u/f9LHodD0cOKWcntss65WVoA8o01KDEMvTbo-1hdPmdqGAmrMUkt2fN1V4Ew" target="_blank" rel="noopener" data-kind="open">
+                        <span class="icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>
+                        </span>
+                        <span class="channel">MAX</span>
+                        <span class="value">мессенджер MAX</span>
+                        <span class="hint">откроется приглашение в MAX</span>
+                    </a>
+                </div>
+                <div class="crow c2 offset">
+                    <a class="contact-card" href="https://vk.ru/andrey_obruch" target="_blank" rel="noopener" data-kind="open">
+                        <span class="icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><text x="12" y="16" text-anchor="middle" font-size="8.5" font-family="monospace" font-weight="700" fill="currentColor" stroke="none">VK</text></svg>
+                        </span>
+                        <span class="channel">ВКонтакте</span>
+                        <span class="value">vk.ru/andrey_obruch</span>
+                        <span class="hint">откроется профиль ВК</span>
+                    </a>
+                    <a class="contact-card" href="https://t.me/Volcano1965" target="_blank" rel="noopener" data-kind="open">
+                        <span class="icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4L3 11l5.5 2.2L9 19l3.2-3.4 4.3 3.2L21 4z"/><path d="M8.5 13.2L21 4"/></svg>
+                        </span>
+                        <span class="channel">Telegram</span>
+                        <span class="value">@Volcano1965</span>
+                        <span class="hint">откроется диалог в Telegram</span>
+                    </a>
+                </div>
             </div>
         </section>
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <footer class="footer">
+    <footer class="site-footer">
+        <p class="copy">&#169; 2026 Volcano Portfolio.</p>
         <div class="footer-icons">
             <a class="footer-ico" href="tel:+79219075255" aria-label="Позвонить">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.8 4.5-2.1 1.4a12 12 0 0 0 5.4 5.4l1.4-2.1L19.5 17V20a1.6 1.6 0 0 1-1.7 1.6A15.5 15.5 0 0 1 3.4 6.7 1.6 1.6 0 0 1 5 4z"/></svg>
