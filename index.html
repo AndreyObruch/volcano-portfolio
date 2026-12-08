@@ -21,13 +21,12 @@
         background: #04140d;
         isolation: isolate;
     }
-    .hl-sky, .hl-aurora, .hl-glow, .hl-flash, .hl-bolt, .hl-meteors, .hl-vignette, .hl-content {
+    .hl-sky, .hl-aurora, .hl-glow, .hl-flash, .hl-bolt, .hl-meteors, .hl-eruption, .hl-embers, .hl-vignette, .hl-content {
         position: absolute;
         inset: 0;
         pointer-events: none;
     }
 
-    /* стартовый фон (зарево) — потом перекрывается картинкой целиком */
     .hl-sky {
         z-index: 1;
         background:
@@ -60,14 +59,16 @@
         background: radial-gradient(48% 38% at 50% 92%, rgba(180, 255, 150, 0.55) 0%, rgba(90, 230, 140, 0.30) 30%, rgba(40, 180, 110, 0.12) 55%, transparent 75%);
         animation: skyIn 1.2s ease-out 0.2s both, glowBreathe 6.5s ease-in-out 1.5s infinite;
     }
+    /* серебряно-золотые всполохи неба */
     .hl-flash {
         z-index: 9;
-        background: radial-gradient(70% 50% at 50% 20%, rgba(190, 255, 220, 0.18) 0%, transparent 60%);
+        background:
+            radial-gradient(60% 45% at 50% 18%, rgba(255, 248, 224, 0.20) 0%, transparent 60%),
+            radial-gradient(50% 40% at 50% 22%, rgba(240, 180, 41, 0.16) 0%, transparent 62%);
         opacity: 0;
         animation: flashPulse 7s ease-in-out 1.2s infinite;
     }
 
-    /* фон-картинка: полноэкранный, проявляется наездом поверх зарева, в финале закрывает CSS-небо целиком */
     .hl-photo {
         position: absolute;
         z-index: 4;
@@ -82,13 +83,53 @@
             lavaPulse 5s ease-in-out 2.6s infinite;
     }
 
+    /* лёгкое красноватое извержение из жерла */
+    .hl-eruption {
+        z-index: 4;
+        inset: auto;
+        left: 50%;
+        top: 60%;
+        width: 46vmin;
+        height: 46vmin;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        mix-blend-mode: screen;
+        background:
+            radial-gradient(closest-side, rgba(255, 120, 60, 0.42) 0%, rgba(220, 70, 40, 0.26) 32%, rgba(150, 40, 30, 0.12) 55%, transparent 78%);
+        filter: blur(6px);
+        opacity: 0;
+        animation: eruptGlow 4.2s ease-in-out 1.8s infinite;
+    }
+    .hl-embers { z-index: 5; overflow: hidden; }
+    .hl-embers span {
+        position: absolute;
+        left: 50%;
+        top: 60%;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #ffe6c0 0%, #ff7a3c 50%, rgba(220, 60, 30, 0) 100%);
+        box-shadow: 0 0 8px rgba(255, 110, 60, 0.85), 0 0 16px rgba(220, 60, 30, 0.45);
+        opacity: 0;
+        animation: emberRise ease-out infinite;
+    }
+    .hl-embers span:nth-child(1) { animation-duration: 3.4s; animation-delay: 2.0s; --dx: -3vmin; }
+    .hl-embers span:nth-child(2) { animation-duration: 4.1s; animation-delay: 2.6s; --dx:  2vmin; }
+    .hl-embers span:nth-child(3) { animation-duration: 3.0s; animation-delay: 3.2s; --dx: -1vmin; transform: scale(1.3); }
+    .hl-embers span:nth-child(4) { animation-duration: 4.6s; animation-delay: 3.8s; --dx:  4vmin; }
+    .hl-embers span:nth-child(5) { animation-duration: 3.7s; animation-delay: 4.4s; --dx: -4vmin; transform: scale(0.8); }
+    .hl-embers span:nth-child(6) { animation-duration: 4.3s; animation-delay: 5.0s; --dx:  1vmin; }
+    .hl-embers span:nth-child(7) { animation-duration: 3.2s; animation-delay: 5.6s; --dx: -2vmin; transform: scale(1.1); }
+    .hl-embers span:nth-child(8) { animation-duration: 4.8s; animation-delay: 6.2s; --dx:  3vmin; transform: scale(0.9); }
+
+    /* серебряно-золотые молнии */
     .hl-bolt {
-        z-index: 5;
+        z-index: 6;
         inset: auto;
         width: 3px;
         height: 38%;
-        background: linear-gradient(180deg, rgba(220, 255, 240, 0) 0%, rgba(220, 255, 240, 0.95) 45%, rgba(150, 255, 210, 0.6) 70%, rgba(220, 255, 240, 0) 100%);
-        filter: drop-shadow(0 0 8px rgba(180, 255, 220, 0.8));
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 35%, #ffd97a 60%, #f0b429 80%, rgba(240, 180, 41, 0) 100%);
+        filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85)) drop-shadow(0 0 12px rgba(240, 180, 41, 0.7));
         opacity: 0;
         transform-origin: top center;
     }
@@ -97,6 +138,7 @@
     .hl-bolt.b3 { left: 52%; top: 2%; height: 26%; transform: rotate(3deg); animation: boltFlash 11s linear 5.6s infinite; }
     .hl-bolt.b4 { left: 33%; top: 8%; height: 22%; transform: rotate(-5deg); animation: boltFlash 8s linear 7.1s infinite; }
 
+    /* метеоры: два направления */
     .hl-meteors { z-index: 6; overflow: hidden; }
     .hl-meteors span {
         position: absolute;
@@ -107,7 +149,7 @@
         background: radial-gradient(circle, #fff0f6 0%, #ffb3d9 45%, rgba(255, 126, 182, 0) 100%);
         box-shadow: 0 0 10px rgba(255, 150, 200, 0.9), 0 0 22px rgba(255, 110, 170, 0.5);
         opacity: 0;
-        animation: meteorFall linear infinite;
+        animation: meteorFallR linear infinite;
     }
     .hl-meteors span::before {
         content: "";
@@ -121,15 +163,26 @@
         transform: rotate(34deg);
         transform-origin: right center;
     }
-    .hl-meteors span:nth-child(1) { left: 12%; animation-duration: 4.2s; animation-delay: 1.6s; }
-    .hl-meteors span:nth-child(2) { left: 34%; animation-duration: 5.4s; animation-delay: 3.1s; transform: scale(0.8); }
-    .hl-meteors span:nth-child(3) { left: 58%; animation-duration: 3.8s; animation-delay: 2.2s; transform: scale(1.2); }
-    .hl-meteors span:nth-child(4) { left: 76%; animation-duration: 6.0s; animation-delay: 4.4s; transform: scale(0.7); }
-    .hl-meteors span:nth-child(5) { left: 24%; animation-duration: 4.8s; animation-delay: 5.7s; }
-    .hl-meteors span:nth-child(6) { left: 48%; animation-duration: 5.1s; animation-delay: 6.9s; transform: scale(0.9); }
-    .hl-meteors span:nth-child(7) { left: 68%; animation-duration: 4.0s; animation-delay: 8.2s; transform: scale(1.1); }
-    .hl-meteors span:nth-child(8) { left: 88%; animation-duration: 5.6s; animation-delay: 9.4s; transform: scale(0.75); }
-    .hl-meteors span:nth-child(9) { left: 6%;  animation-duration: 4.5s; animation-delay: 10.6s; transform: scale(0.85); }
+    .hl-meteors span.m-l { animation-name: meteorFallL; }
+    .hl-meteors span.m-l::before {
+        right: auto;
+        left: 2px;
+        background: linear-gradient(270deg, rgba(255, 180, 215, 0) 0%, rgba(255, 180, 215, 0.55) 60%, #ffd9ea 100%);
+        transform: rotate(-34deg);
+        transform-origin: left center;
+    }
+    /* вправо-вниз */
+    .hl-meteors span.r1 { left: 12%; animation-duration: 4.2s; animation-delay: 1.6s; }
+    .hl-meteors span.r2 { left: 34%; animation-duration: 5.4s; animation-delay: 3.1s; transform: scale(0.8); }
+    .hl-meteors span.r3 { left: 58%; animation-duration: 3.8s; animation-delay: 2.2s; transform: scale(1.2); }
+    .hl-meteors span.r4 { left: 24%; animation-duration: 4.8s; animation-delay: 5.7s; }
+    .hl-meteors span.r5 { left: 48%; animation-duration: 5.1s; animation-delay: 6.9s; transform: scale(0.9); }
+    /* влево-вниз (старт справа) */
+    .hl-meteors span.l1 { left: 88%; animation-duration: 4.0s; animation-delay: 2.4s; transform: scale(1.1); }
+    .hl-meteors span.l2 { left: 76%; animation-duration: 5.6s; animation-delay: 4.4s; transform: scale(0.7); }
+    .hl-meteors span.l3 { left: 64%; animation-duration: 4.5s; animation-delay: 8.2s; transform: scale(0.85); }
+    .hl-meteors span.l4 { left: 94%; animation-duration: 5.0s; animation-delay: 9.4s; }
+    .hl-meteors span.l5 { left: 70%; animation-duration: 3.9s; animation-delay: 10.6s; transform: scale(1.05); }
 
     .hl-vignette {
         z-index: 7;
@@ -180,20 +233,6 @@
         color: #fff;
         box-shadow: 0 0 26px rgba(120, 255, 190, 0.55), inset 0 0 14px rgba(45, 224, 138, 0.28);
     }
-    .hl-scroll {
-        position: absolute;
-        z-index: 10;
-        left: 50%;
-        bottom: 18px;
-        transform: translateX(-50%);
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        color: rgba(180, 255, 210, 0.55);
-        animation: fadeUp 1s ease-out 3.1s both, bob 2.4s ease-in-out 3.9s infinite;
-        pointer-events: none;
-    }
 
     @keyframes skyIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes auroraDrift {
@@ -220,6 +259,16 @@
         0%, 100% { filter: brightness(1) saturate(1); }
         50%      { filter: brightness(1.12) saturate(1.1); }
     }
+    @keyframes eruptGlow {
+        0%, 100% { opacity: 0.35; transform: translate(-50%, -50%) scale(0.92); }
+        45%      { opacity: 0.85; transform: translate(-50%, -50%) scale(1.05); }
+        60%      { opacity: 0.55; transform: translate(-50%, -50%) scale(0.98); }
+    }
+    @keyframes emberRise {
+        0%   { opacity: 0; transform: translate(0, 0) scale(1); }
+        12%  { opacity: 1; }
+        100% { opacity: 0; transform: translate(var(--dx), -34vmin) scale(0.4); }
+    }
     @keyframes boltFlash {
         0%, 90%, 100% { opacity: 0; }
         91%           { opacity: 1; }
@@ -227,103 +276,37 @@
         93%           { opacity: 0.9; }
         95%           { opacity: 0; }
     }
-    @keyframes meteorFall {
+    @keyframes meteorFallR {
         0%   { opacity: 0; transform: translate(0, 0) rotate(34deg) scale(1); }
         8%   { opacity: 1; }
         92%  { opacity: 1; }
         100% { opacity: 0; transform: translate(46vw, 96vh) rotate(34deg) scale(0.6); }
     }
+    @keyframes meteorFallL {
+        0%   { opacity: 0; transform: translate(0, 0) rotate(-34deg) scale(1); }
+        8%   { opacity: 1; }
+        92%  { opacity: 1; }
+        100% { opacity: 0; transform: translate(-46vw, 96vh) rotate(-34deg) scale(0.6); }
+    }
     @keyframes fadeUp {
         from { opacity: 0; transform: translateY(16px); }
         to   { opacity: 1; transform: translateY(0); }
     }
-    @keyframes bob {
-        0%, 100% { transform: translateX(-50%) translateY(0); }
-        50%      { transform: translateX(-50%) translateY(5px); }
-    }
-
-    /* ===== Section preview (home) ===== */
-    .preview { padding: 5rem 5%; position: relative; z-index: 1; }
-    .preview h2 {
-        font-family: var(--font-display);
-        font-weight: 600;
-        font-size: 2rem;
-        text-align: center;
-        color: var(--gold-light);
-        margin-bottom: 0.6rem;
-        text-shadow: 0 0 24px rgba(240, 180, 41, 0.3);
-    }
-    .preview .preview-lead {
-        text-align: center;
-        color: #9fb3bd;
-        max-width: 720px;
-        margin: 0 auto 2.6rem;
-    }
-    .preview-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 1.6rem;
-        max-width: 1100px;
-        margin: 0 auto;
-    }
-    .preview-card {
-        display: flex;
-        flex-direction: column;
-        min-height: 200px;
-        padding: 2rem;
-        border: 1px solid rgba(255, 217, 122, 0.25);
-        border-radius: 6px;
-        background: linear-gradient(180deg, rgba(8, 30, 20, 0.6), rgba(4, 14, 9, 0.6));
-        text-decoration: none;
-        color: inherit;
-        transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-    }
-    .preview-card:hover {
-        transform: translateY(-5px);
-        border-color: var(--gold);
-        box-shadow: 0 0 22px rgba(240, 180, 41, 0.18);
-    }
-    .preview-card .pc-kicker {
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        color: var(--comp);
-        margin-bottom: 0.7rem;
-    }
-    .preview-card h3 {
-        font-family: var(--font-display);
-        font-weight: 500;
-        font-size: 1.3rem;
-        color: #fff;
-        margin: 0 0 0.6rem;
-    }
-    .preview-card p { color: #aab8be; margin: 0 0 1.2rem; flex: 1; }
-    .preview-card .pc-link { color: var(--gold-light); font-weight: 600; }
-    .preview-soon {
-        max-width: 1100px;
-        margin: 2.2rem auto 0;
-        padding: 1.4rem 1.8rem;
-        border: 1px dashed rgba(120, 255, 190, 0.35);
-        border-radius: 6px;
-        background: rgba(45, 224, 138, 0.05);
-        color: #bcd6c6;
-        font-size: 0.95rem;
-    }
-    .preview-soon b { color: #d8ffe6; font-weight: 600; }
 
     @media (max-width: 720px) {
         .hl-content { top: 18%; }
-        .preview { padding: 3.5rem 5%; }
+        .hl-eruption { width: 60vmin; height: 60vmin; top: 62%; }
+        .hl-embers span { top: 62%; }
     }
     @media (prefers-reduced-motion: reduce) {
         .hl-sky, .hl-aurora, .hl-glow, .hl-flash, .hl-photo, .hl-bolt, .hl-meteors span,
-        .hl-content h1, .hl-content .btn-cta, .hl-scroll {
+        .hl-eruption, .hl-embers span, .hl-content h1, .hl-content .btn-cta {
             animation: none !important;
         }
-        .hl-bolt, .hl-meteors, .hl-flash { display: none; }
+        .hl-bolt, .hl-meteors, .hl-flash, .hl-embers { display: none; }
+        .hl-eruption { opacity: 0.5; }
         .hl-photo { opacity: 1; transform: none; filter: none; }
-        .hl-content h1, .hl-content .btn-cta, .hl-scroll { opacity: 1; transform: none; }
+        .hl-content h1, .hl-content .btn-cta { opacity: 1; transform: none; }
     }
     </style>
 </head>
@@ -346,48 +329,26 @@
             <div class="hl-aurora" aria-hidden="true"></div>
             <div class="hl-glow" aria-hidden="true"></div>
             <img class="hl-photo" src="img/hero-base.jpg" alt="" aria-hidden="true">
+            <div class="hl-eruption" aria-hidden="true"></div>
+            <div class="hl-embers" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+            </div>
             <div class="hl-bolt b1" aria-hidden="true"></div>
             <div class="hl-bolt b2" aria-hidden="true"></div>
             <div class="hl-bolt b3" aria-hidden="true"></div>
             <div class="hl-bolt b4" aria-hidden="true"></div>
             <div class="hl-meteors" aria-hidden="true">
-                <span></span><span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span>
+                <span class="r1"></span><span class="r2"></span><span class="r3"></span>
+                <span class="r4"></span><span class="r5"></span>
+                <span class="m-l l1"></span><span class="m-l l2"></span><span class="m-l l3"></span>
+                <span class="m-l l4"></span><span class="m-l l5"></span>
             </div>
             <div class="hl-vignette" aria-hidden="true"></div>
             <div class="hl-flash" aria-hidden="true"></div>
             <div class="hl-content">
                 <h1>Volcano Portfolio</h1>
                 <a class="btn-cta" href="projects.html">Смотреть проекты</a>
-            </div>
-            <div class="hl-scroll" aria-hidden="true">&#8595; разделы</div>
-        </section>
-
-        <section class="preview" id="sections">
-            <h2>Разделы витрины</h2>
-            <p class="preview-lead">Портфолио растёт как многостраничник: отдельно проекты, отдельно человек и контакты. Ниже &#8212; куда вести дальше.</p>
-            <div class="preview-grid">
-                <a class="preview-card" href="projects.html">
-                    <span class="pc-kicker">Витрина</span>
-                    <h3>Проекты</h3>
-                    <p>Карточки-обложки рабочих проектов: WMS, торговый советник, обучающие приложения, библиотека промптов, поисковый агент, цифровой двойник, CRM. У каждого &#8212; презентация и рабочий адрес.</p>
-                    <span class="pc-link">Открыть &#8594;</span>
-                </a>
-                <a class="preview-card" href="about.html">
-                    <span class="pc-kicker">Профиль</span>
-                    <h3>О себе</h3>
-                    <p>Кто собирает эти проекты, каким стеком и с каким ИИ-напарником. Метод: человеческое решение поверх машинного сигнала.</p>
-                    <span class="pc-link">Открыть &#8594;</span>
-                </a>
-                <a class="preview-card" href="contact.html">
-                    <span class="pc-kicker">Связь</span>
-                    <h3>Контакты</h3>
-                    <p>Telegram, почта, GitHub и MAX &#8212; копирование в один клик на десктопе, нативные переходы на мобильных.</p>
-                    <span class="pc-link">Открыть &#8594;</span>
-                </a>
-            </div>
-            <div class="preview-soon">
-                <b>Задел на будущее.</b> В витрину будут добавлены дизайн-наработки из Figma (точная сетка, токены, состояния) и посадочные страницы на Tilda. Структура страниц и стили уже рассчитаны под это расширение.
             </div>
         </section>
     </main>
