@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Volcano Portfolio">
+  <defs>
+    <linearGradient id="lava" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff0c0"/>
+      <stop offset="35%" stop-color="#ffd97a"/>
+      <stop offset="70%" stop-color="#f0b429"/>
+      <stop offset="100%" stop-color="#d98a1e"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- lava glow under the mark -->
+  <polygon points="100,44 156,44 140,120 132,176 128,224 124,176 116,120" fill="url(#lava)" opacity="0.45" filter="url(#glow)"/>
+
+  <!-- left wing facets -->
+  <polygon points="34,30 86,30 104,110 70,120" fill="#1aa06a"/>
+  <polygon points="70,120 104,110 120,170 100,180" fill="#0f7a4e"/>
+  <polygon points="100,180 120,170 128,224" fill="#0a5c3a"/>
+
+  <!-- right wing facets -->
+  <polygon points="222,30 170,30 152,110 186,120" fill="#15925e"/>
+  <polygon points="186,120 152,110 136,170 156,180" fill="#0c6b44"/>
+  <polygon points="156,180 136,170 128,224" fill="#084e31"/>
+
+  <!-- lava core in the groove -->
+  <polygon points="100,44 156,44 140,120 132,176 128,224 124,176 116,120" fill="url(#lava)"/>
+  <polygon points="120,52 136,52 130,120 128,150 126,120" fill="#fff3d0" opacity="0.7"/>
+</svg>
