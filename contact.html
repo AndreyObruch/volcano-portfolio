@@ -42,15 +42,6 @@
         70%  { transform: translateX(320%) skewX(-18deg); opacity: 0; }
         100% { transform: translateX(320%) skewX(-18deg); opacity: 0; }
     }
-    /* footer matches header: dark glass + gold hairline */
-    .footer {
-        border-top: 1px solid rgba(255, 217, 122, 0.3);
-        background: rgba(6, 26, 18, 0.82);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        color: #b9cdbf;
-    }
-    .footer p { position: relative; z-index: 2; }
 
     /* ===== Fixed volcano stage (page background) ===== */
     .vp-stage {
@@ -192,7 +183,6 @@
             linear-gradient(180deg, rgba(2,8,5,0.35) 0%, transparent 30%);
         transition: background 1.4s ease;
     }
-    /* dim after intro so contact cards read clearly */
     .vp-stage.dimmed .vp-photo { opacity: 0.4; filter: brightness(0.5) saturate(0.8); }
     .vp-stage.dimmed .vp-glow { opacity: 0.25; }
     .vp-stage.dimmed .vp-flash { animation-duration: 6s; }
@@ -246,8 +236,8 @@
 
     .contacts { padding: 1.5rem 5% 4rem; }
     .contact-grid {
-        display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 1.6rem; max-width: 1100px; margin: 0 auto;
+        display: grid; grid-template-columns: 1fr;
+        gap: 1.6rem; max-width: 880px; margin: 0 auto;
     }
     .contact-card {
         position: relative; display: flex; flex-direction: column; gap: 0.55rem;
@@ -284,16 +274,51 @@
         margin-top: auto; padding-top: 0.6rem;
         font-family: var(--font-mono); font-size: 0.72rem; color: rgba(180,255,210,0.55);
     }
-    .contact-note {
-        max-width: 1100px; margin: 2.2rem auto 0; padding: 1.3rem 1.7rem;
-        border: 1px dashed rgba(120,255,190,0.35); border-radius: 6px;
-        background: rgba(45,224,138,0.05); color: #bcd6c6; font-size: 0.95rem; text-align: center;
+
+    /* шахматный порядок: две колонки, чётные карточки сдвинуты вниз */
+    @media (min-width: 760px) {
+        .contact-grid { grid-template-columns: repeat(2, 1fr); max-width: 980px; }
+        .contact-card:nth-child(even) { margin-top: 2.6rem; }
     }
-    .contact-note b { color: #d8ffe6; font-weight: 600; }
+
+    /* ===== Compact footer: icon-only, clickable ===== */
+    .footer {
+        border-top: 1px solid rgba(255, 217, 122, 0.3);
+        background: rgba(6, 26, 18, 0.82);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 0.9rem 5%;
+    }
+    .footer-icons {
+        position: relative; z-index: 2;
+        display: flex; justify-content: center; align-items: center;
+        flex-wrap: wrap; gap: 1.4rem;
+    }
+    .footer-ico {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 38px; height: 38px;
+        border: 1px solid rgba(255,217,122,0.30);
+        border-radius: 999px;
+        color: var(--gold-light);
+        background: rgba(8,30,20,0.55);
+        text-decoration: none;
+        transition: border-color 0.3s, box-shadow 0.3s, color 0.3s, background 0.3s;
+    }
+    .footer-ico svg { width: 19px; height: 19px; display: block; }
+    .footer-ico:hover {
+        color: #fff;
+        border-color: var(--gold);
+        background: rgba(240,180,41,0.16);
+        box-shadow: 0 0 16px rgba(240,180,41,0.45), inset 0 0 8px rgba(45,224,138,0.18);
+    }
+    .footer-ico:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
 
     @media (max-width: 720px) {
         .vp-title { padding: 3rem 5% 1rem; }
         .contact-card .value { font-size: 0.92rem; }
+        .footer-icons { gap: 1.0rem; }
+        .footer-ico { width: 34px; height: 34px; }
+        .footer-ico svg { width: 17px; height: 17px; }
     }
     @media (prefers-reduced-motion: reduce) {
         .header::after, .footer::after,
@@ -306,6 +331,7 @@
         .vp-glow { opacity: 0.25; }
         .vp-eruption { opacity: 0.45; }
         .vp-title, .contact-card { opacity: 1; transform: none; }
+        .contact-card:hover { transform: none; }
     }
     </style>
 </head>
@@ -398,17 +424,29 @@
                     <span class="hint">откроется диалог в Telegram</span>
                 </a>
             </div>
-
-            <div class="contact-note">
-                <b>Как быстро связаться.</b> Для срочных вопросов &#8212; MAX или телефон; для документов и деталей &#8212; почта. Отвечаю в будни с 9:00.
-            </div>
         </section>
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <footer class="footer">
-        <p>&#169; 2026 Volcano Portfolio.</p>
+        <div class="footer-icons">
+            <a class="footer-ico" href="tel:+79219075255" aria-label="Позвонить">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.8 4.5-2.1 1.4a12 12 0 0 0 5.4 5.4l1.4-2.1L19.5 17V20a1.6 1.6 0 0 1-1.7 1.6A15.5 15.5 0 0 1 3.4 6.7 1.6 1.6 0 0 1 5 4z"/></svg>
+            </a>
+            <a class="footer-ico" href="mailto:obruc...y.ru" aria-label="Написать на почту">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            </a>
+            <a class="footer-ico" href="https://max.ru/u/f9LHodD0cOKWcntss65WVoA8o01KDEMvTbo-1hdPmdqGAmrMUkt2fN1V4Ew" target="_blank" rel="noopener" aria-label="MAX">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>
+            </a>
+            <a class="footer-ico" href="https://vk.ru/andrey_obruch" target="_blank" rel="noopener" aria-label="ВКонтакте">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><text x="12" y="16" text-anchor="middle" font-size="8.5" font-family="monospace" font-weight="700" fill="currentColor" stroke="none">VK</text></svg>
+            </a>
+            <a class="footer-ico" href="https://t.me/Volcano1965" target="_blank" rel="noopener" aria-label="Telegram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4L3 11l5.5 2.2L9 19l3.2-3.4 4.3 3.2L21 4z"/><path d="M8.5 13.2L21 4"/></svg>
+            </a>
+        </div>
     </footer>
 
     <script>
@@ -470,7 +508,6 @@
                         showToast(ok ? ('Скопировано: ' + val) : ('Не удалось скопировать: ' + val));
                     });
                 }
-                /* kind === 'open' and mobile copy/native: let the browser follow href */
             });
         }
     })();
