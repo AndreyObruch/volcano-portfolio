@@ -27,7 +27,7 @@
         pointer-events: none;
     }
 
-    /* 1) фон появляется первым */
+    /* стартовый фон (зарево) — потом перекрывается картинкой целиком */
     .hl-sky {
         z-index: 1;
         background:
@@ -60,7 +60,6 @@
         background: radial-gradient(48% 38% at 50% 92%, rgba(180, 255, 150, 0.55) 0%, rgba(90, 230, 140, 0.30) 30%, rgba(40, 180, 110, 0.12) 55%, transparent 75%);
         animation: skyIn 1.2s ease-out 0.2s both, glowBreathe 6.5s ease-in-out 1.5s infinite;
     }
-    /* глобальные всполохи неба */
     .hl-flash {
         z-index: 9;
         background: radial-gradient(70% 50% at 50% 20%, rgba(190, 255, 220, 0.18) 0%, transparent 60%);
@@ -68,25 +67,21 @@
         animation: flashPulse 7s ease-in-out 1.2s infinite;
     }
 
-    /* 2) вулкан проявляется вторым (верх фото мягко тает в CSS-небо) */
+    /* фон-картинка: полноэкранный, проявляется наездом поверх зарева, в финале закрывает CSS-небо целиком */
     .hl-photo {
         position: absolute;
         z-index: 4;
-        left: 0; right: 0; bottom: 0;
+        inset: 0;
         width: 100%;
-        height: auto;
+        height: 100%;
         object-fit: cover;
         object-position: center bottom;
         pointer-events: none;
-        -webkit-mask-image: linear-gradient(to top, #000 0%, #000 58%, transparent 86%);
-        mask-image: linear-gradient(to top, #000 0%, #000 58%, transparent 86%);
-        clip-path: inset(46% 0 0 0);
         animation:
-            volcanoReveal 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.9s both,
-            lavaPulse 4.5s ease-in-out 2.4s infinite;
+            photoReveal 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.9s both,
+            lavaPulse 5s ease-in-out 2.6s infinite;
     }
 
-    /* молнии */
     .hl-bolt {
         z-index: 5;
         inset: auto;
@@ -102,7 +97,6 @@
     .hl-bolt.b3 { left: 52%; top: 2%; height: 26%; transform: rotate(3deg); animation: boltFlash 11s linear 5.6s infinite; }
     .hl-bolt.b4 { left: 33%; top: 8%; height: 22%; transform: rotate(-5deg); animation: boltFlash 8s linear 7.1s infinite; }
 
-    /* 3) розоватые звёзды-камни */
     .hl-meteors { z-index: 6; overflow: hidden; }
     .hl-meteors span {
         position: absolute;
@@ -144,7 +138,6 @@
             linear-gradient(180deg, rgba(2, 8, 5, 0.35) 0%, transparent 30%);
     }
 
-    /* 4) надпись (меньше) и 5) кнопка */
     .hl-content {
         z-index: 10;
         inset: auto 0 auto 0;
@@ -218,14 +211,14 @@
         94%           { opacity: 0.7; }
         96%           { opacity: 0; }
     }
-    @keyframes volcanoReveal {
-        from { clip-path: inset(97% 0 0 0); opacity: 0; transform: translateY(26px); filter: brightness(1.6); }
-        60%  { opacity: 1; }
-        to   { clip-path: inset(46% 0 0 0); opacity: 1; transform: translateY(0); filter: brightness(1); }
+    @keyframes photoReveal {
+        from { opacity: 0; transform: scale(1.08); filter: brightness(1.5); }
+        55%  { opacity: 1; }
+        to   { opacity: 1; transform: scale(1); filter: brightness(1); }
     }
     @keyframes lavaPulse {
         0%, 100% { filter: brightness(1) saturate(1); }
-        50%      { filter: brightness(1.14) saturate(1.12); }
+        50%      { filter: brightness(1.12) saturate(1.1); }
     }
     @keyframes boltFlash {
         0%, 90%, 100% { opacity: 0; }
@@ -321,7 +314,6 @@
 
     @media (max-width: 720px) {
         .hl-content { top: 18%; }
-        .hl-photo { -webkit-mask-image: linear-gradient(to top, #000 0%, #000 50%, transparent 80%); mask-image: linear-gradient(to top, #000 0%, #000 50%, transparent 80%); }
         .preview { padding: 3.5rem 5%; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -330,7 +322,7 @@
             animation: none !important;
         }
         .hl-bolt, .hl-meteors, .hl-flash { display: none; }
-        .hl-photo { clip-path: inset(46% 0 0 0); opacity: 1; transform: none; filter: none; }
+        .hl-photo { opacity: 1; transform: none; filter: none; }
         .hl-content h1, .hl-content .btn-cta, .hl-scroll { opacity: 1; transform: none; }
     }
     </style>
