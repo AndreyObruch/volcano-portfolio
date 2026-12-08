@@ -40,6 +40,37 @@
         100% { transform: translateX(320%) skewX(-18deg); opacity: 0; }
     }
 
+    /* ===== Footer matches header (dark glass + silver-gold sweep) ===== */
+    .footer {
+        position: relative;
+        z-index: 3;
+        overflow: hidden;
+        border-top: 1px solid rgba(255, 217, 122, 0.3);
+        background: rgba(6, 26, 18, 0.82);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        color: #b9cdbf;
+    }
+    .footer::after {
+        content: "";
+        position: absolute;
+        top: 0; left: 0;
+        width: 40%; height: 100%;
+        pointer-events: none;
+        background: linear-gradient(100deg,
+            rgba(255,255,255,0) 0%,
+            rgba(255,250,235,0.10) 35%,
+            rgba(255,236,180,0.34) 50%,
+            rgba(255,250,235,0.10) 65%,
+            rgba(255,255,255,0) 100%);
+        filter: blur(2px);
+        mix-blend-mode: screen;
+        transform: translateX(-130%) skewX(-18deg);
+        animation: headerSweep 6.5s ease-in-out 0.4s infinite;
+        z-index: 1;
+    }
+    .footer p { position: relative; z-index: 2; }
+
     /* ===== Fixed volcano stage (background of the whole page) ===== */
     .vp-stage {
         position: fixed;
@@ -372,12 +403,12 @@
         .vp-title { padding: 3rem 5% 0.6rem; }
     }
     @media (prefers-reduced-motion: reduce) {
-        .header::after,
+        .header::after, .footer::after,
         .vp-sky, .vp-aurora, .vp-glow, .vp-flash, .vp-photo, .vp-bolt, .vp-bolt::before,
         .vp-meteors span, .vp-eruption, .vp-eruption::before, .vp-embers span {
             animation: none !important;
         }
-        .header::after, .vp-bolt, .vp-meteors, .vp-flash, .vp-embers { display: none; }
+        .header::after, .footer::after, .vp-bolt, .vp-meteors, .vp-flash, .vp-embers { display: none; }
         .vp-photo { opacity: 0.5; transform: none; filter: brightness(0.55) saturate(0.85); }
         .vp-glow { opacity: 0.3; }
         .vp-eruption { opacity: 0.5; }
@@ -1505,7 +1536,7 @@
     </template>
 
     <footer class="footer">
-        <p>&#169; 2026 Volcano Portfolio &#183; витрина проектов Андрея Обруча.</p>
+        <p>&#169; 2026 Volcano Portfolio.</p>
     </footer>
 
     <script src="scripts.js?v=13"></script>
@@ -1525,7 +1556,6 @@
 
         if (reduce || !stage) { revealAll(); return; }
 
-        // intro plays (sky -> volcano -> eruption/lightning/meteors), then stage loses density and rows cascade in
         setTimeout(function () {
             stage.classList.add('dimmed');
             if (title) title.classList.add('in');
@@ -1541,7 +1571,6 @@
                 rows.forEach(function (r) { r.classList.add('in'); });
             }
 
-            // top rows fade out as they scroll past the header
             var ticking = false;
             function onScroll() {
                 if (ticking) return;
