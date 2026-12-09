@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>О себе &#8212; Volcano Portfolio</title>
-    <meta name="description" content="Андрей Обруч: специалист по внедрению ИИ. Диплом о переподготовке 2026, сертификаты Tilda и Figma, рабочий стек, метод human-in-the-loop и девять рабочих проектов.">
+    <meta name="description" content="Андрей Обруч: специалист по внедрению ИИ. Диплом о переподготовке 2026, сертификаты Tilda и Figma, рабочий стек и девять рабочих ИИ-приложений.">
     <link rel="icon" href="img/logo.svg" type="image/svg+xml">
     <link rel="preload" as="image" href="img/hero-base.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -82,21 +82,26 @@
     .sec-kicker { font-family: var(--font-mono); font-size: .72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--comp); display: block; margin-bottom: .5rem; }
     .sec-title { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.3rem,3vw,1.8rem); color: var(--gold-light); margin: 0 0 1.2rem; text-shadow: 0 0 18px rgba(240,180,41,.3); }
 
+    /* subtle emphasis */
+    .hl { color: #ffe9a8; font-weight: 600; }
+    .bio p { color: #cfe0d6; font-size: 1.02rem; line-height: 1.7; margin: 0 0 .9rem; max-width: 780px; }
+    .bio p:last-child { margin-bottom: 0; }
+
     /* profile */
     .profile { display: grid; grid-template-columns: 220px 1fr; gap: 2rem; align-items: start; }
     .portrait { position: relative; width: 220px; height: 260px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,217,122,.35); box-shadow: 0 0 26px rgba(45,224,138,.18), 0 12px 30px rgba(0,0,0,.5); background: radial-gradient(120% 100% at 30% 20%, #123c28 0%, #071b12 70%); }
     .portrait .mono { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 700; font-size: 4rem; color: var(--gold-light); text-shadow: 0 0 24px rgba(240,180,41,.5); }
     .portrait img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block; }
     .profile h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.4rem,3.4vw,2rem); color: #fff; margin: 0 0 .4rem; }
-    .profile .role { font-family: var(--font-mono); font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--comp); margin: 0 0 1rem; }
-    .profile .bio { color: #cfe0d6; font-size: 1.02rem; line-height: 1.65; margin: 0 0 1.2rem; max-width: 760px; }
-    .facts { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .profile .role { font-family: var(--font-mono); font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--comp); margin: 0 0 1.1rem; }
+    .facts { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
     .fact { font-family: var(--font-mono); font-size: .74rem; padding: .4rem .95rem; border: 1px solid rgba(47,224,138,.45); border-radius: 999px; color: #d2f5e2; background: rgba(47,224,138,.08); }
 
-    /* two columns: capabilities / stack */
-    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-    .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .7rem; }
-    .list li { position: relative; padding-left: 1.5rem; color: #d6e6dc; line-height: 1.5; }
+    /* two columns */
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem; }
+    .col-name { font-family: var(--font-mono); font-size: .72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--comp); margin: 0 0 .9rem; padding-bottom: .5rem; border-bottom: 1px solid rgba(47,224,138,.25); }
+    .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .85rem; }
+    .list li { position: relative; padding-left: 1.5rem; color: #cfe0d6; line-height: 1.6; font-size: .97rem; }
     .list li::before { content: ""; position: absolute; left: 0; top: .5em; width: 8px; height: 8px; border-radius: 2px; background: linear-gradient(135deg, var(--comp), var(--gold)); box-shadow: 0 0 8px rgba(47,224,138,.6); }
     .list li b { color: #fff; font-weight: 600; }
 
@@ -105,11 +110,12 @@
     .edu-item { position: relative; padding: 1.4rem 1.6rem 1.4rem 2.2rem; border: 1px solid rgba(255,217,122,.2); border-radius: 8px; background: rgba(6,26,18,.5); }
     .edu-item::before { content: ""; position: absolute; left: .9rem; top: 1.7rem; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px rgba(240,180,41,.8); }
     .edu-item .year { font-family: var(--font-mono); font-size: .74rem; letter-spacing: 2px; color: var(--comp); }
-    .edu-item h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.1rem; color: #fff; margin: .35rem 0 .5rem; }
-    .edu-item p { color: #cfe0d6; margin: 0 0 .5rem; line-height: 1.6; font-size: .96rem; }
+    .edu-item h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.1rem; color: #fff; margin: .35rem 0 .6rem; }
+    .edu-item p { color: #cfe0d6; margin: 0 0 .6rem; line-height: 1.65; font-size: .96rem; }
+    .edu-item p:last-of-type { margin-bottom: .5rem; }
     .edu-item .meta { font-family: var(--font-mono); font-size: .74rem; color: rgba(180,255,210,.6); }
 
-    /* certificates + docs */
+    /* documents */
     .docs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
     .doc-card { display: flex; flex-direction: column; gap: .6rem; padding: 0; border: 1px solid rgba(255,217,122,.25); border-radius: 8px; overflow: hidden; background: rgba(6,26,18,.55); cursor: pointer; text-align: left; color: inherit; font: inherit; transition: transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s; }
     .doc-card:hover { transform: translateY(-5px); border-color: var(--gold); box-shadow: 0 0 22px rgba(240,180,41,.22); }
@@ -120,13 +126,6 @@
     .doc-cap { padding: .8rem 1rem 1rem; font-family: var(--font-mono); font-size: .74rem; color: #d2f5e2; line-height: 1.45; }
     .doc-cap b { display: block; color: #fff; font-size: .8rem; margin-bottom: .2rem; }
 
-    /* method */
-    .method { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
-    .m-card { padding: 1.5rem; border: 1px solid rgba(47,224,138,.28); border-radius: 8px; background: linear-gradient(180deg, rgba(8,34,24,.6), rgba(4,16,10,.6)); }
-    .m-card .num { font-family: var(--font-mono); font-size: .72rem; letter-spacing: 2px; color: var(--comp); }
-    .m-card h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.05rem; color: var(--gold-light); margin: .5rem 0 .6rem; }
-    .m-card p { color: #cfe0d6; font-size: .93rem; line-height: 1.6; margin: 0; }
-
     /* stack chips */
     .stack-groups { display: flex; flex-direction: column; gap: 1.1rem; }
     .stack-group .g-name { font-family: var(--font-mono); font-size: .72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--comp); margin-bottom: .5rem; }
@@ -134,7 +133,6 @@
     .chip { font-family: var(--font-mono); font-size: .74rem; padding: .35rem .9rem; border: 1px solid rgba(255,217,122,.35); border-radius: 999px; color: #f2e8cf; background: rgba(240,180,41,.07); transition: border-color .25s, box-shadow .25s, transform .25s; }
     .chip:hover { border-color: var(--gold); box-shadow: 0 0 12px rgba(240,180,41,.35); transform: translateY(-2px); }
 
-    /* CTA */
     .cta-row { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
 
     /* lightbox */
@@ -164,7 +162,6 @@
 
     @media (max-width: 960px) {
         .docs { grid-template-columns: repeat(2, 1fr); }
-        .method { grid-template-columns: 1fr; }
         .cols { grid-template-columns: 1fr; }
         .profile { grid-template-columns: 1fr; }
         .portrait { width: 180px; height: 214px; }
@@ -251,8 +248,12 @@
                     </div>
                     <div>
                         <h2>Обруч Андрей Геннадьевич</h2>
-                        <p class="role">Специалист по внедрению ИИ &#183; разработчик витрин и агентов</p>
-                        <p class="bio">Собираю рабочие ИИ-системы и витрины: от склада и торгового советника до поискового агента по открытым архивам и цифрового двойника. Девять проектов этого портфолио &#8212; не макеты: у каждого живой адрес, презентация и журнал решений. Работаю в паре с ИИ-ассистентами, но ответственность за каждую цифру и каждое решение оставляю человеку.</p>
+                        <p class="role">Специалист по внедрению ИИ &#183; разработчик приложений и агентов</p>
+                        <div class="bio">
+                            <p>Собираю рабочие <span class="hl">ИИ-приложения</span>: от <span class="hl">системы управления складом</span> и торгового советника до поискового агента по открытым архивам и цифрового двойника.</p>
+                            <p>Девять проектов этого портфолио &#8212; <span class="hl">не макеты</span>: у каждого живой адрес, презентация и журнал решений. Каждый контур проверяется на реальных данных, а не на красивых слайдах.</p>
+                            <p>Работаю в паре с ИИ-ассистентами, но <span class="hl">ответственность за решение</span> оставляю человеку: машина считает и предлагает, человек утверждает.</p>
+                        </div>
                         <div class="facts">
                             <span class="fact">9 рабочих проектов</span>
                             <span class="fact">256 ч переподготовки по ИИ</span>
@@ -265,26 +266,26 @@
 
             <section class="panel reveal">
                 <span class="sec-kicker">Компетенции</span>
-                <h2 class="sec-title">Образование и квалификация / рабочий стек</h2>
+                <h2 class="sec-title">Что я делаю и чем работаю</h2>
                 <div class="cols">
                     <div>
+                        <p class="col-name">Направления работы</p>
                         <ul class="list">
-                            <li><b>Внедрение ИИ в бизнес-процессы</b> &#8212; от задачи до рабочего контура</li>
-                            <li><b>Промпт-инжиниринг</b> &#8212; микро-промпты, мастер-шаблоны, правила адаптации</li>
-                            <li><b>No-code оркестрация</b> &#8212; связки форм, ботов и таблиц без кода</li>
-                            <li><b>RAG</b> &#8212; поиск по базе знаний с проверяемыми источниками</li>
-                            <li><b>Оценка эффективности ИИ-решений</b> &#8212; метрики, форвард-тесты, право отвергнуть гипотезу</li>
-                            <li><b>Управление проектами внедрения ИИ</b> &#8212; спринты, досье, журнал инцидентов</li>
+                            <li><b>Внедрение ИИ в бизнес-процессы</b> &#8212; от формулировки задачи до рабочего контура с метриками.</li>
+                            <li><b>Промпт-инжиниринг</b> &#8212; микро-промпты, мастер-шаблоны и правила адаптации под контекст.</li>
+                            <li><b>No-code оркестрация</b> &#8212; связки форм, ботов и таблиц без единой строки кода.</li>
+                            <li><b>RAG</b> &#8212; поиск по базе знаний, где каждый ответ опирается на проверяемый источник.</li>
+                            <li><b>Оценка эффективности ИИ-решений</b> &#8212; метрики, форвард-тесты и право отвергнуть гипотезу.</li>
+                            <li><b>Управление проектами внедрения</b> &#8212; спринты, досье проекта и журнал инцидентов.</li>
                         </ul>
                     </div>
                     <div>
+                        <p class="col-name">Рабочий стек</p>
                         <ul class="list">
-                            <li><b>LLM API</b> &#8212; OpenAI, YandexGPT, Qwen</li>
-                            <li><b>No-code / Low-code</b> &#8212; n8n, Make, Tilda</li>
-                            <li><b>Вайб-кодинг</b> &#8212; сборка MVP и интерфейсов с ИИ-ассистентами</li>
-                            <li><b>RAG</b> &#8212; Qdrant, эмбеддинги, поиск по базе знаний</li>
-                            <li><b>Промпт-инжиниринг</b> &#8212; библиотека из 18 микро-промптов</li>
-                            <li><b>TTS и генерация видео</b> &#8212; SpeechKit, ИИ-аватары</li>
+                            <li><b>LLM API</b> &#8212; OpenAI, YandexGPT, Qwen: рассудок агентов и советников.</li>
+                            <li><b>No-code / Low-code</b> &#8212; n8n, Make, Tilda: быстрые контуры и посадочные страницы.</li>
+                            <li><b>Вайб-кодинг</b> &#8212; сборка MVP и интерфейсов в паре с ИИ-ассистентами.</li>
+                            <li><b>TTS и генерация видео</b> &#8212; SpeechKit и ИИ-аватары для голоса и образа.</li>
                         </ul>
                     </div>
                 </div>
@@ -297,19 +298,22 @@
                     <div class="edu-item">
                         <span class="year">2022</span>
                         <h3>Высшее образование</h3>
-                        <p>Диплом о высшем образовании, серия 107805 &#8470; 0630687. База для работы с источниками: проверка фактов, методология, дисциплина ссылки на первоисточник.</p>
+                        <p>Диплом о высшем образовании, серия <span class="hl">107805</span> &#8470; <span class="hl">0630687</span>.</p>
+                        <p>База для работы с источниками: проверка фактов, методология и дисциплина ссылки на первоисточник.</p>
                         <span class="meta">документ указан в приложении к диплому о переподготовке</span>
                     </div>
                     <div class="edu-item">
                         <span class="year">22.07.2026 &#8212; 14.10.2026</span>
                         <h3>Профессиональная переподготовка &#183; специалист по внедрению ИИ</h3>
-                        <p>ООО &#171;Центр повышения квалификации и профессиональной подготовки &#8222;Основание&#8220;&#187;, программа &#171;Азбука цифры. Специалист по внедрению искусственного интеллекта (ИИ)&#187;, 256 часов. Диплом даёт право на ведение профессиональной деятельности в сфере проведения комплексного анализа цифрового следа человека (групп людей) и информационно-коммуникационных систем.</p>
+                        <p>ООО &#171;Центр повышения квалификации и профессиональной подготовки &#8222;Основание&#8220;&#187;, программа <span class="hl">&#171;Азбука цифры. Специалист по внедрению искусственного интеллекта (ИИ)&#187;</span>, <span class="hl">256 часов</span>.</p>
+                        <p>Диплом даёт право на ведение профессиональной деятельности в сфере <span class="hl">комплексного анализа цифрового следа</span> человека (групп людей) и информационно-коммуникационных систем.</p>
                         <span class="meta">диплом &#8470; 770400226480 &#183; рег. &#8470; 00276 от 14.10.2026 &#183; Москва</span>
                     </div>
                     <div class="edu-item">
                         <span class="year">Сертификаты</span>
                         <h3>Tilda-дизайнер и создание сайтов &#183; Figma и UX/UI</h3>
-                        <p>&#171;Люби дело&#187;, &#8470; 66883: лендинги под ключ, адаптив, типографика, анимация и переходы, CSS-модификации, формы заявок. Академия: первая страница в Figma, структура лендинга, UX-прототипы и интерфейсы.</p>
+                        <p>&#171;Люби дело&#187;, &#8470; <span class="hl">66883</span>: лендинги под ключ, адаптив, типографика, анимация и переходы, CSS-модификации, формы заявок.</p>
+                        <p>Академия: первая страница в Figma, структура лендинга, <span class="hl">UX-прототипы</span> и интерфейсы.</p>
                         <span class="meta">сканы &#8212; в галерее документов ниже</span>
                     </div>
                 </div>
@@ -317,7 +321,7 @@
 
             <section class="panel reveal">
                 <span class="sec-kicker">Инженерный стек</span>
-                <h2 class="sec-title">Чем собраны проекты</h2>
+                <h2 class="sec-title">Как собраны проекты</h2>
                 <div class="stack-groups">
                     <div class="stack-group">
                         <div class="g-name">ИИ и данные</div>
@@ -342,28 +346,6 @@
                         <div class="chips">
                             <span class="chip">GitHub Pages</span><span class="chip">Amvera Cloud</span><span class="chip">Git / GitHub Desktop</span><span class="chip">VS Code + PowerShell</span><span class="chip">спринты и досье</span><span class="chip">human-in-the-loop</span>
                         </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="panel reveal">
-                <span class="sec-kicker">Метод</span>
-                <h2 class="sec-title">Три правила, которые видно в проектах</h2>
-                <div class="method">
-                    <div class="m-card">
-                        <span class="num">01</span>
-                        <h3>Нет источника &#8212; нет факта</h3>
-                        <p>Каждая цифра имеет источник, а &#171;не найдено&#187; и &#171;чего не хватает&#187; &#8212; полноценные ответы. Так устроен &#171;Цифровой след&#187;: 27 карточек однофамильцев схлопываются в одну проверяемую запись.</p>
-                    </div>
-                    <div class="m-card">
-                        <span class="num">02</span>
-                        <h3>ИИ рекомендует &#8212; человек решает</h3>
-                        <p>Проводки на складе, закупки и торговые входы утверждает человек. Цена ошибки автопроводки &#8212; остановка линии, поэтому контроль заложен в архитектуру, а не в обещания.</p>
-                    </div>
-                    <div class="m-card">
-                        <span class="num">03</span>
-                        <h3>Каждая фаза &#8212; коммит и досье</h3>
-                        <p>Спринты, журнал инцидентов и единый файл-досье на проект. Гипотезы предрегистрируются и имеют право быть отвергнутыми: умение сказать &#171;нет&#187; своей версии &#8212; часть движка.</p>
                     </div>
                 </div>
             </section>
@@ -476,7 +458,6 @@
             revealEls.forEach(function (el) { io.observe(el); });
         }
 
-        /* document lightbox */
         var lb = document.getElementById('lightbox');
         var lbImg = document.getElementById('lbImg');
         var lbCap = document.getElementById('lbCap');
