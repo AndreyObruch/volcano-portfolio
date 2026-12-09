@@ -337,6 +337,44 @@
         .proj-row.in .proj-card:nth-child(3) { transition-delay: 0.2s; }
         .vp-title { padding: 3rem 5% 0.6rem; }
     }
+
+    /* ===== Branded footer icons (override shared circle style) ===== */
+    .site-footer .footer-icons { gap: 1.45rem; }
+    .site-footer .footer-ico {
+        width: 44px;
+        height: 44px;
+        border: none;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        transition: transform 0.28s cubic-bezier(0.2,0.8,0.2,1), filter 0.28s ease;
+    }
+    .site-footer .footer-ico svg {
+        width: 44px;
+        height: 44px;
+        display: block;
+        filter: drop-shadow(0 6px 14px rgba(0,0,0,0.55));
+    }
+    .site-footer .footer-ico:hover {
+        transform: translateY(-4px) scale(1.05);
+        box-shadow: none;
+        background: transparent;
+        border-color: transparent;
+    }
+    .site-footer .footer-ico:hover svg {
+        filter: drop-shadow(0 0 12px rgba(255,217,122,0.55)) drop-shadow(0 8px 18px rgba(0,0,0,0.6));
+    }
+    .site-footer .footer-ico:focus-visible {
+        outline: 2px solid var(--gold-light);
+        outline-offset: 4px;
+        border-radius: 12px;
+    }
+    @media (max-width: 720px) {
+        .site-footer .footer-ico,
+        .site-footer .footer-ico svg { width: 38px; height: 38px; }
+        .site-footer .footer-icons { gap: 1.1rem; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
         .vp-sky, .vp-aurora, .vp-glow, .vp-flash, .vp-photo, .vp-bolt, .vp-bolt::before,
         .vp-meteors span, .vp-eruption, .vp-eruption::before, .vp-embers span {
@@ -348,6 +386,7 @@
         .vp-eruption { opacity: 0.5; }
         .vp-title { opacity: 1; transform: none; }
         .proj-card { opacity: 1; transform: none; }
+        .site-footer .footer-ico:hover { transform: none; }
     }
     </style>
 </head>
@@ -1471,20 +1510,53 @@
     <footer class="site-footer">
         <p class="copy">&#169; 2026 Volcano Portfolio.</p>
         <div class="footer-icons">
-            <a class="footer-ico" href="tel:+79219075255" aria-label="Позвонить">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.8 4.5-2.1 1.4a12 12 0 0 0 5.4 5.4l1.4-2.1L19.5 17V20a1.6 1.6 0 0 1-1.7 1.6A15.5 15.5 0 0 1 3.4 6.7 1.6 1.6 0 0 1 5 4z"/></svg>
-            </a>
-            <a class="footer-ico" href="mailto:obruc...y.ru" aria-label="Написать на почту">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-            </a>
             <a class="footer-ico" href="https://max.ru/u/f9LHodD0cOKWcntss65WVoA8o01KDEMvTbo-1hdPmdqGAmrMUkt2fN1V4Ew" target="_blank" rel="noopener" aria-label="MAX">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>
+                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <defs>
+                        <linearGradient id="maxGradP" x1="0" y1="1" x2="1" y2="0">
+                            <stop offset="0" stop-color="#20b7ff"/>
+                            <stop offset="0.48" stop-color="#4a5cff"/>
+                            <stop offset="1" stop-color="#8b2ff0"/>
+                        </linearGradient>
+                        <linearGradient id="maxInnerP" x1="0" y1="1" x2="1" y2="0">
+                            <stop offset="0" stop-color="#20b7ff"/>
+                            <stop offset="1" stop-color="#7b2ff7"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#maxGradP)"/>
+                    <path fill="#ffffff" d="M32 11c12.15 0 22 9.18 22 20.5S44.15 52 32 52c-2.55 0-5-.39-7.28-1.11L13 54l3.18-8.86C12.16 41.9 10 36.58 10 31.5 10 20.18 19.85 11 32 11z"/>
+                    <path fill="url(#maxInnerP)" d="M32 19c8.28 0 15 5.62 15 12.5S40.28 44 32 44c-1.56 0-3.06-.22-4.47-.63L22 45l1.85-4.72C20.86 38.42 19 35.22 19 31.5 19 24.62 23.72 19 32 19z"/>
+                </svg>
             </a>
             <a class="footer-ico" href="https://vk.ru/andrey_obruch" target="_blank" rel="noopener" aria-label="ВКонтакте">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><text x="12" y="16" text-anchor="middle" font-size="8.5" font-family="monospace" font-weight="700" fill="currentColor" stroke="none">VK</text></svg>
+                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <defs>
+                        <linearGradient id="vkGradP" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#5c9bff"/>
+                            <stop offset="0.45" stop-color="#0077ff"/>
+                            <stop offset="1" stop-color="#0050d8"/>
+                        </linearGradient>
+                        <radialGradient id="vkShineP" cx="0.28" cy="0.18" r="0.55">
+                            <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+                            <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                    <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#vkGradP)"/>
+                    <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#vkShineP)"/>
+                    <path fill="#ffffff" d="M17.1 22.5h6.1c.4 0 .7.2.8.6.7 3.7 2.2 6.9 4.5 9.6.3.4.6.3.7-.1.2-1.1.3-2.4.3-3.9v-5.5c0-.7.2-1.1.7-1.1h6.8c.5 0 .8.3.8.9v9.2c0 .6.3.7.6.3 1.5-2.2 2.7-4.8 3.5-7.8.1-.5.4-.8.9-.8h5.9c.6 0 .9.3.7.9-1.1 3.5-2.7 6.7-4.8 9.5-.3.4-.3.6 0 1 2.2 2.5 4.1 5.3 5.6 8.4.2.5 0 .9-.6.9h-6.3c-.5 0-.8-.2-1-.6-1.3-2.8-3-5.2-5.1-7.2-.4-.4-.6-.3-.6.2v6.3c0 .6-.3.9-.9.9h-2.2c-1.7 0-3.4-.3-5.1-.9-1.8-.7-3.4-1.8-4.8-3.3-2.6-2.8-4.6-6.2-5.9-10.1-.1-.4 0-.6.4-.6z"/>
+                </svg>
             </a>
             <a class="footer-ico" href="https://t.me/Volcano1965" target="_blank" rel="noopener" aria-label="Telegram">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4L3 11l5.5 2.2L9 19l3.2-3.4 4.3 3.2L21 4z"/><path d="M8.5 13.2L21 4"/></svg>
+                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <defs>
+                        <linearGradient id="tgGradP" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#37bbfe"/>
+                            <stop offset="1" stop-color="#1e96d8"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="32" cy="32" r="28" fill="url(#tgGradP)"/>
+                    <path fill="#ffffff" d="M16.2 31.1l28.7-11.2c1.3-.5 2.5.3 2.1 2.4l-4.9 23.1c-.4 1.7-1.4 2.1-2.8 1.3l-7.7-5.7-3.7 3.6c-.4.4-.8.8-1.6.8l.6-8.2 14.9-13.4c.6-.6-.1-.9-.9-.4L21.4 34.7l-7.9-2.5c-1.7-.5-1.7-1.6.3-2.6z"/>
+                </svg>
             </a>
         </div>
     </footer>
