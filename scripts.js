@@ -117,9 +117,9 @@
         }
     });
 
-    /* ===== order feature (all pages) ===== */
-    const ORDER_MAIL = 'obruc...y.ru';
-    const YANDEX_ORDER_FORM = ''; // embed-ссылка Яндекс-формы: вшивается отдельным шагом
+    /* ===== order feature (all pages that load scripts.js) ===== */
+    const ORDER_MAIL = 'obruch-andrey@yandex.ru';
+    const YANDEX_ORDER_FORM = ''; // embed-ссылка Яндекс-формы вшивается отдельным шагом
     const ORDER_TYPES = [
         { id: 'landing', name: 'Лендинг', hint: 'Одностраничный сайт под задачу', icon: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h6M7 16h9"/>' },
         { id: 'multipage', name: 'Многостраничник', hint: 'Разделы, навигация, контент', icon: '<rect x="3" y="3" width="13" height="13" rx="2"/><rect x="8" y="8" width="13" height="13" rx="2"/>' },
@@ -138,6 +138,7 @@
         const st = document.createElement('style');
         st.id = 'ordStyles';
         st.textContent = ''
+            + '#toast{z-index:500;}'
             + '.ord-nav-btn{display:inline-block;padding:.4rem 1.3rem;border:1px solid var(--gold);border-radius:999px;background:linear-gradient(180deg,rgba(240,180,41,.28),rgba(240,180,41,.14));color:#ffe9a8;font-size:.92rem;font-family:var(--font-body);cursor:pointer;box-shadow:0 0 14px rgba(240,180,41,.4),inset 0 0 8px rgba(255,233,168,.2);transition:background .3s,box-shadow .3s,transform .2s;}'
             + '.ord-nav-btn:hover{background:linear-gradient(180deg,rgba(240,180,41,.42),rgba(240,180,41,.2));color:#fff;box-shadow:0 0 20px rgba(255,217,122,.6);transform:translateY(-1px);}'
             + '.ord-hero-btn{margin-left:.9rem;background:rgba(240,180,41,.16);border-color:rgba(255,217,122,.8);color:#ffe9a8;}'

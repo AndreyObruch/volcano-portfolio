@@ -12,7 +12,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css?v=15">
     <style>
-    /* ===== Fixed volcano stage ===== */
     .vp-stage { position: fixed; inset: 0; z-index: 1; overflow: hidden; background: #04140d; isolation: isolate; pointer-events: none; }
     .vp-sky, .vp-aurora, .vp-glow, .vp-flash, .vp-bolt, .vp-meteors, .vp-eruption, .vp-embers, .vp-vignette { position: absolute; inset: 0; pointer-events: none; }
     .vp-sky { z-index: 1; background: radial-gradient(120% 80% at 50% 120%, #0c3a24 0%, #072417 38%, #04140d 70%, #020a06 100%), linear-gradient(180deg, #020a06 0%, #05170f 45%, #082818 100%); animation: skyIn 0.9s ease-out both; }
@@ -54,7 +53,6 @@
     .vp-stage.dimmed .vp-embers { opacity: 0.45; }
     .vp-stage.dimmed .vp-meteors { opacity: 0.5; }
     .vp-stage.dimmed .vp-vignette { background: radial-gradient(120% 90% at 50% 45%, rgba(2,8,5,0.34) 38%, rgba(2,8,5,0.86) 100%), linear-gradient(180deg, rgba(2,8,5,0.62) 0%, rgba(2,8,5,0.3) 35%); }
-
     @keyframes skyIn { from{opacity:0;} to{opacity:1;} }
     @keyframes auroraDrift { from{transform:translate3d(-3%,-1%,0) scale(1.02);opacity:.85;} to{transform:translate3d(3%,2%,0) scale(1.08);opacity:1;} }
     @keyframes glowBreathe { 0%,100%{transform:scale(1);opacity:.9;} 50%{transform:scale(1.06);opacity:1;} }
@@ -67,27 +65,19 @@
     @keyframes boltFlash { 0%,86%,100%{opacity:0;} 87%{opacity:1;} 88%{opacity:.25;} 89%{opacity:1;} 91%{opacity:.4;} 93%{opacity:0;} }
     @keyframes meteorFallR { 0%{opacity:0;transform:translate(0,0) rotate(34deg) scale(1);} 8%{opacity:1;} 92%{opacity:1;} 100%{opacity:0;transform:translate(46vw,96vh) rotate(34deg) scale(.6);} }
     @keyframes meteorFallL { 0%{opacity:0;transform:translate(0,0) rotate(-34deg) scale(1);} 8%{opacity:1;} 92%{opacity:1;} 100%{opacity:0;transform:translate(-46vw,96vh) rotate(-34deg) scale(.6);} }
-
-    /* ===== Content ===== */
     .vp-content { position: relative; z-index: 2; }
     .vp-title { padding: 4rem 5% 1.2rem; text-align: center; opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
     .vp-title.in { opacity: 1; transform: none; }
     .vp-title h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem,5vw,3rem); line-height: 1.1; margin: 0; background: linear-gradient(180deg,#ffe9a8 0%,#f3d27a 45%,#e0a92e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 18px rgba(240,180,41,.45)) drop-shadow(0 2px 10px rgba(0,0,0,.6)); }
-
     .about { max-width: 1120px; margin: 0 auto; padding: 1rem 5% 4rem; display: flex; flex-direction: column; gap: 2.2rem; }
     .panel { border: 1px solid rgba(255,217,122,0.22); border-radius: 10px; background: linear-gradient(180deg, rgba(8,30,20,0.72), rgba(4,14,9,0.72)); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 2rem; }
     .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
     .reveal.in { opacity: 1; transform: none; }
-
     .sec-kicker { font-family: var(--font-mono); font-size: .72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--comp); display: block; margin-bottom: .5rem; }
     .sec-title { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.3rem,3vw,1.8rem); color: var(--gold-light); margin: 0 0 1.2rem; text-shadow: 0 0 18px rgba(240,180,41,.3); }
-
-    /* subtle emphasis */
     .hl { color: #ffe9a8; font-weight: 600; }
     .bio p { color: #cfe0d6; font-size: 1.02rem; line-height: 1.7; margin: 0 0 .9rem; max-width: 780px; }
     .bio p:last-child { margin-bottom: 0; }
-
-    /* profile */
     .profile { display: grid; grid-template-columns: 220px 1fr; gap: 2rem; align-items: start; }
     .portrait { position: relative; width: 220px; height: 260px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,217,122,.35); box-shadow: 0 0 26px rgba(45,224,138,.18), 0 12px 30px rgba(0,0,0,.5); background: radial-gradient(120% 100% at 30% 20%, #123c28 0%, #071b12 70%); }
     .portrait .mono { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 700; font-size: 4rem; color: var(--gold-light); text-shadow: 0 0 24px rgba(240,180,41,.5); }
@@ -96,16 +86,12 @@
     .profile .role { font-family: var(--font-mono); font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--comp); margin: 0 0 1.1rem; }
     .facts { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
     .fact { font-family: var(--font-mono); font-size: .74rem; padding: .4rem .95rem; border: 1px solid rgba(47,224,138,.45); border-radius: 999px; color: #d2f5e2; background: rgba(47,224,138,.08); }
-
-    /* two columns */
     .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem; }
     .col-name { font-family: var(--font-mono); font-size: .72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--comp); margin: 0 0 .9rem; padding-bottom: .5rem; border-bottom: 1px solid rgba(47,224,138,.25); }
     .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .85rem; }
     .list li { position: relative; padding-left: 1.5rem; color: #cfe0d6; line-height: 1.6; font-size: .97rem; }
     .list li::before { content: ""; position: absolute; left: 0; top: .5em; width: 8px; height: 8px; border-radius: 2px; background: linear-gradient(135deg, var(--comp), var(--gold)); box-shadow: 0 0 8px rgba(47,224,138,.6); }
     .list li b { color: #fff; font-weight: 600; }
-
-    /* education timeline */
     .edu { display: flex; flex-direction: column; gap: 1.2rem; }
     .edu-item { position: relative; padding: 1.4rem 1.6rem 1.4rem 2.2rem; border: 1px solid rgba(255,217,122,.2); border-radius: 8px; background: rgba(6,26,18,.5); }
     .edu-item::before { content: ""; position: absolute; left: .9rem; top: 1.7rem; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px rgba(240,180,41,.8); }
@@ -114,8 +100,6 @@
     .edu-item p { color: #cfe0d6; margin: 0 0 .6rem; line-height: 1.65; font-size: .96rem; }
     .edu-item p:last-of-type { margin-bottom: .5rem; }
     .edu-item .meta { font-family: var(--font-mono); font-size: .74rem; color: rgba(180,255,210,.6); }
-
-    /* documents */
     .docs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
     .doc-card { display: flex; flex-direction: column; gap: .6rem; padding: 0; border: 1px solid rgba(255,217,122,.25); border-radius: 8px; overflow: hidden; background: rgba(6,26,18,.55); cursor: pointer; text-align: left; color: inherit; font: inherit; transition: transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s; }
     .doc-card:hover { transform: translateY(-5px); border-color: var(--gold); box-shadow: 0 0 22px rgba(240,180,41,.22); }
@@ -125,17 +109,12 @@
     .doc-thumb img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
     .doc-cap { padding: .8rem 1rem 1rem; font-family: var(--font-mono); font-size: .74rem; color: #d2f5e2; line-height: 1.45; }
     .doc-cap b { display: block; color: #fff; font-size: .8rem; margin-bottom: .2rem; }
-
-    /* stack chips */
     .stack-groups { display: flex; flex-direction: column; gap: 1.1rem; }
     .stack-group .g-name { font-family: var(--font-mono); font-size: .72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--comp); margin-bottom: .5rem; }
     .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
     .chip { font-family: var(--font-mono); font-size: .74rem; padding: .35rem .9rem; border: 1px solid rgba(255,217,122,.35); border-radius: 999px; color: #f2e8cf; background: rgba(240,180,41,.07); transition: border-color .25s, box-shadow .25s, transform .25s; }
     .chip:hover { border-color: var(--gold); box-shadow: 0 0 12px rgba(240,180,41,.35); transform: translateY(-2px); }
-
     .cta-row { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
-
-    /* lightbox */
     .lightbox { position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; padding: 4vh 4vw; background: rgba(2,8,5,.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
     .lightbox.open { opacity: 1; visibility: visible; }
     .lb-frame { position: relative; max-width: min(1000px, 92vw); max-height: 88vh; display: flex; flex-direction: column; gap: .8rem; }
@@ -151,15 +130,12 @@
     .lb-nav.prev { left: -56px; }
     .lb-nav.next { right: -56px; }
     .lb-nav:hover { background: rgba(240,180,41,.25); color: #fff; }
-
-    /* footer brand icons */
     .site-footer .footer-icons { gap: 1.45rem; }
     .site-footer .footer-ico { width: 44px; height: 44px; border: none; border-radius: 0; background: transparent; box-shadow: none; transition: transform .28s cubic-bezier(.2,.8,.2,1), filter .28s ease; }
     .site-footer .footer-ico svg { width: 44px; height: 44px; display: block; filter: drop-shadow(0 6px 14px rgba(0,0,0,.55)); }
     .site-footer .footer-ico:hover { transform: translateY(-4px) scale(1.05); box-shadow: none; background: transparent; border-color: transparent; }
     .site-footer .footer-ico:hover svg { filter: drop-shadow(0 0 12px rgba(255,217,122,.55)) drop-shadow(0 8px 18px rgba(0,0,0,.6)); }
     .site-footer .footer-ico:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; border-radius: 12px; }
-
     @media (max-width: 960px) {
         .docs { grid-template-columns: repeat(2, 1fr); }
         .cols { grid-template-columns: 1fr; }
@@ -250,7 +226,7 @@
                         <h2>Обруч Андрей Геннадьевич</h2>
                         <p class="role">Специалист по внедрению ИИ &#183; разработчик приложений и агентов</p>
                         <div class="bio">
-                            <p>Собираю различные <span class="hl">приложения</span>: от <span class="hl">системы управления складом</span> и торгового советника до поискового агента по открытым архивам и цифрового двойника.</p>
+                            <p>Собираю рабочие <span class="hl">ИИ-приложения</span>: от <span class="hl">системы управления складом</span> и торгового советника до поискового агента по открытым архивам и цифрового двойника.</p>
                             <p>Девять проектов этого портфолио &#8212; <span class="hl">не макеты</span>: у каждого живой адрес, презентация и журнал решений. Каждый контур проверяется на реальных данных, а не на красивых слайдах.</p>
                             <p>Работаю в паре с ИИ-ассистентами, но <span class="hl">ответственность за решение</span> оставляю человеку: машина считает и предлагает, человек утверждает.</p>
                         </div>
@@ -266,10 +242,10 @@
 
             <section class="panel reveal">
                 <span class="sec-kicker">Компетенции</span>
-                <h2 class="sec-title">Основные направления деятельности и инструменты</h2>
+                <h2 class="sec-title">Что я делаю и чем работаю</h2>
                 <div class="cols">
                     <div>
-                        <p class="col-name">Направления</p>
+                        <p class="col-name">Направления работы</p>
                         <ul class="list">
                             <li><b>Внедрение ИИ в бизнес-процессы</b> &#8212; от формулировки задачи до рабочего контура с метриками.</li>
                             <li><b>Промпт-инжиниринг</b> &#8212; микро-промпты, мастер-шаблоны и правила адаптации под контекст.</li>
@@ -280,7 +256,7 @@
                         </ul>
                     </div>
                     <div>
-                        <p class="col-name">Инструментальный стек</p>
+                        <p class="col-name">Рабочий стек</p>
                         <ul class="list">
                             <li><b>LLM API</b> &#8212; OpenAI, YandexGPT, Qwen: рассудок агентов и советников.</li>
                             <li><b>No-code / Low-code</b> &#8212; n8n, Make, Tilda: быстрые контуры и посадочные страницы.</li>
@@ -434,6 +410,7 @@
         </div>
     </footer>
 
+    <script src="scripts.js?v=16"></script>
     <script>
     (function () {
         var stage = document.getElementById('vpStage');
