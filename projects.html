@@ -13,202 +13,55 @@
     <link rel="stylesheet" href="style.css?v=15">
     <style>
     /* ===== Fixed volcano stage (background of the whole page) ===== */
-    .vp-stage {
-        position: fixed;
-        inset: 0;
-        z-index: 1;
-        overflow: hidden;
-        background: #04140d;
-        isolation: isolate;
-        pointer-events: none;
-    }
-    .vp-sky, .vp-aurora, .vp-glow, .vp-flash, .vp-bolt, .vp-meteors,
-    .vp-eruption, .vp-embers, .vp-vignette {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-    }
-    .vp-sky {
-        z-index: 1;
-        background:
-            radial-gradient(120% 80% at 50% 120%, #0c3a24 0%, #072417 38%, #04140d 70%, #020a06 100%),
-            linear-gradient(180deg, #020a06 0%, #05170f 45%, #082818 100%);
-        animation: skyIn 0.9s ease-out both;
-    }
+    .vp-stage { position: fixed; inset: 0; z-index: 1; overflow: hidden; background: #04140d; isolation: isolate; pointer-events: none; }
+    .vp-sky, .vp-aurora, .vp-glow, .vp-flash, .vp-bolt, .vp-meteors, .vp-eruption, .vp-embers, .vp-vignette { position: absolute; inset: 0; pointer-events: none; }
+    .vp-sky { z-index: 1; background: radial-gradient(120% 80% at 50% 120%, #0c3a24 0%, #072417 38%, #04140d 70%, #020a06 100%), linear-gradient(180deg, #020a06 0%, #05170f 45%, #082818 100%); animation: skyIn 0.9s ease-out both; }
     .vp-aurora { z-index: 2; mix-blend-mode: screen; animation: skyIn 1.1s ease-out 0.1s both; }
-    .vp-aurora::before, .vp-aurora::after {
-        content: "";
-        position: absolute;
-        inset: -20% -10% 30% -10%;
-        background:
-            radial-gradient(60% 40% at 30% 30%, rgba(45, 224, 138, 0.30), transparent 60%),
-            radial-gradient(50% 35% at 70% 25%, rgba(28, 200, 160, 0.22), transparent 62%),
-            radial-gradient(40% 30% at 50% 15%, rgba(120, 255, 190, 0.16), transparent 60%);
-        filter: blur(8px);
-        animation: auroraDrift 22s ease-in-out infinite alternate;
-    }
-    .vp-aurora::after {
-        inset: 10% -15% 45% -15%;
-        background:
-            radial-gradient(55% 35% at 65% 40%, rgba(40, 210, 150, 0.20), transparent 60%),
-            radial-gradient(45% 30% at 25% 50%, rgba(90, 255, 200, 0.12), transparent 62%);
-        animation-duration: 28s;
-        animation-direction: alternate-reverse;
-    }
-    .vp-glow {
-        z-index: 3;
-        background: radial-gradient(48% 38% at 50% 92%, rgba(180, 255, 150, 0.55) 0%, rgba(90, 230, 140, 0.30) 30%, rgba(40, 180, 110, 0.12) 55%, transparent 75%);
-        animation: skyIn 1.2s ease-out 0.2s both, glowBreathe 6.5s ease-in-out 1.5s infinite;
-        transition: opacity 1.2s ease;
-    }
-    .vp-flash {
-        z-index: 9;
-        background:
-            radial-gradient(70% 55% at 50% 16%, rgba(255, 252, 235, 0.40) 0%, transparent 60%),
-            radial-gradient(55% 45% at 50% 22%, rgba(240, 180, 41, 0.30) 0%, transparent 62%);
-        opacity: 0;
-        animation: flashPulse 4.5s ease-in-out 1.0s infinite;
-        transition: opacity 1.2s ease;
-    }
-    .vp-photo {
-        position: absolute;
-        z-index: 4;
-        inset: 0;
-        width: 100%; height: 100%;
-        object-fit: cover;
-        object-position: center bottom;
-        pointer-events: none;
-        transition: opacity 1.4s ease, filter 1.4s ease;
-        animation:
-            vpPhotoReveal 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.9s both,
-            lavaPulse 5s ease-in-out 2.6s infinite;
-    }
-    .vp-eruption {
-        z-index: 4;
-        inset: auto;
-        left: 50%; top: 61%;
-        width: 20vmin; height: 20vmin;
-        transform: translate(-50%, -50%);
-        border-radius: 50%;
-        mix-blend-mode: screen;
-        background: radial-gradient(closest-side,
-            rgba(255, 248, 220, 0.98) 0%,
-            rgba(255, 190, 90, 0.90) 18%,
-            rgba(245, 120, 50, 0.70) 38%,
-            rgba(210, 60, 35, 0.40) 58%,
-            rgba(150, 40, 30, 0.16) 76%,
-            transparent 92%);
-        filter: blur(5px);
-        opacity: 0;
-        transition: opacity 1.4s ease;
-        animation: eruptCore 2.4s ease-in-out 1.6s infinite;
-    }
-    .vp-eruption::before {
-        content: "";
-        position: absolute;
-        inset: 28%;
-        border-radius: 50%;
-        background: radial-gradient(closest-side, #fffaf0 0%, rgba(255, 210, 120, 0.85) 45%, transparent 80%);
-        filter: blur(2px);
-        animation: eruptHot 1.3s ease-in-out 1.6s infinite;
-    }
+    .vp-aurora::before, .vp-aurora::after { content: ""; position: absolute; inset: -20% -10% 30% -10%; background: radial-gradient(60% 40% at 30% 30%, rgba(45,224,138,0.30), transparent 60%), radial-gradient(50% 35% at 70% 25%, rgba(28,200,160,0.22), transparent 62%), radial-gradient(40% 30% at 50% 15%, rgba(120,255,190,0.16), transparent 60%); filter: blur(8px); animation: auroraDrift 22s ease-in-out infinite alternate; }
+    .vp-aurora::after { inset: 10% -15% 45% -15%; background: radial-gradient(55% 35% at 65% 40%, rgba(40,210,150,0.20), transparent 60%), radial-gradient(45% 30% at 25% 50%, rgba(90,255,200,0.12), transparent 62%); animation-duration: 28s; animation-direction: alternate-reverse; }
+    .vp-glow { z-index: 3; background: radial-gradient(48% 38% at 50% 92%, rgba(180,255,150,0.55) 0%, rgba(90,230,140,0.30) 30%, rgba(40,180,110,0.12) 55%, transparent 75%); animation: skyIn 1.2s ease-out 0.2s both, glowBreathe 6.5s ease-in-out 1.5s infinite; transition: opacity 1.2s ease; }
+    .vp-flash { z-index: 9; background: radial-gradient(70% 55% at 50% 16%, rgba(255,252,235,0.40) 0%, transparent 60%), radial-gradient(55% 45% at 50% 22%, rgba(240,180,41,0.30) 0%, transparent 62%); opacity: 0; animation: flashPulse 4.5s ease-in-out 1.0s infinite; transition: opacity 1.2s ease; }
+    .vp-photo { position: absolute; z-index: 4; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; pointer-events: none; transition: opacity 1.4s ease, filter 1.4s ease; animation: vpPhotoReveal 1.6s cubic-bezier(0.2,0.8,0.2,1) 0.9s both, lavaPulse 5s ease-in-out 2.6s infinite; }
+    .vp-eruption { z-index: 4; inset: auto; left: 50%; top: 61%; width: 20vmin; height: 20vmin; transform: translate(-50%,-50%); border-radius: 50%; mix-blend-mode: screen; background: radial-gradient(closest-side, rgba(255,248,220,0.98) 0%, rgba(255,190,90,0.90) 18%, rgba(245,120,50,0.70) 38%, rgba(210,60,35,0.40) 58%, rgba(150,40,30,0.16) 76%, transparent 92%); filter: blur(5px); opacity: 0; transition: opacity 1.4s ease; animation: eruptCore 2.4s ease-in-out 1.6s infinite; }
+    .vp-eruption::before { content: ""; position: absolute; inset: 28%; border-radius: 50%; background: radial-gradient(closest-side, #fffaf0 0%, rgba(255,210,120,0.85) 45%, transparent 80%); filter: blur(2px); animation: eruptHot 1.3s ease-in-out 1.6s infinite; }
     .vp-embers { z-index: 5; overflow: hidden; transition: opacity 1.4s ease; }
-    .vp-embers span {
-        position: absolute;
-        left: 50%; top: 61%;
-        width: 5px; height: 5px;
-        border-radius: 50%;
-        background: radial-gradient(circle, #fff4d6 0%, #ff8a44 45%, rgba(220, 60, 30, 0) 100%);
-        box-shadow: 0 0 12px rgba(255, 130, 70, 1), 0 0 26px rgba(230, 70, 35, 0.7);
-        opacity: 0;
-        animation: emberRise ease-out infinite;
-    }
-    .vp-embers span:nth-child(1)  { animation-duration: 2.4s; animation-delay: 1.7s; --dx: -13vmin; }
-    .vp-embers span:nth-child(2)  { animation-duration: 2.9s; animation-delay: 1.9s; --dx:   9vmin; transform: scale(1.2); }
-    .vp-embers span:nth-child(3)  { animation-duration: 2.1s; animation-delay: 2.1s; --dx:  -4vmin; transform: scale(1.5); }
-    .vp-embers span:nth-child(4)  { animation-duration: 3.2s; animation-delay: 2.3s; --dx:  14vmin; transform: scale(0.8); }
-    .vp-embers span:nth-child(5)  { animation-duration: 2.6s; animation-delay: 2.5s; --dx: -15vmin; transform: scale(0.9); }
-    .vp-embers span:nth-child(6)  { animation-duration: 2.8s; animation-delay: 2.7s; --dx:   3vmin; }
-    .vp-embers span:nth-child(7)  { animation-duration: 2.2s; animation-delay: 2.9s; --dx:  -7vmin; transform: scale(1.3); }
-    .vp-embers span:nth-child(8)  { animation-duration: 3.0s; animation-delay: 3.1s; --dx:  11vmin; transform: scale(0.85); }
-    .vp-embers span:nth-child(9)  { animation-duration: 2.5s; animation-delay: 3.3s; --dx:  -2vmin; transform: scale(1.1); }
-    .vp-embers span:nth-child(10) { animation-duration: 3.1s; animation-delay: 3.5s; --dx:  13vmin; transform: scale(0.75); }
-    .vp-embers span:nth-child(11) { animation-duration: 2.3s; animation-delay: 3.7s; --dx: -10vmin; transform: scale(1.25); }
-    .vp-embers span:nth-child(12) { animation-duration: 2.9s; animation-delay: 3.9s; --dx:   6vmin; }
-    .vp-bolt {
-        z-index: 6;
-        inset: auto;
-        width: 4px; height: 42%;
-        background: linear-gradient(180deg, rgba(255,255,255,0) 0%, #ffffff 30%, #ffe9a8 55%, #f0b429 80%, rgba(240,180,41,0) 100%);
-        filter: drop-shadow(0 0 8px rgba(255,255,255,0.95)) drop-shadow(0 0 18px rgba(240,180,41,0.85));
-        opacity: 0;
-        transform-origin: top center;
-        transition: opacity 1.4s ease;
-    }
-    .vp-bolt::before {
-        content: "";
-        position: absolute;
-        left: 50%; top: 0;
-        width: 26vmin; height: 26vmin;
-        transform: translate(-50%, -30%);
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(255,250,235,0.55) 0%, rgba(240,180,41,0.25) 40%, transparent 70%);
-        opacity: 0;
-        animation: boltHalo 4.5s linear inherit;
-    }
-    .vp-bolt.b1 { left: 18%; top: 4%; transform: rotate(8deg);  animation: boltFlash 4.5s linear 1.2s infinite; }
-    .vp-bolt.b2 { left: 78%; top: 3%; height: 34%; transform: rotate(-10deg); animation: boltFlash 6s linear 2.6s infinite; }
-    .vp-bolt.b3 { left: 52%; top: 2%; height: 30%; transform: rotate(3deg);  animation: boltFlash 7s linear 4.0s infinite; }
-    .vp-bolt.b4 { left: 33%; top: 6%; height: 26%; transform: rotate(-5deg); animation: boltFlash 5s linear 3.3s infinite; }
-    .vp-bolt.b5 { left: 64%; top: 5%; height: 28%; transform: rotate(6deg);  animation: boltFlash 6.5s linear 5.1s infinite; }
-    .vp-bolt.b6 { left: 44%; top: 3%; height: 24%; transform: rotate(-3deg); animation: boltFlash 5.5s linear 1.9s infinite; }
+    .vp-embers span { position: absolute; left: 50%; top: 61%; width: 5px; height: 5px; border-radius: 50%; background: radial-gradient(circle, #fff4d6 0%, #ff8a44 45%, rgba(220,60,30,0) 100%); box-shadow: 0 0 12px rgba(255,130,70,1), 0 0 26px rgba(230,70,35,0.7); opacity: 0; animation: emberRise ease-out infinite; }
+    .vp-embers span:nth-child(1){animation-duration:2.4s;animation-delay:1.7s;--dx:-13vmin;}
+    .vp-embers span:nth-child(2){animation-duration:2.9s;animation-delay:1.9s;--dx:9vmin;transform:scale(1.2);}
+    .vp-embers span:nth-child(3){animation-duration:2.1s;animation-delay:2.1s;--dx:-4vmin;transform:scale(1.5);}
+    .vp-embers span:nth-child(4){animation-duration:3.2s;animation-delay:2.3s;--dx:14vmin;transform:scale(0.8);}
+    .vp-embers span:nth-child(5){animation-duration:2.6s;animation-delay:2.5s;--dx:-15vmin;transform:scale(0.9);}
+    .vp-embers span:nth-child(6){animation-duration:2.8s;animation-delay:2.7s;--dx:3vmin;}
+    .vp-embers span:nth-child(7){animation-duration:2.2s;animation-delay:2.9s;--dx:-7vmin;transform:scale(1.3);}
+    .vp-embers span:nth-child(8){animation-duration:3.0s;animation-delay:3.1s;--dx:11vmin;transform:scale(0.85);}
+    .vp-embers span:nth-child(9){animation-duration:2.5s;animation-delay:3.3s;--dx:-2vmin;transform:scale(1.1);}
+    .vp-embers span:nth-child(10){animation-duration:3.1s;animation-delay:3.5s;--dx:13vmin;transform:scale(0.75);}
+    .vp-embers span:nth-child(11){animation-duration:2.3s;animation-delay:3.7s;--dx:-10vmin;transform:scale(1.25);}
+    .vp-embers span:nth-child(12){animation-duration:2.9s;animation-delay:3.9s;--dx:6vmin;}
+    .vp-bolt { z-index: 6; inset: auto; width: 4px; height: 42%; background: linear-gradient(180deg, rgba(255,255,255,0) 0%, #ffffff 30%, #ffe9a8 55%, #f0b429 80%, rgba(240,180,41,0) 100%); filter: drop-shadow(0 0 8px rgba(255,255,255,0.95)) drop-shadow(0 0 18px rgba(240,180,41,0.85)); opacity: 0; transform-origin: top center; transition: opacity 1.4s ease; }
+    .vp-bolt::before { content: ""; position: absolute; left: 50%; top: 0; width: 26vmin; height: 26vmin; transform: translate(-50%,-30%); border-radius: 50%; background: radial-gradient(circle, rgba(255,250,235,0.55) 0%, rgba(240,180,41,0.25) 40%, transparent 70%); opacity: 0; animation: boltHalo 4.5s linear inherit; }
+    .vp-bolt.b1 { left:18%; top:4%; transform:rotate(8deg); animation: boltFlash 4.5s linear 1.2s infinite; }
+    .vp-bolt.b2 { left:78%; top:3%; height:34%; transform:rotate(-10deg); animation: boltFlash 6s linear 2.6s infinite; }
+    .vp-bolt.b3 { left:52%; top:2%; height:30%; transform:rotate(3deg); animation: boltFlash 7s linear 4.0s infinite; }
+    .vp-bolt.b4 { left:33%; top:6%; height:26%; transform:rotate(-5deg); animation: boltFlash 5s linear 3.3s infinite; }
+    .vp-bolt.b5 { left:64%; top:5%; height:28%; transform:rotate(6deg); animation: boltFlash 6.5s linear 5.1s infinite; }
+    .vp-bolt.b6 { left:44%; top:3%; height:24%; transform:rotate(-3deg); animation: boltFlash 5.5s linear 1.9s infinite; }
     .vp-meteors { z-index: 6; overflow: hidden; transition: opacity 1.4s ease; }
-    .vp-meteors span {
-        position: absolute;
-        top: -8%;
-        width: 5px; height: 5px;
-        border-radius: 50%;
-        background: radial-gradient(circle, #fff0f6 0%, #ffb3d9 45%, rgba(255,126,182,0) 100%);
-        box-shadow: 0 0 10px rgba(255,150,200,0.9), 0 0 22px rgba(255,110,170,0.5);
-        opacity: 0;
-        animation: meteorFallR linear infinite;
-    }
-    .vp-meteors span::before {
-        content: "";
-        position: absolute;
-        right: 2px; top: 1px;
-        width: 70px; height: 2px;
-        border-radius: 2px;
-        background: linear-gradient(90deg, rgba(255,180,215,0) 0%, rgba(255,180,215,0.55) 60%, #ffd9ea 100%);
-        transform: rotate(34deg);
-        transform-origin: right center;
-    }
+    .vp-meteors span { position: absolute; top: -8%; width: 5px; height: 5px; border-radius: 50%; background: radial-gradient(circle, #fff0f6 0%, #ffb3d9 45%, rgba(255,126,182,0) 100%); box-shadow: 0 0 10px rgba(255,150,200,0.9), 0 0 22px rgba(255,110,170,0.5); opacity: 0; animation: meteorFallR linear infinite; }
+    .vp-meteors span::before { content: ""; position: absolute; right: 2px; top: 1px; width: 70px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(255,180,215,0) 0%, rgba(255,180,215,0.55) 60%, #ffd9ea 100%); transform: rotate(34deg); transform-origin: right center; }
     .vp-meteors span.m-l { animation-name: meteorFallL; }
-    .vp-meteors span.m-l::before {
-        right: auto; left: 2px;
-        background: linear-gradient(270deg, rgba(255,180,215,0) 0%, rgba(255,180,215,0.55) 60%, #ffd9ea 100%);
-        transform: rotate(-34deg);
-        transform-origin: left center;
-    }
-    .vp-meteors span.r1 { left: 12%; animation-duration: 4.2s; animation-delay: 1.6s; }
-    .vp-meteors span.r2 { left: 34%; animation-duration: 5.4s; animation-delay: 3.1s; transform: scale(0.8); }
-    .vp-meteors span.r3 { left: 58%; animation-duration: 3.8s; animation-delay: 2.2s; transform: scale(1.2); }
-    .vp-meteors span.r4 { left: 24%; animation-duration: 4.8s; animation-delay: 5.7s; }
-    .vp-meteors span.r5 { left: 48%; animation-duration: 5.1s; animation-delay: 6.9s; transform: scale(0.9); }
-    .vp-meteors span.l1 { left: 88%; animation-duration: 4.0s; animation-delay: 2.4s; transform: scale(1.1); }
-    .vp-meteors span.l2 { left: 76%; animation-duration: 5.6s; animation-delay: 4.4s; transform: scale(0.7); }
-    .vp-meteors span.l3 { left: 64%; animation-duration: 4.5s; animation-delay: 8.2s; transform: scale(0.85); }
-    .vp-meteors span.l4 { left: 94%; animation-duration: 5.0s; animation-delay: 9.4s; }
-    .vp-meteors span.l5 { left: 70%; animation-duration: 3.9s; animation-delay: 10.6s; transform: scale(1.05); }
-    .vp-vignette {
-        z-index: 7;
-        background:
-            radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(2, 8, 5, 0.55) 100%),
-            linear-gradient(180deg, rgba(2, 8, 5, 0.35) 0%, transparent 30%);
-        transition: background 1.4s ease;
-    }
-
-    /* stage loses density after intro so cards read clearly */
+    .vp-meteors span.m-l::before { right: auto; left: 2px; background: linear-gradient(270deg, rgba(255,180,215,0) 0%, rgba(255,180,215,0.55) 60%, #ffd9ea 100%); transform: rotate(-34deg); transform-origin: left center; }
+    .vp-meteors span.r1 { left:12%; animation-duration:4.2s; animation-delay:1.6s; }
+    .vp-meteors span.r2 { left:34%; animation-duration:5.4s; animation-delay:3.1s; transform:scale(0.8); }
+    .vp-meteors span.r3 { left:58%; animation-duration:3.8s; animation-delay:2.2s; transform:scale(1.2); }
+    .vp-meteors span.r4 { left:24%; animation-duration:4.8s; animation-delay:5.7s; }
+    .vp-meteors span.r5 { left:48%; animation-duration:5.1s; animation-delay:6.9s; transform:scale(0.9); }
+    .vp-meteors span.l1 { left:88%; animation-duration:4.0s; animation-delay:2.4s; transform:scale(1.1); }
+    .vp-meteors span.l2 { left:76%; animation-duration:5.6s; animation-delay:4.4s; transform:scale(0.7); }
+    .vp-meteors span.l3 { left:64%; animation-duration:4.5s; animation-delay:8.2s; transform:scale(0.85); }
+    .vp-meteors span.l4 { left:94%; animation-duration:5.0s; animation-delay:9.4s; }
+    .vp-meteors span.l5 { left:70%; animation-duration:3.9s; animation-delay:10.6s; transform:scale(1.05); }
+    .vp-vignette { z-index: 7; background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(2,8,5,0.55) 100%), linear-gradient(180deg, rgba(2,8,5,0.35) 0%, transparent 30%); transition: background 1.4s ease; }
     .vp-stage.dimmed .vp-photo { opacity: 0.5; filter: brightness(0.55) saturate(0.85); }
     .vp-stage.dimmed .vp-glow { opacity: 0.3; }
     .vp-stage.dimmed .vp-flash { animation-duration: 6s; }
@@ -216,175 +69,100 @@
     .vp-stage.dimmed .vp-embers { opacity: 0.55; }
     .vp-stage.dimmed .vp-bolt { filter: drop-shadow(0 0 5px rgba(255,255,255,0.6)) drop-shadow(0 0 12px rgba(240,180,41,0.5)); }
     .vp-stage.dimmed .vp-meteors { opacity: 0.6; }
-    .vp-stage.dimmed .vp-vignette {
-        background:
-            radial-gradient(120% 90% at 50% 45%, rgba(2, 8, 5, 0.25) 40%, rgba(2, 8, 5, 0.78) 100%),
-            linear-gradient(180deg, rgba(2, 8, 5, 0.55) 0%, rgba(2, 8, 5, 0.2) 35%);
-    }
+    .vp-stage.dimmed .vp-vignette { background: radial-gradient(120% 90% at 50% 45%, rgba(2,8,5,0.25) 40%, rgba(2,8,5,0.78) 100%), linear-gradient(180deg, rgba(2,8,5,0.55) 0%, rgba(2,8,5,0.2) 35%); }
 
-    @keyframes skyIn { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes auroraDrift {
-        from { transform: translate3d(-3%, -1%, 0) scale(1.02); opacity: 0.85; }
-        to   { transform: translate3d(3%, 2%, 0) scale(1.08); opacity: 1; }
-    }
-    @keyframes glowBreathe {
-        0%, 100% { transform: scale(1); opacity: 0.9; }
-        50%      { transform: scale(1.06); opacity: 1; }
-    }
-    @keyframes flashPulse {
-        0%, 84%, 100% { opacity: 0; }
-        86%           { opacity: 1; }
-        88%           { opacity: 0.2; }
-        90%           { opacity: 0.85; }
-        93%           { opacity: 0; }
-    }
-    @keyframes vpPhotoReveal {
-        from { opacity: 0; transform: scale(1.08); filter: brightness(1.5); }
-        55%  { opacity: 1; }
-        to   { opacity: 1; transform: scale(1); filter: brightness(1); }
-    }
-    @keyframes lavaPulse {
-        0%, 100% { filter: brightness(1) saturate(1); }
-        50%      { filter: brightness(1.12) saturate(1.1); }
-    }
-    @keyframes eruptCore {
-        0%, 100% { opacity: 0.6;  transform: translate(-50%, -50%) scale(0.9); }
-        45%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.14); }
-        60%      { opacity: 0.82; transform: translate(-50%, -50%) scale(1.02); }
-    }
-    @keyframes eruptHot {
-        0%, 100% { opacity: 0.55; transform: scale(0.85); }
-        50%      { opacity: 1;    transform: scale(1.18); }
-    }
-    @keyframes emberRise {
-        0%   { opacity: 0; transform: translate(0, 0) scale(1); }
-        10%  { opacity: 1; }
-        100% { opacity: 0; transform: translate(var(--dx), -72vmin) scale(0.25); }
-    }
-    @keyframes boltFlash {
-        0%, 86%, 100% { opacity: 0; }
-        87%           { opacity: 1; }
-        88%           { opacity: 0.25; }
-        89%           { opacity: 1; }
-        91%           { opacity: 0.4; }
-        93%           { opacity: 0; }
-    }
-    @keyframes boltHalo {
-        0%, 86%, 100% { opacity: 0; }
-        87%           { opacity: 1; }
-        90%           { opacity: 0.3; }
-        92%           { opacity: 0; }
-    }
-    @keyframes meteorFallR {
-        0%   { opacity: 0; transform: translate(0, 0) rotate(34deg) scale(1); }
-        8%   { opacity: 1; }
-        92%  { opacity: 1; }
-        100% { opacity: 0; transform: translate(46vw, 96vh) rotate(34deg) scale(0.6); }
-    }
-    @keyframes meteorFallL {
-        0%   { opacity: 0; transform: translate(0, 0) rotate(-34deg) scale(1); }
-        8%   { opacity: 1; }
-        92%  { opacity: 1; }
-        100% { opacity: 0; transform: translate(-46vw, 96vh) rotate(-34deg) scale(0.6); }
-    }
+    @keyframes skyIn { from{opacity:0;} to{opacity:1;} }
+    @keyframes auroraDrift { from{transform:translate3d(-3%,-1%,0) scale(1.02);opacity:.85;} to{transform:translate3d(3%,2%,0) scale(1.08);opacity:1;} }
+    @keyframes glowBreathe { 0%,100%{transform:scale(1);opacity:.9;} 50%{transform:scale(1.06);opacity:1;} }
+    @keyframes flashPulse { 0%,84%,100%{opacity:0;} 86%{opacity:1;} 88%{opacity:.2;} 90%{opacity:.85;} 93%{opacity:0;} }
+    @keyframes vpPhotoReveal { from{opacity:0;transform:scale(1.08);filter:brightness(1.5);} 55%{opacity:1;} to{opacity:1;transform:scale(1);filter:brightness(1);} }
+    @keyframes lavaPulse { 0%,100%{filter:brightness(1) saturate(1);} 50%{filter:brightness(1.12) saturate(1.1);} }
+    @keyframes eruptCore { 0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(.9);} 45%{opacity:1;transform:translate(-50%,-50%) scale(1.14);} 60%{opacity:.82;transform:translate(-50%,-50%) scale(1.02);} }
+    @keyframes eruptHot { 0%,100%{opacity:.55;transform:scale(.85);} 50%{opacity:1;transform:scale(1.18);} }
+    @keyframes emberRise { 0%{opacity:0;transform:translate(0,0) scale(1);} 10%{opacity:1;} 100%{opacity:0;transform:translate(var(--dx),-72vmin) scale(.25);} }
+    @keyframes boltFlash { 0%,86%,100%{opacity:0;} 87%{opacity:1;} 88%{opacity:.25;} 89%{opacity:1;} 91%{opacity:.4;} 93%{opacity:0;} }
+    @keyframes boltHalo { 0%,86%,100%{opacity:0;} 87%{opacity:1;} 90%{opacity:.3;} 92%{opacity:0;} }
+    @keyframes meteorFallR { 0%{opacity:0;transform:translate(0,0) rotate(34deg) scale(1);} 8%{opacity:1;} 92%{opacity:1;} 100%{opacity:0;transform:translate(46vw,96vh) rotate(34deg) scale(.6);} }
+    @keyframes meteorFallL { 0%{opacity:0;transform:translate(0,0) rotate(-34deg) scale(1);} 8%{opacity:1;} 92%{opacity:1;} 100%{opacity:0;transform:translate(-46vw,96vh) rotate(-34deg) scale(.6);} }
 
-    /* ===== Foreground content over the stage ===== */
+    /* ===== Foreground ===== */
     .vp-content { position: relative; z-index: 2; }
-    .vp-title {
-        padding: 4rem 5% 1rem;
-        text-align: center;
-        opacity: 0;
-        transform: translateY(18px);
-        transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
+    .vp-title { padding: 4rem 5% 1rem; text-align: center; opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
     .vp-title.in { opacity: 1; transform: none; }
-    .vp-title h1 {
-        font-family: var(--font-display);
-        font-weight: 600;
-        font-size: clamp(2rem, 5vw, 3rem);
-        line-height: 1.1;
-        margin: 0;
-        background: linear-gradient(180deg, #ffe9a8 0%, #f3d27a 45%, #e0a92e 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        filter: drop-shadow(0 0 18px rgba(240, 180, 41, 0.45)) drop-shadow(0 2px 10px rgba(0, 0, 0, 0.6));
-    }
-    .projects { padding: 1.5rem 5% 5rem; }
+    .vp-title h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem,5vw,3rem); line-height: 1.1; margin: 0; background: linear-gradient(180deg,#ffe9a8 0%,#f3d27a 45%,#e0a92e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 18px rgba(240,180,41,.45)) drop-shadow(0 2px 10px rgba(0,0,0,.6)); }
+
+    /* availability notice */
+    .avail { max-width: 1240px; margin: 0 auto 2rem; padding: 1.8rem 2rem; border: 1px solid rgba(255,217,122,.28); border-radius: 10px; background: linear-gradient(180deg, rgba(8,30,20,.78), rgba(4,14,9,.78)); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
+    .avail.in { opacity: 1; transform: none; }
+    .avail .sec-kicker { font-family: var(--font-mono); font-size: .72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--comp); display: block; margin-bottom: .5rem; }
+    .avail h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.2rem,3vw,1.6rem); color: var(--gold-light); margin: 0 0 .8rem; }
+    .avail .lead { color: #cfe0d6; line-height: 1.65; margin: 0 0 1.2rem; max-width: 900px; }
+    .avail .lead b { color: #ffe9a8; font-weight: 600; }
+    .avail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .avail-tile { padding: 1.2rem 1.3rem; border-radius: 8px; border: 1px solid; background: rgba(6,26,18,.5); }
+    .avail-tile h3 { font-family: var(--font-display); font-weight: 500; font-size: 1rem; margin: 0 0 .5rem; }
+    .avail-tile p { color: #cfe0d6; font-size: .92rem; line-height: 1.6; margin: 0; }
+    .avail-tile.t-on { border-color: rgba(47,224,138,.45); }
+    .avail-tile.t-on h3 { color: #7ef0b0; }
+    .avail-tile.t-req { border-color: rgba(240,180,41,.45); }
+    .avail-tile.t-req h3 { color: var(--gold-light); }
+    .avail-tile.t-talk { border-color: rgba(255,77,141,.45); }
+    .avail-tile.t-talk h3 { color: #ff9db8; }
+    .avail-cta { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.3rem; }
+    .avail-hint { font-family: var(--font-mono); font-size: .74rem; color: rgba(180,255,210,.6); }
+
+    .projects { padding: 0 5% 5rem; }
     .project-grid { display: flex; flex-direction: column; gap: 2rem; max-width: 1240px; margin: 0 auto; }
     .proj-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
-    .proj-card {
-        opacity: 0;
-        transform: translateY(26px) scale(0.97);
-        transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s;
-    }
+    .proj-card { opacity: 0; transform: translateY(26px) scale(.97); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1), border-color .3s; }
     .proj-row.in .proj-card { opacity: 1; transform: none; }
     .proj-row.in .proj-card:nth-child(1) { transition-delay: 0s; }
-    .proj-row.in .proj-card:nth-child(2) { transition-delay: 0.14s; }
-    .proj-row.in .proj-card:nth-child(3) { transition-delay: 0.28s; }
-    .proj-row.gone .proj-card {
-        opacity: 0;
-        transform: translateY(-18px) scale(0.98);
-        transition-delay: 0s !important;
-    }
+    .proj-row.in .proj-card:nth-child(2) { transition-delay: .14s; }
+    .proj-row.in .proj-card:nth-child(3) { transition-delay: .28s; }
+    .proj-row.gone .proj-card { opacity: 0; transform: translateY(-18px) scale(.98); transition-delay: 0s !important; }
+
+    /* corner number + status on cards */
+    .card-num { position: absolute; top: 14px; left: 14px; z-index: 2; font-family: var(--font-mono); font-size: .74rem; letter-spacing: 1px; padding: .3rem .62rem; border: 1px solid rgba(255,217,122,.55); border-radius: 6px; background: rgba(4,14,9,.78); color: var(--gold-light); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); box-shadow: 0 0 10px rgba(240,180,41,.25); }
+    .card-status { position: absolute; top: 14px; right: 14px; z-index: 2; font-family: var(--font-mono); font-size: .64rem; letter-spacing: 1px; text-transform: uppercase; padding: .32rem .62rem; border-radius: 999px; border: 1px solid; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .st-on { color: #7ef0b0; border-color: rgba(47,224,138,.6); background: rgba(47,224,138,.14); }
+    .st-req { color: #ffd97a; border-color: rgba(240,180,41,.55); background: rgba(240,180,41,.12); }
+    .st-talk { color: #ff9db8; border-color: rgba(255,77,141,.55); background: rgba(255,77,141,.14); }
+    .modal-num { position: absolute; top: 16px; left: 20px; z-index: 2; font-family: var(--font-mono); font-size: .78rem; letter-spacing: 1px; padding: .32rem .66rem; border: 1px solid rgba(255,217,122,.55); border-radius: 6px; background: rgba(4,14,9,.78); color: var(--gold-light); }
+    .chip-on { border-color: rgba(47,224,138,.6) !important; color: #7ef0b0 !important; background: rgba(47,224,138,.12) !important; }
+    .chip-req { border-color: rgba(240,180,41,.55) !important; color: #ffd97a !important; background: rgba(240,180,41,.1) !important; }
+    .chip-talk { border-color: rgba(255,77,141,.55) !important; color: #ff9db8 !important; background: rgba(255,77,141,.12) !important; }
+
     @media (max-width: 900px) {
         .proj-row { grid-template-columns: repeat(2, 1fr); }
-        .proj-row.in .proj-card:nth-child(3) { transition-delay: 0.14s; }
+        .proj-row.in .proj-card:nth-child(3) { transition-delay: .14s; }
+        .avail-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
         .proj-row { grid-template-columns: 1fr; }
-        .proj-row.in .proj-card:nth-child(2) { transition-delay: 0.1s; }
-        .proj-row.in .proj-card:nth-child(3) { transition-delay: 0.2s; }
-        .vp-title { padding: 3rem 5% 0.6rem; }
+        .proj-row.in .proj-card:nth-child(2) { transition-delay: .1s; }
+        .proj-row.in .proj-card:nth-child(3) { transition-delay: .2s; }
+        .vp-title { padding: 3rem 5% .6rem; }
+        .avail { padding: 1.3rem 1.2rem; }
     }
 
-    /* ===== Branded footer icons (override shared circle style) ===== */
+    /* branded footer icons */
     .site-footer .footer-icons { gap: 1.45rem; }
-    .site-footer .footer-ico {
-        width: 44px;
-        height: 44px;
-        border: none;
-        border-radius: 0;
-        background: transparent;
-        box-shadow: none;
-        transition: transform 0.28s cubic-bezier(0.2,0.8,0.2,1), filter 0.28s ease;
-    }
-    .site-footer .footer-ico svg {
-        width: 44px;
-        height: 44px;
-        display: block;
-        filter: drop-shadow(0 6px 14px rgba(0,0,0,0.55));
-    }
-    .site-footer .footer-ico:hover {
-        transform: translateY(-4px) scale(1.05);
-        box-shadow: none;
-        background: transparent;
-        border-color: transparent;
-    }
-    .site-footer .footer-ico:hover svg {
-        filter: drop-shadow(0 0 12px rgba(255,217,122,0.55)) drop-shadow(0 8px 18px rgba(0,0,0,0.6));
-    }
-    .site-footer .footer-ico:focus-visible {
-        outline: 2px solid var(--gold-light);
-        outline-offset: 4px;
-        border-radius: 12px;
-    }
+    .site-footer .footer-ico { width: 44px; height: 44px; border: none; border-radius: 0; background: transparent; box-shadow: none; transition: transform .28s cubic-bezier(.2,.8,.2,1), filter .28s ease; }
+    .site-footer .footer-ico svg { width: 44px; height: 44px; display: block; filter: drop-shadow(0 6px 14px rgba(0,0,0,.55)); }
+    .site-footer .footer-ico:hover { transform: translateY(-4px) scale(1.05); box-shadow: none; background: transparent; border-color: transparent; }
+    .site-footer .footer-ico:hover svg { filter: drop-shadow(0 0 12px rgba(255,217,122,.55)) drop-shadow(0 8px 18px rgba(0,0,0,.6)); }
+    .site-footer .footer-ico:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; border-radius: 12px; }
     @media (max-width: 720px) {
-        .site-footer .footer-ico,
-        .site-footer .footer-ico svg { width: 38px; height: 38px; }
+        .site-footer .footer-ico, .site-footer .footer-ico svg { width: 38px; height: 38px; }
         .site-footer .footer-icons { gap: 1.1rem; }
     }
-
     @media (prefers-reduced-motion: reduce) {
-        .vp-sky, .vp-aurora, .vp-glow, .vp-flash, .vp-photo, .vp-bolt, .vp-bolt::before,
-        .vp-meteors span, .vp-eruption, .vp-eruption::before, .vp-embers span {
-            animation: none !important;
-        }
+        .vp-sky, .vp-aurora, .vp-glow, .vp-flash, .vp-photo, .vp-bolt, .vp-bolt::before, .vp-meteors span, .vp-eruption, .vp-eruption::before, .vp-embers span { animation: none !important; }
         .vp-bolt, .vp-meteors, .vp-flash, .vp-embers { display: none; }
-        .vp-photo { opacity: 0.5; transform: none; filter: brightness(0.55) saturate(0.85); }
-        .vp-glow { opacity: 0.3; }
-        .vp-eruption { opacity: 0.5; }
-        .vp-title { opacity: 1; transform: none; }
+        .vp-photo { opacity: .5; transform: none; filter: brightness(.55) saturate(.85); }
+        .vp-glow { opacity: .3; }
+        .vp-eruption { opacity: .5; }
+        .vp-title, .avail { opacity: 1; transform: none; }
         .proj-card { opacity: 1; transform: none; }
         .site-footer .footer-ico:hover { transform: none; }
     }
@@ -409,10 +187,7 @@
         <div class="vp-glow"></div>
         <img class="vp-photo" src="img/hero-base.jpg" alt="">
         <div class="vp-eruption"></div>
-        <div class="vp-embers">
-            <span></span><span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span><span></span>
-        </div>
+        <div class="vp-embers"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
         <div class="vp-bolt b1"></div>
         <div class="vp-bolt b2"></div>
         <div class="vp-bolt b3"></div>
@@ -420,94 +195,97 @@
         <div class="vp-bolt b5"></div>
         <div class="vp-bolt b6"></div>
         <div class="vp-meteors">
-            <span class="r1"></span><span class="r2"></span><span class="r3"></span>
-            <span class="r4"></span><span class="r5"></span>
-            <span class="m-l l1"></span><span class="m-l l2"></span><span class="m-l l3"></span>
-            <span class="m-l l4"></span><span class="m-l l5"></span>
+            <span class="r1"></span><span class="r2"></span><span class="r3"></span><span class="r4"></span><span class="r5"></span>
+            <span class="m-l l1"></span><span class="m-l l2"></span><span class="m-l l3"></span><span class="m-l l4"></span><span class="m-l l5"></span>
         </div>
         <div class="vp-vignette"></div>
         <div class="vp-flash"></div>
     </div>
 
     <div class="vp-content">
-        <section class="vp-title" id="vpTitle">
-            <h1>Проекты</h1>
+        <section class="vp-title" id="vpTitle"><h1>Проекты</h1></section>
+
+        <section class="avail" id="avail">
+            <span class="sec-kicker">Доступность</span>
+            <h2>Что онлайн прямо сейчас</h2>
+            <p class="lead">Постоянно доступны только два сайта &#8212; <b>&#171;Сумма технологии&#187;</b> и <b>&#171;База промптов&#187;</b>. Остальные проекты находятся в разработке: их серверные контуры собраны на <b>Amvera</b>, и я подключаю их только когда продолжаю разработку или показываю проект. Ресурс платный &#8212; между сессиями контейнеры выключены, чтобы не расходовать бюджет.</p>
+            <div class="avail-grid">
+                <div class="avail-tile t-on">
+                    <h3>Онлайн всегда</h3>
+                    <p>&#171;Сумма технологии&#187; и &#171;База промптов&#187;: статика и собственные адреса, работают без меня в любое время.</p>
+                </div>
+                <div class="avail-tile t-req">
+                    <h3>В разработке &#183; по запросу</h3>
+                    <p>Интересен проект? Напишите, какой именно, &#8212; я подниму контейнер на Amvera и подключу его для рассмотрения.</p>
+                </div>
+                <div class="avail-tile t-talk">
+                    <h3>Вулкан &#183; после беседы</h3>
+                    <p>Торговый советник открываю только после предварительной беседы и желания участвовать в проекте.</p>
+                </div>
+            </div>
+            <div class="avail-cta">
+                <a class="btn-cta" href="contact.html">Написать мне</a>
+                <span class="avail-hint">подключу проект для рассмотрения</span>
+            </div>
         </section>
 
         <section id="projects" class="projects">
             <div class="project-grid">
                 <div class="proj-row">
-                    <article class="project-card is-cover cover-history"
-                             data-pres="history"
-                             data-bg="img/modal-bg.jpg">
+                    <article class="project-card is-cover cover-history" data-num="1" data-pres="history" data-bg="img/modal-bg.jpg">
+                        <span class="card-num">01</span><span class="card-status st-req">по запросу</span>
                         <h3>Ожившая история</h3>
                         <p>Поговори с историей. История &#8212; это не даты. Это люди.</p>
                         <span class="card-link">Подробнее &#8594;</span>
                     </article>
-                    <article class="project-card is-cover cover-wms"
-                             data-pres="wms"
-                             data-bg="img/wms-bg.jpg"
-                             data-mode="deck">
+                    <article class="project-card is-cover cover-wms" data-num="2" data-pres="wms" data-bg="img/wms-bg.jpg" data-mode="deck">
+                        <span class="card-num">02</span><span class="card-status st-req">по запросу</span>
                         <h3>Интеллектуальный склад</h3>
                         <p>WMS с ИИ-прогнозом закупок: склад подсказывает &#8212; решает человек.</p>
                         <span class="card-link">Подробнее &#8594;</span>
                     </article>
-                    <article class="project-card is-cover cover-volcano"
-                             data-pres="volcano"
-                             data-bg="img/volcano-bg.jpg"
-                             data-mode="deck">
+                    <article class="project-card is-cover cover-volcano" data-num="3" data-pres="volcano" data-bg="img/volcano-bg.jpg" data-mode="deck">
+                        <span class="card-num">03</span><span class="card-status st-talk">после беседы</span>
                         <h3>Вулкан</h3>
                         <p>Советник по деривативам: сигнал &#8212; гипотеза, решение &#8212; за человеком.</p>
                         <span class="card-link">Подробнее &#8594;</span>
                     </article>
                 </div>
                 <div class="proj-row">
-                    <article class="project-card is-cover cover-summa"
-                             data-pres="summa"
-                             data-bg="img/summa-bg.jpg"
-                             data-mode="deck">
+                    <article class="project-card is-cover cover-summa" data-num="4" data-pres="summa" data-bg="img/summa-bg.jpg" data-mode="deck">
+                        <span class="card-num">04</span><span class="card-status st-on">онлайн</span>
                         <h3>Сумма технологии</h3>
                         <p>Лендинг семинара об ИИ: 7 страниц, 13 докладчиков, заявки в модалке.</p>
                         <span class="card-link">Подробнее &#8594;</span>
                     </article>
-                    <article class="project-card is-cover cover-stars"
-                             data-pres="stars"
-                             data-bg="img/stars-bg.jpg"
-                             data-mode="deck">
+                    <article class="project-card is-cover cover-stars" data-num="5" data-pres="stars" data-bg="img/stars-bg.jpg" data-mode="deck">
+                        <span class="card-num">05</span><span class="card-status st-req">по запросу</span>
                         <h3>Академия звёздных математиков</h3>
                         <p>Задача зажигает звезду: созвездия-модули и личная карта неба вместо оценок.</p>
                         <span class="card-link">Подробнее &#8594;</span>
                     </article>
-                    <article class="project-card is-cover cover-prompts"
-                             data-pres="prompts"
-                             data-bg="img/prompts-bg.jpg"
-                             data-mode="deck">
+                    <article class="project-card is-cover cover-prompts" data-num="6" data-pres="prompts" data-bg="img/prompts-bg.jpg" data-mode="deck">
+                        <span class="card-num">06</span><span class="card-status st-on">онлайн</span>
                         <h3>База промптов</h3>
                         <p>18 микро-промптов и 3 мастер-шаблона: 6 разделов, алгоритм за 5 шагов, связь в один клик.</p>
                         <span class="card-link">Подробнее &#8594;</span>
                     </article>
                 </div>
                 <div class="proj-row">
-                    <article class="project-card is-cover cover-footprint"
-                             data-pres="footprint"
-                             data-bg="img/footprint-bg.jpg"
-                             data-mode="deck">
+                    <article class="project-card is-cover cover-footprint" data-num="7" data-pres="footprint" data-bg="img/footprint-bg.jpg" data-mode="deck">
+                        <span class="card-num">07</span><span class="card-status st-req">по запросу</span>
                         <h3>Цифровой след</h3>
                         <p>Поисковый агент по открытым архивам: якоря из семейного документа &#8594; проверяемая запись.</p>
                         <span class="card-link">Подробнее &#8594;</span>
                     </article>
-                    <article class="project-card is-cover cover-twin"
-                             data-pres="twin"
-                             data-bg="img/twin-bg.jpg"
-                             data-mode="deck">
+                    <article class="project-card is-cover cover-twin" data-num="8" data-pres="twin" data-bg="img/twin-bg.jpg" data-mode="deck">
+                        <span class="card-num">08</span><span class="card-status st-req">по запросу</span>
                         <h3>Цифровой двойник &#171;Санчо&#187;</h3>
                         <p>Личный ИИ с памятью, рассудком и настроением в MAX: спросите &#8212; вспомнит, расскажите &#8212; сохранит.</p>
                         <span class="card-link">Подробнее &#8594;</span>
                     </article>
-                    <article class="project-card is-cover cover-crm"
-                             data-pres="crm"
-                             data-bg="img/crm-bg.jpg"
-                             data-mode="deck">
+                    <article class="project-card is-cover cover-crm" data-num="9" data-pres="crm" data-bg="img/crm-bg.jpg" data-mode="deck">
+                        <span class="card-num">09</span><span class="card-status st-req">по запросу</span>
                         <h3>Green Gold CRM</h3>
                         <p>Задачи, чат и файлы в одном месте: статус, исполнители и переписка рядом с задачей.</p>
                         <span class="card-link">Подробнее &#8594;</span>
@@ -519,6 +297,7 @@
 
     <div class="modal-overlay" id="modal" aria-hidden="true">
         <div class="modal-box" role="dialog" aria-modal="true">
+            <span class="modal-num" id="modalNum" aria-hidden="true"></span>
             <button class="modal-close" id="modalClose" aria-label="Закрыть">&#215;</button>
             <div class="modal-scroll" id="modalScroll"></div>
         </div>
@@ -528,7 +307,10 @@
         <div class="modal-simple">
             <h3>Ожившая история</h3>
             <p>Поговори с историей. История &#8212; это не даты. Это люди.</p>
-            <a class="btn-cta" href="https://app.ожившая-история.рф" target="_blank" rel="noopener">Открыть проект</a>
+            <div class="deck-actions">
+                <a class="btn-cta" href="contact.html">Запросить подключение &#8594;</a>
+            </div>
+            <p class="deck-note">Проект в разработке: сервер на Amvera включается только на время разработки или показа &#8212; ресурс платный. Напишите мне, и я подключу его для просмотра.</p>
         </div>
     </template>
 
@@ -539,106 +321,28 @@
                 <h3>Интеллектуальный склад</h3>
                 <p class="deck-lead">Система управления складом производства технических канатов: мобильные рапорты, контрольная точка директора, ИИ-прогноз закупок. ИИ рекомендует &#8212; человек решает.</p>
                 <div class="chip-row">
+                    <span class="chip chip-req">в разработке &#183; по запросу</span>
                     <span class="chip">30 мин: сигнал &#8594; заказ</span>
                     <span class="chip">&#8722;15&#8211;20% запасов</span>
                     <span class="chip">100% аудит-след</span>
                     <span class="chip">108 позиций в MVP</span>
                 </div>
                 <div class="deck-actions">
-                    <a class="btn-cta" href="https://remera-wms2-andrey-obruch.msk1.amvera.tech/" target="_blank" rel="noopener">Открыть проект &#8594;</a>
+                    <a class="btn-cta" href="contact.html">Запросить подключение &#8594;</a>
                     <a class="btn-ghost" href="docs/presentation.pdf" target="_blank" rel="noopener">Презентация</a>
                 </div>
+                <p class="deck-note">Контейнер Amvera выключен между сессиями разработки: напишите &#8212; подниму и пришлю рабочий адрес.</p>
             </header>
-            <section class="slide">
-                <span class="kicker">01 &#183; Проблема</span>
-                <h4>Бумажный учёт тормозит производство</h4>
-                <p>Малые производства ведут учёт ТМЦ на бумаге: данные попадают в 1С с задержкой 1&#8211;3 дня, закупки планируются &#171;по опыту&#187;. Следствие &#8212; дефицит сырья, простои до 50 000 &#8381;/час и замороженные оборотные средства.</p>
-            </section>
-            <section class="slide">
-                <span class="kicker">02 &#183; Цель</span>
-                <h4>От сигнала до заказа &#8212; 30 минут</h4>
-                <ul class="facts">
-                    <li>Время &#171;сигнал &#8594; заказ&#187;: с 3 дней до 30 минут</li>
-                    <li>Ноль простоев из-за дефицита сырья</li>
-                    <li>Запасы &#8722;15&#8211;20% без потери надёжности</li>
-                    <li>100% аудит-след каждой проводки</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">03 &#183; Контур решения</span>
-                <h4>Рапорт &#8594; утверждение &#8594; прогноз &#8594; закупка</h4>
-                <ol class="flow">
-                    <li>Работник отправляет рапорт с телефона за 15 секунд</li>
-                    <li>Директор утверждает проводку в контрольной точке</li>
-                    <li>Остатки и журнал движений обновляются в реальном времени</li>
-                    <li>ИИ считает расход на 14 дней и точку заказа</li>
-                    <li>Рекомендация закупки уходит директору; обмен с 1С через CSV</li>
-                </ol>
-            </section>
-            <section class="slide">
-                <span class="kicker">04 &#183; Human-in-the-loop</span>
-                <h4>ИИ рекомендует &#8212; человек решает</h4>
-                <p>Каждая рекомендация и каждый рапорт проходят утверждение человеком. Цена ошибки автопроводки на производстве &#8212; остановка линии, поэтому контроль и доверие пользователей заложены в архитектуру.</p>
-            </section>
-            <section class="slide">
-                <span class="kicker">05 &#183; Прогноз</span>
-                <h4>Сначала данные, потом модели</h4>
-                <p>MVP: детерминированный базис &#8212; точка заказа = норма &#215; 7 дней; рекомендация = норма &#215; 14 &#8722; запас. Sprint 3/4: скользящее среднее, Holt-Winters и градиентный бустинг (XGBoost/CatBoost) на журнале движений.</p>
-            </section>
-            <section class="slide">
-                <span class="kicker">06 &#183; Стек и хостинг</span>
-                <h4>Простой стек, российское облако</h4>
-                <div class="chip-row">
-                    <span class="chip">Node.js 20 + Express</span>
-                    <span class="chip">HTML/CSS/JS без фреймворков</span>
-                    <span class="chip">JSON-хранилище /data</span>
-                    <span class="chip">Amvera &#183; 152-&#1060;&#1047;</span>
-                    <span class="chip">CSV &#8596; 1&#1061;</span>
-                    <span class="chip">Qwen + OpenCode</span>
-                    <span class="chip">GitHub</span>
-                </div>
-            </section>
-            <section class="slide">
-                <span class="kicker">07 &#183; Безопасность</span>
-                <h4>Security by default</h4>
-                <ul class="facts">
-                    <li>Роли: работник &#183; директор &#183; бухгалтер; PIN из env, JWT в Sprint 3</li>
-                    <li>Rate limiting, экранирование ввода, проверка Origin и SameSite</li>
-                    <li>Лимиты: тело &#8804; 5 &#1052;&#1041;, импорт &#8804; 2000 строк, сообщения &#8804; 500</li>
-                    <li>Идемпотентность проводок, персистентное /data, HTTPS/TLS</li>
-                    <li>Персданные не собираются; ML учится на обезличенных движениях</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">08 &#183; Экономика</span>
-                <h4>Эффект 5,11 млн &#8381; в год при нулевых инвестициях</h4>
-                <div class="stat-grid">
-                    <div class="stat"><b>580 тыс &#8381;</b><span>выручка 1-го года</span></div>
-                    <div class="stat"><b>5,11 млн &#8381;</b><span>годовой эффект клиента</span></div>
-                    <div class="stat"><b>360 &#8381;/мес</b><span>инфраструктура Amvera</span></div>
-                    <div class="stat"><b>5 000 &#8381;/мес</b><span>SaaS через 1,5 года</span></div>
-                </div>
-                <p>Окупаемость мгновенная: предотвращённые простои 4,8 млн &#8381; + запасы и учёт 310 тыс &#8381;. Доступный рынок &#8212; 40&#8211;60 тыс. площадок с бумажным учётом.</p>
-            </section>
-            <section class="slide">
-                <span class="kicker">09 &#183; MVP в бою</span>
-                <h4>Первая версия работает на Amvera</h4>
-                <ul class="facts">
-                    <li>108 позиций номенклатуры, словарь синхронизирован с 1С</li>
-                    <li>Три роли, дашборд, guide.html, канбан-доска</li>
-                    <li>CSV-импорт и экспорт в обе стороны протестированы</li>
-                    <li>Agile: 4 спринта, KPI, дорожная карта, гант</li>
-                </ul>
-            </section>
-            <section class="slide slide-final">
-                <span class="kicker">10 &#183; Итог</span>
-                <h4>&#171;Мы дали складу голос &#8212; он подсказывает, решаем мы&#187;</h4>
-                <p>Прямых аналогов для производственных SME РФ нет. Архитектура растёт от одного цеха до сети площадок; через полтора года &#8212; сервис по подписке с самостоятельным подключением.</p>
-                <div class="deck-actions">
-                    <a class="btn-cta" href="https://remera-wms2-andrey-obruch.msk1.amvera.tech/" target="_blank" rel="noopener">Открыть проект &#8594;</a>
-                    <a class="btn-ghost" href="docs/presentation.pdf" target="_blank" rel="noopener">Презентация</a>
-                </div>
-            </section>
+            <section class="slide"><span class="kicker">01 &#183; Проблема</span><h4>Бумажный учёт тормозит производство</h4><p>Малые производства ведут учёт ТМЦ на бумаге: данные попадают в 1С с задержкой 1&#8211;3 дня, закупки планируются &#171;по опыту&#187;. Следствие &#8212; дефицит сырья, простои до 50 000 &#8381;/час и замороженные оборотные средства.</p></section>
+            <section class="slide"><span class="kicker">02 &#183; Цель</span><h4>От сигнала до заказа &#8212; 30 минут</h4><ul class="facts"><li>Время &#171;сигнал &#8594; заказ&#187;: с 3 дней до 30 минут</li><li>Ноль простоев из-за дефицита сырья</li><li>Запасы &#8722;15&#8211;20% без потери надёжности</li><li>100% аудит-след каждой проводки</li></ul></section>
+            <section class="slide"><span class="kicker">03 &#183; Контур решения</span><h4>Рапорт &#8594; утверждение &#8594; прогноз &#8594; закупка</h4><ol class="flow"><li>Работник отправляет рапорт с телефона за 15 секунд</li><li>Директор утверждает проводку в контрольной точке</li><li>Остатки и журнал движений обновляются в реальном времени</li><li>ИИ считает расход на 14 дней и точку заказа</li><li>Рекомендация закупки уходит директору; обмен с 1С через CSV</li></ol></section>
+            <section class="slide"><span class="kicker">04 &#183; Human-in-the-loop</span><h4>ИИ рекомендует &#8212; человек решает</h4><p>Каждая рекомендация и каждый рапорт проходят утверждение человеком. Цена ошибки автопроводки на производстве &#8212; остановка линии, поэтому контроль и доверие пользователей заложены в архитектуру.</p></section>
+            <section class="slide"><span class="kicker">05 &#183; Прогноз</span><h4>Сначала данные, потом модели</h4><p>MVP: детерминированный базис &#8212; точка заказа = норма &#215; 7 дней; рекомендация = норма &#215; 14 &#8722; запас. Sprint 3/4: скользящее среднее, Holt-Winters и градиентный бустинг (XGBoost/CatBoost) на журнале движений.</p></section>
+            <section class="slide"><span class="kicker">06 &#183; Стек и хостинг</span><h4>Простой стек, российское облако</h4><div class="chip-row"><span class="chip">Node.js 20 + Express</span><span class="chip">HTML/CSS/JS без фреймворков</span><span class="chip">JSON-хранилище /data</span><span class="chip">Amvera &#183; 152-&#1060;&#1047;</span><span class="chip">CSV &#8596; 1&#1061;</span><span class="chip">Qwen + OpenCode</span><span class="chip">GitHub</span></div></section>
+            <section class="slide"><span class="kicker">07 &#183; Безопасность</span><h4>Security by default</h4><ul class="facts"><li>Роли: работник &#183; директор &#183; бухгалтер; PIN из env, JWT в Sprint 3</li><li>Rate limiting, экранирование ввода, проверка Origin и SameSite</li><li>Лимиты: тело &#8804; 5 &#1052;&#1041;, импорт &#8804; 2000 строк, сообщения &#8804; 500</li><li>Идемпотентность проводок, персистентное /data, HTTPS/TLS</li><li>Персданные не собираются; ML учится на обезличенных движениях</li></ul></section>
+            <section class="slide"><span class="kicker">08 &#183; Экономика</span><h4>Эффект 5,11 млн &#8381; в год при нулевых инвестициях</h4><div class="stat-grid"><div class="stat"><b>580 тыс &#8381;</b><span>выручка 1-го года</span></div><div class="stat"><b>5,11 млн &#8381;</b><span>годовой эффект клиента</span></div><div class="stat"><b>360 &#8381;/мес</b><span>инфраструктура Amvera</span></div><div class="stat"><b>5 000 &#8381;/мес</b><span>SaaS через 1,5 года</span></div></div><p>Окупаемость мгновенная: предотвращённые простои 4,8 млн &#8381; + запасы и учёт 310 тыс &#8381;. Доступный рынок &#8212; 40&#8211;60 тыс. площадок с бумажным учётом.</p></section>
+            <section class="slide"><span class="kicker">09 &#183; MVP в бою</span><h4>Первая версия работает на Amvera</h4><ul class="facts"><li>108 позиций номенклатуры, словарь синхронизирован с 1С</li><li>Три роли, дашборд, guide.html, канбан-доска</li><li>CSV-импорт и экспорт в обе стороны протестированы</li><li>Agile: 4 спринта, KPI, дорожная карта, гант</li></ul></section>
+            <section class="slide slide-final"><span class="kicker">10 &#183; Итог</span><h4>&#171;Мы дали складу голос &#8212; он подсказывает, решаем мы&#187;</h4><p>Прямых аналогов для производственных SME РФ нет. Архитектура растёт от одного цеха до сети площадок; через полтора года &#8212; сервис по подписке с самостоятельным подключением.</p><div class="deck-actions"><a class="btn-cta" href="contact.html">Запросить подключение &#8594;</a><a class="btn-ghost" href="docs/presentation.pdf" target="_blank" rel="noopener">Презентация</a></div></section>
         </div>
     </template>
 
@@ -649,109 +353,28 @@
                 <h3>Вулкан</h3>
                 <p class="deck-lead">Советник по бессрочным фьючерсам Bybit: движок собирает сигнал из четырёх слоёв анализа и трёх горизонтов, журнал ведёт честную статистику, а решение о входе всегда принимает человек.</p>
                 <div class="chip-row">
+                    <span class="chip chip-talk">доступ после беседы</span>
                     <span class="chip">3 профиля &#183; 4 слоя</span>
                     <span class="chip">20 000+ сигналов</span>
                     <span class="chip">100% аудит-след</span>
                     <span class="chip">0 автопилота</span>
                 </div>
                 <div class="deck-actions">
-                    <a class="btn-cta" href="http://153.51.171.209:8000" target="_blank" rel="noopener">Открыть проект &#8594;</a>
+                    <a class="btn-cta" href="contact.html">Обсудить участие &#8594;</a>
                     <a class="btn-ghost" href="docs/volcano-presentation.html" target="_blank" rel="noopener">Презентация</a>
                 </div>
+                <p class="deck-note">Доступ к торговому советнику открываю только после предварительной беседы и желания участвовать в проекте. Напишите &#8212; обсудим.</p>
             </header>
-            <section class="slide">
-                <span class="kicker">01 &#183; Проблема</span>
-                <h4>Шум вместо сигнала</h4>
-                <p>Розничный трейдер тонет в противоречивых индикаторах, а автопилоты прячут риск за красивой кривой доходности. Мы начали с обратного требования: каждая цифра имеет источник, а каждая гипотеза &#8212; право быть отвергнутой.</p>
-            </section>
-            <section class="slide">
-                <span class="kicker">02 &#183; Идея</span>
-                <h4>Советник, не автопилот</h4>
-                <p>Сигнал &#8212; гипотеза с вероятностью, вход &#8212; ручное решение. Три контура проверки:</p>
-                <ul class="facts">
-                    <li>Бумажные сигналы скринера &#8212; широкая воронка наблюдений</li>
-                    <li>Гипотезы с автооценкой &#8212; правила проверяются до реальных денег</li>
-                    <li>Журнал реальных сделок &#8212; раздельно по трейдерам и профилям</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">03 &#183; Движок</span>
-                <h4>Четыре слоя, три горизонта</h4>
-                <ol class="flow">
-                    <li>Контекст &#8212; режим рынка и старший горизонт</li>
-                    <li>Базис &#8212; структура цены и волатильность</li>
-                    <li>Подтверждение &#8212; производные и поток ордеров</li>
-                    <li>Вход &#8212; сила сигнала и гейты профиля</li>
-                </ol>
-                <p>Горизонты: 4 часа, 24 часа, 7 суток. Стоп и цель &#8212; от волатильности. Вероятность означает согласованность слоёв, а не обещание исхода.</p>
-            </section>
-            <section class="slide">
-                <span class="kicker">04 &#183; Данные</span>
-                <h4>Производные как свидетели</h4>
-                <ul class="facts">
-                    <li>Спред и глубина стакана, финансирование, открытый интерес</li>
-                    <li>Кэш рынков и дисциплина срока жизни сигнала</li>
-                    <li>Истёкший сигнал закрывается даже без цены</li>
-                    <li>Недельные отчёты и разбор каждой реальной сделки</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">05 &#183; Честность</span>
-                <h4>Статистика без косметики</h4>
-                <p>Бумажный результат &#8212; без издержек, реальный &#8212; валовой; оба раскрываются явно.</p>
-                <ul class="facts">
-                    <li>Невалидные сигналы размечаются, а не удаляются: аудит сохраняется</li>
-                    <li>Чёрный список из восьми символов пересматривается только по форвард-данным</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">06 &#183; Риск</span>
-                <h4>Пауза дешевле просадки</h4>
-                <ul class="facts">
-                    <li>Размер позиции &#8212; по силе сигнала</li>
-                    <li>Одна пара &#8212; одна позиция; уровни из карточки не двигаются</li>
-                    <li>Убыточные ячейки уходят на паузу</li>
-                    <li>Свинг удерживает ручная защёлка до подтверждения на вневыборочном окне</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">07 &#183; Проверки</span>
-                <h4>Право сказать &#171;нет&#187;</h4>
-                <p>Walk-forward, теневые тесты, предрегистрация правил, вневыборочные окна. Данные отвергли:</p>
-                <ul class="facts">
-                    <li>Скальпинг после издержек</li>
-                    <li>Повторный вход после стопа</li>
-                    <li>Посимвольные списки</li>
-                </ul>
-                <p>Умение отвергнуть собственную гипотезу &#8212; часть движка.</p>
-            </section>
-            <section class="slide">
-                <span class="kicker">08 &#183; Инженерия</span>
-                <h4>Маленький сервер, железные правила</h4>
-                <ul class="facts">
-                    <li>Три роли и железные правила работы; диагностика &#8212; только чтение</li>
-                    <li>Потоковые расчёты на машине с двумя гигабайтами памяти</li>
-                    <li>Журнал инцидентов и семнадцать ревизий единого файла-досье</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">09 &#183; MVP в бою</span>
-                <h4>Рабочий адрес</h4>
-                <p>Вкладки &#171;Рекомендации &#183; Гипотезы &#183; Аналитика &#183; Журнал &#183; Реальные&#187;, бейджи пауз и недельные отчёты. Адрес динамический: после перезапуска сервера ссылка обновляется в портфолио.</p>
-                <div class="deck-actions">
-                    <a class="btn-cta" href="http://153.51.171.209:8000" target="_blank" rel="noopener">Открыть проект &#8594;</a>
-                </div>
-            </section>
-            <section class="slide slide-final">
-                <span class="kicker">10 &#183; Итог</span>
-                <h4>&#171;Движок считает вероятности &#8212; решает человек&#187;</h4>
-                <p>Советник не обещает доходность: он делает риск видимым, а статистику &#8212; проверяемой. Каждая гипотеза проходит право быть отвергнутой, каждый вход остаётся за человеком.</p>
-                <p class="deck-note">Все приведённые результаты &#8212; бумажные и не учитывают комиссии, финансирование и проскальзывание. Гарантий доходности нет, риск потери капитала сохраняется. Материал не является индивидуальной инвестиционной рекомендацией.</p>
-                <div class="deck-actions">
-                    <a class="btn-cta" href="http://153.51.171.209:8000" target="_blank" rel="noopener">Открыть проект &#8594;</a>
-                    <a class="btn-ghost" href="docs/volcano-presentation.html" target="_blank" rel="noopener">Презентация</a>
-                </div>
-            </section>
+            <section class="slide"><span class="kicker">01 &#183; Проблема</span><h4>Шум вместо сигнала</h4><p>Розничный трейдер тонет в противоречивых индикаторах, а автопилоты прячут риск за красивой кривой доходности. Мы начали с обратного требования: каждая цифра имеет источник, а каждая гипотеза &#8212; право быть отвергнутой.</p></section>
+            <section class="slide"><span class="kicker">02 &#183; Идея</span><h4>Советник, не автопилот</h4><p>Сигнал &#8212; гипотеза с вероятностью, вход &#8212; ручное решение. Три контура проверки:</p><ul class="facts"><li>Бумажные сигналы скринера &#8212; широкая воронка наблюдений</li><li>Гипотезы с автооценкой &#8212; правила проверяются до реальных денег</li><li>Журнал реальных сделок &#8212; раздельно по трейдерам и профилям</li></ul></section>
+            <section class="slide"><span class="kicker">03 &#183; Движок</span><h4>Четыре слоя, три горизонта</h4><ol class="flow"><li>Контекст &#8212; режим рынка и старший горизонт</li><li>Базис &#8212; структура цены и волатильность</li><li>Подтверждение &#8212; производные и поток ордеров</li><li>Вход &#8212; сила сигнала и гейты профиля</li></ol><p>Горизонты: 4 часа, 24 часа, 7 суток. Стоп и цель &#8212; от волатильности. Вероятность означает согласованность слоёв, а не обещание исхода.</p></section>
+            <section class="slide"><span class="kicker">04 &#183; Данные</span><h4>Производные как свидетели</h4><ul class="facts"><li>Спред и глубина стакана, финансирование, открытый интерес</li><li>Кэш рынков и дисциплина срока жизни сигнала</li><li>Истёкший сигнал закрывается даже без цены</li><li>Недельные отчёты и разбор каждой реальной сделки</li></ul></section>
+            <section class="slide"><span class="kicker">05 &#183; Честность</span><h4>Статистика без косметики</h4><p>Бумажный результат &#8212; без издержек, реальный &#8212; валовой; оба раскрываются явно.</p><ul class="facts"><li>Невалидные сигналы размечаются, а не удаляются: аудит сохраняется</li><li>Чёрный список из восьми символов пересматривается только по форвард-данным</li></ul></section>
+            <section class="slide"><span class="kicker">06 &#183; Риск</span><h4>Пауза дешевле просадки</h4><ul class="facts"><li>Размер позиции &#8212; по силе сигнала</li><li>Одна пара &#8212; одна позиция; уровни из карточки не двигаются</li><li>Убыточные ячейки уходят на паузу</li><li>Свинг удерживает ручная защёлка до подтверждения на вневыборочном окне</li></ul></section>
+            <section class="slide"><span class="kicker">07 &#183; Проверки</span><h4>Право сказать &#171;нет&#187;</h4><p>Walk-forward, теневые тесты, предрегистрация правил, вневыборочные окна. Данные отвергли:</p><ul class="facts"><li>Скальпинг после издержек</li><li>Повторный вход после стопа</li><li>Посимвольные списки</li></ul><p>Умение отвергнуть собственную гипотезу &#8212; часть движка.</p></section>
+            <section class="slide"><span class="kicker">08 &#183; Инженерия</span><h4>Маленький сервер, железные правила</h4><ul class="facts"><li>Три роли и железные правила работы; диагностика &#8212; только чтение</li><li>Потоковые расчёты на машине с двумя гигабайтами памяти</li><li>Журнал инцидентов и семнадцать ревизий единого файла-досье</li></ul></section>
+            <section class="slide"><span class="kicker">09 &#183; MVP в бою</span><h4>Рабочий адрес</h4><p>Вкладки &#171;Рекомендации &#183; Гипотезы &#183; Аналитика &#183; Журнал &#183; Реальные&#187;, бейджи пауз и недельные отчёты. Адрес динамический: после перезапуска сервера ссылка обновляется в портфолио.</p><div class="deck-actions"><a class="btn-cta" href="contact.html">Обсудить участие &#8594;</a></div></section>
+            <section class="slide slide-final"><span class="kicker">10 &#183; Итог</span><h4>&#171;Движок считает вероятности &#8212; решает человек&#187;</h4><p>Советник не обещает доходность: он делает риск видимым, а статистику &#8212; проверяемой. Каждая гипотеза проходит право быть отвергнутой, каждый вход остаётся за человеком.</p><p class="deck-note">Все приведённые результаты &#8212; бумажные и не учитывают комиссии, финансирование и проскальзывание. Гарантий доходности нет, риск потери капитала сохраняется. Материал не является индивидуальной инвестиционной рекомендацией.</p><div class="deck-actions"><a class="btn-cta" href="contact.html">Обсудить участие &#8594;</a><a class="btn-ghost" href="docs/volcano-presentation.html" target="_blank" rel="noopener">Презентация</a></div></section>
         </div>
     </template>
 
@@ -762,6 +385,7 @@
                 <h3>Сумма технологии</h3>
                 <p class="deck-lead">Многостраничный лендинг двухдневного семинара об ИИ в Санкт-Петербурге: программа, 13 докладчиков, манифест, цены и приём заявок через модальное окно. Собственный домен с HTTPS.</p>
                 <div class="chip-row">
+                    <span class="chip chip-on">онлайн всегда</span>
                     <span class="chip">7 страниц</span>
                     <span class="chip">13 докладчиков</span>
                     <span class="chip">Анкета в модалке</span>
@@ -772,112 +396,16 @@
                     <a class="btn-ghost" href="docs/summa-presentation.html" target="_blank" rel="noopener">Презентация</a>
                 </div>
             </header>
-            <section class="slide">
-                <span class="kicker">01 &#183; Задача</span>
-                <h4>Сайт семинара &#8212; до старта мероприятия</h4>
-                <p>Двухдневный семинар об искусственном интеллекте, Санкт-Петербург, 24&#8211;25 октября. Название &#8212; отсылка к трактату Станислава Лема &#171;Summa Technologiae&#187; (1964). Требование: структура, дизайн и приём заявок готовы до начала события.</p>
-            </section>
-            <section class="slide">
-                <span class="kicker">02 &#183; Решение</span>
-                <h4>Статический многостраничник на GitHub Pages</h4>
-                <p>Адаптивная вёрстка, анимации проявки, Яндекс Форма в модальном окне с детектом реальной отправки, собственный домен и SSL. Без бэкенда и без фреймворков.</p>
-                <ul class="facts">
-                    <li>Меню из шести пунктов и кнопка &#171;Участвовать&#187; на всех страницах</li>
-                    <li>Секция &#171;Регистрация&#187; с фоном register-bg на каждой странице</li>
-                    <li>Подвал: пять иконок контактов, патронаж, строка места и дат</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">03 &#183; Структура</span>
-                <h4>Шесть страниц и резерв</h4>
-                <ol class="flow">
-                    <li>Главная &#8212; hero &#171;без спекуляций&#187;, идея, пять секций, цены, регистрация</li>
-                    <li>Условия &#8212; цены, формат, Telegram-блок</li>
-                    <li>Программа &#8212; расписание двух дней, секции 1&#8211;4 и молодёжная, баннер скидки 15%</li>
-                    <li>Участники &#8212; 13 карточек докладчиков с аватарами-инициалами и регалиями</li>
-                    <li>Манифест &#8212; длинный текст средним шрифтом</li>
-                    <li>Контакты &#8212; контакты и блок &#171;Поддержать семинар&#187;</li>
-                </ol>
-                <p>Резерв thanks.html создавался под редирект и в финальной схеме не подключён.</p>
-            </section>
-            <section class="slide">
-                <span class="kicker">04 &#183; Приём заявок</span>
-                <h4>Анкета в модалке с честным детектом</h4>
-                <p>Кнопка &#171;Участвовать&#187; открывает iframe Яндекс Форм поверх сайта. SPA-переход Яндекса не даёт второго onload, поэтому отправка ловится по postMessage.</p>
-                <ul class="facts">
-                    <li>Сабмит: сообщение с разрывом &gt; 2,5 с после предыдущего и не раньше 8 с от открытия</li>
-                    <li>Запасной канал: frame.onload после 8 с; до 8 с сигналы игнорируются</li>
-                    <li>Оверлей &#171;&#10003; Заявление принято&#187;, закрытие &#215; / кликом по фону / Esc</li>
-                    <li>Шапка и футер формы скрыты сдвигом iframe: margin-top &#8722;80 px, height calc(100% + 150px)</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">05 &#183; Цены</span>
-                <h4>Прозрачная сетка билетов и скидок</h4>
-                <div class="stat-grid">
-                    <div class="stat"><b>2500 &#8381;</b><span>день 1 &#183; 24 октября</span></div>
-                    <div class="stat"><b>2500 &#8381;</b><span>день 2 &#183; 25 октября</span></div>
-                    <div class="stat"><b>3000 &#8381;</b><span>пакет на оба дня</span></div>
-                    <div class="stat"><b>&#8722;15%</b><span>подписчикам ТГ и ВК</span></div>
-                </div>
-                <ul class="facts">
-                    <li>Пакет даёт выгоду 2000 &#8381;</li>
-                    <li>До 20 лет &#8212; бесплатно, по билету</li>
-                    <li>Друзьям и учредителям &#8212; скидка 50%; организатор и спикер &#8212; бесплатно</li>
-                    <li>Входной билет &#8212; фото чека оплаты; донаты приветствуются</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">06 &#183; Люди</span>
-                <h4>13 докладчиков и шесть учредителей</h4>
-                <p>Карточки с аватарами-инициалами и нормализованными регалиями: ЛЭТИ, СПбГУ, Фонд Эйлера, ИнСУСС, &#171;Траектория смысла&#187;. Список пополняется, обновления &#8212; в Telegram-канале.</p>
-                <ul class="facts">
-                    <li>Патронаж в подвале: шесть учредителей, четыре ссылки получены, две ожидают</li>
-                    <li>Формат: три доклада по 15+15 мин или четыре по 10+10; трансляции нет &#8212; закрытое обсуждение</li>
-                    <li>После семинара &#8212; пресс-релиз и публикации докладов</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">07 &#183; Домен</span>
-                <h4>Свой адрес и HTTPS</h4>
-                <ul class="facts">
-                    <li>Четыре A-записи GitHub Pages: 185.199.108&#8211;111.153</li>
-                    <li>Enforce HTTPS активен, сертификат выпущен, &#171;Не защищено&#187; ушло</li>
-                    <li>www.summatech.spb.ru не настроен (InvalidDNSError) &#8212; на основной адрес не влияет</li>
-                    <li>Favicon &#8212; статический link в head: JS-добавление не пробивало кэш Chrome</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">08 &#183; Контакты</span>
-                <h4>Копирование на десктопе, нативность на мобильных</h4>
-                <p>Подвал на всех страницах: пять иконок в порядке Telegram &#183; ВК &#183; MAX &#183; Телефон &#183; Почта.</p>
-                <ul class="facts">
-                    <li>Телефон и почта на десктопе: клик копирует значение + toast &#171;Скопировано: &#8230;&#187;</li>
-                    <li>На мобильных &#8212; нативные tel: и mailto:</li>
-                    <li>Telegram, MAX и ВК открываются в новой вкладке; MAX &#8212; инвайт-ссылка</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">09 &#183; Стиль</span>
-                <h4>Тёмно-синий, золото и циан</h4>
-                <p>Шапка и подвал &#8212; насыщенный navy; кнопки меню &#8212; золотая обводка-ореол (пилюля со свечением). Фоны: hero, stars, section-карточки, register-bg и schedule-bg; овал-разделитель с блюром в стыке секций.</p>
-                <div class="swatch-row">
-                    <span class="swatch" style="--sw:#002140"><i></i>#002140 &#183; navy</span>
-                    <span class="swatch" style="--sw:#012032"><i></i>#012032 &#183; bg</span>
-                    <span class="swatch" style="--sw:#062a40"><i></i>#062a40 &#183; panel</span>
-                    <span class="swatch" style="--sw:#f0b429"><i></i>#f0b429 &#183; gold</span>
-                    <span class="swatch" style="--sw:#2dd4ea"><i></i>#2dd4ea &#183; accent</span>
-                </div>
-            </section>
-            <section class="slide slide-final">
-                <span class="kicker">10 &#183; Итог</span>
-                <h4>&#171;Сайт работает и принимает заявки&#187;</h4>
-                <p>Программа и адреса обоих дней &#8212; со схемами проезда; оперативные сведения &#8212; в Telegram и ВК. Пять ответов анкеты экспортированы как страховка; пересборка формы отложена до нового ТЗ, переключение сайта &#8212; одна строка FORM_URL.</p>
-                <div class="deck-actions">
-                    <a class="btn-cta" href="https://summatech.spb.ru/" target="_blank" rel="noopener">Открыть сайт &#8594;</a>
-                    <a class="btn-ghost" href="docs/summa-presentation.html" target="_blank" rel="noopener">Презентация</a>
-                </div>
-            </section>
+            <section class="slide"><span class="kicker">01 &#183; Задача</span><h4>Сайт семинара &#8212; до старта мероприятия</h4><p>Двухдневный семинар об искусственном интеллекте, Санкт-Петербург, 24&#8211;25 октября. Название &#8212; отсылка к трактату Станислава Лема &#171;Summa Technologiae&#187; (1964). Требование: структура, дизайн и приём заявок готовы до начала события.</p></section>
+            <section class="slide"><span class="kicker">02 &#183; Решение</span><h4>Статический многостраничник на GitHub Pages</h4><p>Адаптивная вёрстка, анимации проявки, Яндекс Форма в модальном окне с детектом реальной отправки, собственный домен и SSL. Без бэкенда и без фреймворков.</p><ul class="facts"><li>Меню из шести пунктов и кнопка &#171;Участвовать&#187; на всех страницах</li><li>Секция &#171;Регистрация&#187; с фоном register-bg на каждой странице</li><li>Подвал: пять иконок контактов, патронаж, строка места и дат</li></ul></section>
+            <section class="slide"><span class="kicker">03 &#183; Структура</span><h4>Шесть страниц и резерв</h4><ol class="flow"><li>Главная &#8212; hero &#171;без спекуляций&#187;, идея, пять секций, цены, регистрация</li><li>Условия &#8212; цены, формат, Telegram-блок</li><li>Программа &#8212; расписание двух дней, секции 1&#8211;4 и молодёжная, баннер скидки 15%</li><li>Участники &#8212; 13 карточек докладчиков с аватарами-инициалами и регалиями</li><li>Манифест &#8212; длинный текст средним шрифтом</li><li>Контакты &#8212; контакты и блок &#171;Поддержать семинар&#187;</li></ol><p>Резерв thanks.html создавался под редирект и в финальной схеме не подключён.</p></section>
+            <section class="slide"><span class="kicker">04 &#183; Приём заявок</span><h4>Анкета в модалке с честным детектом</h4><p>Кнопка &#171;Участвовать&#187; открывает iframe Яндекс Форм поверх сайта. SPA-переход Яндекса не даёт второго onload, поэтому отправка ловится по postMessage.</p><ul class="facts"><li>Сабмит: сообщение с разрывом &gt; 2,5 с после предыдущего и не раньше 8 с от открытия</li><li>Запасной канал: frame.onload после 8 с; до 8 с сигналы игнорируются</li><li>Оверлей &#171;&#10003; Заявление принято&#187;, закрытие &#215; / кликом по фону / Esc</li><li>Шапка и футер формы скрыты сдвигом iframe: margin-top &#8722;80 px, height calc(100% + 150px)</li></ul></section>
+            <section class="slide"><span class="kicker">05 &#183; Цены</span><h4>Прозрачная сетка билетов и скидок</h4><div class="stat-grid"><div class="stat"><b>2500 &#8381;</b><span>день 1 &#183; 24 октября</span></div><div class="stat"><b>2500 &#8381;</b><span>день 2 &#183; 25 октября</span></div><div class="stat"><b>3000 &#8381;</b><span>пакет на оба дня</span></div><div class="stat"><b>&#8722;15%</b><span>подписчикам ТГ и ВК</span></div></div><ul class="facts"><li>Пакет даёт выгоду 2000 &#8381;</li><li>До 20 лет &#8212; бесплатно, по билету</li><li>Друзьям и учредителям &#8212; скидка 50%; организатор и спикер &#8212; бесплатно</li><li>Входной билет &#8212; фото чека оплаты; донаты приветствуются</li></ul></section>
+            <section class="slide"><span class="kicker">06 &#183; Люди</span><h4>13 докладчиков и шесть учредителей</h4><p>Карточки с аватарами-инициалами и нормализованными регалиями: ЛЭТИ, СПбГУ, Фонд Эйлера, ИнСУСС, &#171;Траектория смысла&#187;. Список пополняется, обновления &#8212; в Telegram-канале.</p><ul class="facts"><li>Патронаж в подвале: шесть учредителей, четыре ссылки получены, две ожидают</li><li>Формат: три доклада по 15+15 мин или четыре по 10+10; трансляции нет &#8212; закрытое обсуждение</li><li>После семинара &#8212; пресс-релиз и публикации докладов</li></ul></section>
+            <section class="slide"><span class="kicker">07 &#183; Домен</span><h4>Свой адрес и HTTPS</h4><ul class="facts"><li>Четыре A-записи GitHub Pages: 185.199.108&#8211;111.153</li><li>Enforce HTTPS активен, сертификат выпущен, &#171;Не защищено&#187; ушло</li><li>www.summatech.spb.ru не настроен (InvalidDNSError) &#8212; на основной адрес не влияет</li><li>Favicon &#8212; статический link в head: JS-добавление не пробивало кэш Chrome</li></ul></section>
+            <section class="slide"><span class="kicker">08 &#183; Контакты</span><h4>Копирование на десктопе, нативность на мобильных</h4><p>Подвал на всех страницах: пять иконок в порядке Telegram &#183; ВК &#183; MAX &#183; Телефон &#183; Почта.</p><ul class="facts"><li>Телефон и почта на десктопе: клик копирует значение + toast &#171;Скопировано: &#8230;&#187;</li><li>На мобильных &#8212; нативные tel: и mailto:</li><li>Telegram, MAX и ВК открываются в новой вкладке; MAX &#8212; инвайт-ссылка</li></ul></section>
+            <section class="slide"><span class="kicker">09 &#183; Стиль</span><h4>Тёмно-синий, золото и циан</h4><p>Шапка и подвал &#8212; насыщенный navy; кнопки меню &#8212; золотая обводка-ореол (пилюля со свечением). Фоны: hero, stars, section-карточки, register-bg и schedule-bg; овал-разделитель с блюром в стыке секций.</p><div class="swatch-row"><span class="swatch" style="--sw:#002140"><i></i>#002140 &#183; navy</span><span class="swatch" style="--sw:#012032"><i></i>#012032 &#183; bg</span><span class="swatch" style="--sw:#062a40"><i></i>#062a40 &#183; panel</span><span class="swatch" style="--sw:#f0b429"><i></i>#f0b429 &#183; gold</span><span class="swatch" style="--sw:#2dd4ea"><i></i>#2dd4ea &#183; accent</span></div></section>
+            <section class="slide slide-final"><span class="kicker">10 &#183; Итог</span><h4>&#171;Сайт работает и принимает заявки&#187;</h4><p>Программа и адреса обоих дней &#8212; со схемами проезда; оперативные сведения &#8212; в Telegram и ВК. Пять ответов анкеты экспортированы как страховка; пересборка формы отложена до нового ТЗ, переключение сайта &#8212; одна строка FORM_URL.</p><div class="deck-actions"><a class="btn-cta" href="https://summatech.spb.ru/" target="_blank" rel="noopener">Открыть сайт &#8594;</a><a class="btn-ghost" href="docs/summa-presentation.html" target="_blank" rel="noopener">Презентация</a></div></section>
         </div>
     </template>
 
@@ -888,120 +416,28 @@
                 <h3>Академия звёздных математиков</h3>
                 <p class="deck-lead">Обучающее приложение, где решённая задача зажигает звезду, звёзды складываются в созвездие-модуль, а созвездия &#8212; в личную карту неба над обсерваторией. Прогресс виден как небо, а не как процент в журнале.</p>
                 <div class="chip-row">
+                    <span class="chip chip-req">в разработке &#183; по запросу</span>
                     <span class="chip">Карта неба вместо оценок</span>
                     <span class="chip">Адаптивная сложность</span>
                     <span class="chip">6 созвездий-модулей</span>
                     <span class="chip">Canvas-небо</span>
                 </div>
                 <div class="deck-actions">
-                    <a class="btn-cta" href="https://stars-math-andrey-obruch.msk1.amvera.tech/" target="_blank" rel="noopener">Открыть проект &#8594;</a>
+                    <a class="btn-cta" href="contact.html">Запросить подключение &#8594;</a>
                     <a class="btn-ghost" href="docs/stars-presentation.html" target="_blank" rel="noopener">Презентация</a>
                 </div>
+                <p class="deck-note">Контейнер Amvera выключен между сессиями разработки: напишите &#8212; подниму и пришлю рабочий адрес.</p>
             </header>
-            <section class="slide">
-                <span class="kicker">01 &#183; Проблема</span>
-                <h4>Математика как штраф, а не как открытие</h4>
-                <p>Тетрадь в клетку и красная ручка превращают ошибку в приговор: ребёнок видит процент и замечание, а не рост. Тренировка без видимого следа усилия не удерживает внимание &#8212; любопытство гаснет раньше, чем появляется навык.</p>
-            </section>
-            <section class="slide">
-                <span class="kicker">02 &#183; Идея</span>
-                <h4>Небо вместо журнала</h4>
-                <p>Каждая решённая задача зажигает звезду. Звёзды одного модуля соединяются в созвездие, а завершённое созвездие получает имя и место на личной карте неба. Ошибка не гасит небо &#8212; она лишь откладывает следующую звезду.</p>
-                <ul class="facts">
-                    <li>Прогресс пространственный: его видно целиком, как небо над обсерваторией</li>
-                    <li>Возврат к модулю виден как тусклые звёзды, ждущие света</li>
-                    <li>Имя созвездию даёт сам ученик &#8212; карта становится авторской</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">03 &#183; Механика</span>
-                <h4>Задача &#8594; звезда &#8594; созвездие</h4>
-                <ol class="flow">
-                    <li>Ученик выбирает созвездие-модуль на карте неба</li>
-                    <li>У телескопа открывается задача текущего шага сложности</li>
-                    <li>Верный ответ зажигает звезду с вспышкой и следом на небе</li>
-                    <li>Серия звёзд замыкает контур созвездия</li>
-                    <li>Созвездие получает имя и остаётся на карте навсегда</li>
-                </ol>
-            </section>
-            <section class="slide">
-                <span class="kicker">04 &#183; Адаптивность</span>
-                <h4>Сложность дышит вместе с учеником</h4>
-                <p>Шаг сложности растёт после серии верных ответов и мягко опускается после ошибок &#8212; без штрафов и красных меток. Подсказка работает как фокус телескопа: сначала намёк, затем направление, затем разбор.</p>
-                <ul class="facts">
-                    <li>В тренировке нет таймера: скорость появляется только в экспедиции</li>
-                    <li>Ошибка разбирается сразу, пока контекст задачи жив</li>
-                    <li>Шаг сложности виден ученику как яркость звезды, а не как оценка</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">05 &#183; Контур знаний</span>
-                <h4>Шесть созвездий-модулей</h4>
-                <ul class="facts">
-                    <li>Счёт и числовая прямая</li>
-                    <li>Дроби и доли</li>
-                    <li>Геометрия и формы</li>
-                    <li>Логика и множества</li>
-                    <li>Текстовые задачи</li>
-                    <li>Координаты и графики</li>
-                </ul>
-                <p>Каждому модулю &#8212; собственный силуэт созвездия; карта модулей образует проектный контур академии и расширяется без пересборки неба.</p>
-            </section>
-            <section class="slide">
-                <span class="kicker">06 &#183; Режимы</span>
-                <h4>Тренировка, экспедиция, олимпиада</h4>
-                <ul class="facts">
-                    <li>Тренировка &#8212; свободный темп и подсказки, небо растёт спокойно</li>
-                    <li>Экспедиция &#8212; маршрут по небу с ограниченным запасом попыток</li>
-                    <li>Олимпиада &#8212; забег на время против собственного прошлого результата</li>
-                </ul>
-                <p>Режимы делят одну карту неба: звезда, зажжённая в любом режиме, остаётся общей.</p>
-            </section>
-            <section class="slide">
-                <span class="kicker">07 &#183; Визуальный язык</span>
-                <h4>Обсерватория, латунь и циан</h4>
-                <p>Ночная терраса обсерватории: латунный телескоп, свечи, купол собора; над ним &#8212; циановые каркасы многогранников, волн и орбит и золотые звёздные карты. Небо живёт: мерцание, параллакс, дрейф туманности.</p>
-                <div class="swatch-row">
-                    <span class="swatch" style="--sw:#050b14"><i></i>#050b14 &#183; night</span>
-                    <span class="swatch" style="--sw:#0b1626"><i></i>#0b1626 &#183; dome</span>
-                    <span class="swatch" style="--sw:#f0b429"><i></i>#f0b429 &#183; brass</span>
-                    <span class="swatch" style="--sw:#2dd4ea"><i></i>#2dd4ea &#183; wire</span>
-                    <span class="swatch" style="--sw:#ff9a3c"><i></i>#ff9a3c &#183; candle</span>
-                    <span class="swatch" style="--sw:#fff6d8"><i></i>#fff6d8 &#183; star</span>
-                </div>
-            </section>
-            <section class="slide">
-                <span class="kicker">08 &#183; Инженерия</span>
-                <h4>Небо на Canvas, прогресс локально</h4>
-                <ul class="facts">
-                    <li>Звёздное небо &#8212; Canvas с параллаксом и мерцанием, без тяжёлых библиотек</li>
-                    <li>Прогресс и имена созвездий &#8212; в localStorage, без бэкенда на MVP</li>
-                    <li>Адаптивный шаг сложности &#8212; чистая функция от истории ответов</li>
-                    <li>Reduced-motion: небо статично, интерфейс полностью рабочий</li>
-                    <li>Клавиатура и фокус-кольца &#8212; как в остальном портфолио</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">09 &#183; MVP-контур</span>
-                <h4>Что входит в первую версию</h4>
-                <ul class="facts">
-                    <li>Карта неба и первый модуль &#171;Счёт и числовая прямая&#187;</li>
-                    <li>Зажигание звёзд, контур созвездия и именование</li>
-                    <li>Адаптивный шаг и подсказка-фокус</li>
-                    <li>Сохранение прогресса между сессиями</li>
-                    <li>Далее &#8212; остальные созвездия и взгляд учителя</li>
-                </ul>
-                <p>Контур собран так, чтобы небо росло модулями: добавление созвездия не трогает ядро.</p>
-            </section>
-            <section class="slide slide-final">
-                <span class="kicker">10 &#183; Итог</span>
-                <h4>&#171;Ребёнок поднимает телескоп &#8212; и видит, как растёт его небо&#187;</h4>
-                <p>Академия меняет единицу прогресса: не оценка за урок, а звезда на карте. Математика становится наблюдением &#8212; тем же жестом, каким астроном ведёт телескоп по небу.</p>
-                <div class="deck-actions">
-                    <a class="btn-cta" href="https://stars-math-andrey-obruch.msk1.amvera.tech/" target="_blank" rel="noopener">Открыть проект &#8594;</a>
-                    <a class="btn-ghost" href="docs/stars-presentation.html" target="_blank" rel="noopener">Презентация</a>
-                </div>
-            </section>
+            <section class="slide"><span class="kicker">01 &#183; Проблема</span><h4>Математика как штраф, а не как открытие</h4><p>Тетрадь в клетку и красная ручка превращают ошибку в приговор: ребёнок видит процент и замечание, а не рост. Тренировка без видимого следа усилия не удерживает внимание &#8212; любопытство гаснет раньше, чем появляется навык.</p></section>
+            <section class="slide"><span class="kicker">02 &#183; Идея</span><h4>Небо вместо журнала</h4><p>Каждая решённая задача зажигает звезду. Звёзды одного модуля соединяются в созвездие, а завершённое созвездие получает имя и место на личной карте неба. Ошибка не гасит небо &#8212; она лишь откладывает следующую звезду.</p><ul class="facts"><li>Прогресс пространственный: его видно целиком, как небо над обсерваторией</li><li>Возврат к модулю виден как тусклые звёзды, ждущие света</li><li>Имя созвездию даёт сам ученик &#8212; карта становится авторской</li></ul></section>
+            <section class="slide"><span class="kicker">03 &#183; Механика</span><h4>Задача &#8594; звезда &#8594; созвездие</h4><ol class="flow"><li>Ученик выбирает созвездие-модуль на карте неба</li><li>У телескопа открывается задача текущего шага сложности</li><li>Верный ответ зажигает звезду с вспышкой и следом на небе</li><li>Серия звёзд замыкает контур созвездия</li><li>Созвездие получает имя и остаётся на карте навсегда</li></ol></section>
+            <section class="slide"><span class="kicker">04 &#183; Адаптивность</span><h4>Сложность дышит вместе с учеником</h4><p>Шаг сложности растёт после серии верных ответов и мягко опускается после ошибок &#8212; без штрафов и красных меток. Подсказка работает как фокус телескопа: сначала намёк, затем направление, затем разбор.</p><ul class="facts"><li>В тренировке нет таймера: скорость появляется только в экспедиции</li><li>Ошибка разбирается сразу, пока контекст задачи жив</li><li>Шаг сложности виден ученику как яркость звезды, а не как оценка</li></ul></section>
+            <section class="slide"><span class="kicker">05 &#183; Контур знаний</span><h4>Шесть созвездий-модулей</h4><ul class="facts"><li>Счёт и числовая прямая</li><li>Дроби и доли</li><li>Геометрия и формы</li><li>Логика и множества</li><li>Текстовые задачи</li><li>Координаты и графики</li></ul><p>Каждому модулю &#8212; собственный силуэт созвездия; карта модулей образует проектный контур академии и расширяется без пересборки неба.</p></section>
+            <section class="slide"><span class="kicker">06 &#183; Режимы</span><h4>Тренировка, экспедиция, олимпиада</h4><ul class="facts"><li>Тренировка &#8212; свободный темп и подсказки, небо растёт спокойно</li><li>Экспедиция &#8212; маршрут по небу с ограниченным запасом попыток</li><li>Олимпиада &#8212; забег на время против собственного прошлого результата</li></ul><p>Режимы делят одну карту неба: звезда, зажжённая в любом режиме, остаётся общей.</p></section>
+            <section class="slide"><span class="kicker">07 &#183; Визуальный язык</span><h4>Обсерватория, латунь и циан</h4><p>Ночная терраса обсерватории: латунный телескоп, свечи, купол собора; над ним &#8212; циановые каркасы многогранников, волн и орбит и золотые звёздные карты. Небо живёт: мерцание, параллакс, дрейф туманности.</p><div class="swatch-row"><span class="swatch" style="--sw:#050b14"><i></i>#050b14 &#183; night</span><span class="swatch" style="--sw:#0b1626"><i></i>#0b1626 &#183; dome</span><span class="swatch" style="--sw:#f0b429"><i></i>#f0b429 &#183; brass</span><span class="swatch" style="--sw:#2dd4ea"><i></i>#2dd4ea &#183; wire</span><span class="swatch" style="--sw:#ff9a3c"><i></i>#ff9a3c &#183; candle</span><span class="swatch" style="--sw:#fff6d8"><i></i>#fff6d8 &#183; star</span></div></section>
+            <section class="slide"><span class="kicker">08 &#183; Инженерия</span><h4>Небо на Canvas, прогресс локально</h4><ul class="facts"><li>Звёздное небо &#8212; Canvas с параллаксом и мерцанием, без тяжёлых библиотек</li><li>Прогресс и имена созвездий &#8212; в localStorage, без бэкенда на MVP</li><li>Адаптивный шаг сложности &#8212; чистая функция от истории ответов</li><li>Reduced-motion: небо статично, интерфейс полностью рабочий</li><li>Клавиатура и фокус-кольца &#8212; как в остальном портфолио</li></ul></section>
+            <section class="slide"><span class="kicker">09 &#183; MVP-контур</span><h4>Что входит в первую версию</h4><ul class="facts"><li>Карта неба и первый модуль &#171;Счёт и числовая прямая&#187;</li><li>Зажигание звёзд, контур созвездия и именование</li><li>Адаптивный шаг и подсказка-фокус</li><li>Сохранение прогресса между сессиями</li><li>Далее &#8212; остальные созвездия и взгляд учителя</li></ul><p>Контур собран так, чтобы небо росло модулями: добавление созвездия не трогает ядро.</p></section>
+            <section class="slide slide-final"><span class="kicker">10 &#183; Итог</span><h4>&#171;Ребёнок поднимает телескоп &#8212; и видит, как растёт его небо&#187;</h4><p>Академия меняет единицу прогресса: не оценка за урок, а звезда на карте. Математика становится наблюдением &#8212; тем же жестом, каким астроном ведёт телескоп по небу.</p><div class="deck-actions"><a class="btn-cta" href="contact.html">Запросить подключение &#8594;</a><a class="btn-ghost" href="docs/stars-presentation.html" target="_blank" rel="noopener">Презентация</a></div></section>
         </div>
     </template>
 
@@ -1012,6 +448,7 @@
                 <h3>База промптов</h3>
                 <p class="deck-lead">Лендинг-руководство по библиотеке из 18 микро-промптов и 3 мастер-шаблонов: 6 тематических разделов, алгоритм использования за 5 шагов, примеры из жизни и правила адаптации. Тёмный лендинг на GitHub Pages с кнопками обратной связи.</p>
                 <div class="chip-row">
+                    <span class="chip chip-on">онлайн всегда</span>
                     <span class="chip">18 микро-промптов</span>
                     <span class="chip">6 разделов</span>
                     <span class="chip">3 мастер-шаблона</span>
@@ -1022,100 +459,16 @@
                     <a class="btn-ghost" href="docs/prompts-presentation.html" target="_blank" rel="noopener">Презентация</a>
                 </div>
             </header>
-            <section class="slide">
-                <span class="kicker">01 &#183; Задача</span>
-                <h4>Промпты живут в чатах, а не в базе</h4>
-                <p>Рабочие промпты оседают в историях чатов, заметках и скриншотах: поиск занимает больше времени, чем переписывание с нуля. Задача &#8212; собрать проверенную базу с навигацией по типам задач и единым форматом входа.</p>
-            </section>
-            <section class="slide">
-                <span class="kicker">02 &#183; Решение</span>
-                <h4>Лендинг-руководство на GitHub Pages</h4>
-                <p>Тёмный лендинг с шестью тематическими разделами, карточками промптов и алгоритмом использования за 5 шагов. Примеры из жизни и правила адаптации показывают, как менять промпт под свой контекст, не ломая его.</p>
-                <ul class="facts">
-                    <li>18 микро-промптов и 3 мастер-шаблона в едином формате карточки</li>
-                    <li>Кнопки &#171;Прислать промпт&#187;: Email, Max, Telegram &#8212; в один клик</li>
-                    <li>Тёмная тема и типографика &#8212; в общей стилистике портфолио</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">03 &#183; Структура</span>
-                <h4>Шесть папок по типам задач плюс мастер-шаблоны</h4>
-                <ul class="facts">
-                    <li>Шесть тематических разделов &#8212; папки по типам задач, а не по моделям</li>
-                    <li>Три мастер-шаблона &#8212; каркасы для собственных промптов</li>
-                    <li>Каждый микро-промпт &#8212; карточка с плейсхолдерами и примером</li>
-                    <li>Навигация: меню разделов и якоря внутри лендинга</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">04 &#183; Алгоритм</span>
-                <h4>Задача &#8594; промпт &#8594; плейсхолдеры &#8594; LLM &#8594; уточнение</h4>
-                <ol class="flow">
-                    <li>Сформулировать задачу и желаемый формат ответа</li>
-                    <li>Выбрать микро-промпт в нужном разделе</li>
-                    <li>Заполнить плейсхолдеры: контекст, ограничения, пример</li>
-                    <li>Прогнать в LLM и получить черновик</li>
-                    <li>Уточнить ограничения и повторить до рабочего результата</li>
-                </ol>
-                <p>Если готового микро-промпта нет &#8212; подключается мастер-шаблон: тот же алгоритм, но каркас собирается под задачу.</p>
-            </section>
-            <section class="slide">
-                <span class="kicker">05 &#183; Анатомия</span>
-                <h4>Роль, задача, ограничения, формат</h4>
-                <ul class="facts">
-                    <li>Роль и контекст &#8212; кто отвечает и на каких данных</li>
-                    <li>Задача &#8212; одно действие на промпт, без &#171;и ещё сделай&#187;</li>
-                    <li>Ограничения &#8212; объём, стиль, запреты, критерии готовности</li>
-                    <li>Формат ответа &#8212; таблица, список, код, план</li>
-                    <li>Плейсхолдеры помечены явно и заполняются за один проход</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">06 &#183; Адаптация</span>
-                <h4>Промпт &#8212; гипотеза, а не догма</h4>
-                <p>Примеры из жизни показывают, как промпт меняется под свой контекст: сменить предметную область, ужесточить ограничения, добавить пример желаемого ответа.</p>
-                <ul class="facts">
-                    <li>Одно изменение за итерацию &#8212; иначе эффект не атрибутируется</li>
-                    <li>Удачная версия промпта сохраняется рядом с исходной</li>
-                    <li>Нестабильный результат лечится примером ответа, а не новыми прилагательными</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">07 &#183; Обратная связь</span>
-                <h4>&#171;Прислать промпт&#187; в один клик</h4>
-                <ul class="facts">
-                    <li>Email, Max и Telegram &#8212; кнопки прямо на лендинге</li>
-                    <li>Присланные промпты проверяются и попадают в разделы с указанием автора</li>
-                    <li>База растёт из практики, а не из генерации ради генерации</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">08 &#183; Инженерия</span>
-                <h4>Статика, скорость, без бэкенда</h4>
-                <ul class="facts">
-                    <li>GitHub Pages, vanilla HTML/CSS/JS &#8212; без сборки и зависимостей</li>
-                    <li>Копирование промпта &#8212; кнопка с toast-подтверждением</li>
-                    <li>Адаптив, клавиатурная навигация и фокус-кольца</li>
-                    <li>Reduced-motion: анимации отключаются, контент доступен полностью</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">09 &#183; MVP в бою</span>
-                <h4>Публичный адрес</h4>
-                <p>Библиотека открыта: 18 микро-промптов, 3 мастер-шаблона, 6 разделов и кнопки обратной связи. Адрес статический &#8212; в отличие от серверных проектов портфолио, перезапуски ему не нужны.</p>
-                <div class="deck-actions">
-                    <a class="btn-cta" href="https://andreyobruch.github.io/prompt-library/" target="_blank" rel="noopener">Открыть проект &#8594;</a>
-                </div>
-            </section>
-            <section class="slide slide-final">
-                <span class="kicker">10 &#183; Итог</span>
-                <h4>&#171;База, которой пользуются, а не которую коллекционируют&#187;</h4>
-                <p>Ценность библиотеки &#8212; не в количестве промптов, а в скорости от задачи до рабочего черновика. Единый формат карточки и правила адаптации превращают базу в инструмент, а не в архив закладок.</p>
-                <div class="deck-actions">
-                    <a class="btn-cta" href="https://andreyobruch.github.io/prompt-library/" target="_blank" rel="noopener">Открыть проект &#8594;</a>
-                    <a class="btn-ghost" href="docs/prompts-presentation.html" target="_blank" rel="noopener">Презентация</a>
-                </div>
-            </section>
+            <section class="slide"><span class="kicker">01 &#183; Задача</span><h4>Промпты живут в чатах, а не в базе</h4><p>Рабочие промпты оседают в историях чатов, заметках и скриншотах: поиск занимает больше времени, чем переписывание с нуля. Задача &#8212; собрать проверенную базу с навигацией по типам задач и единым форматом входа.</p></section>
+            <section class="slide"><span class="kicker">02 &#183; Решение</span><h4>Лендинг-руководство на GitHub Pages</h4><p>Тёмный лендинг с шестью тематическими разделами, карточками промптов и алгоритмом использования за 5 шагов. Примеры из жизни и правила адаптации показывают, как менять промпт под свой контекст, не ломая его.</p><ul class="facts"><li>18 микро-промптов и 3 мастер-шаблона в едином формате карточки</li><li>Кнопки &#171;Прислать промпт&#187;: Email, Max, Telegram &#8212; в один клик</li><li>Тёмная тема и типографика &#8212; в общей стилистике портфолио</li></ul></section>
+            <section class="slide"><span class="kicker">03 &#183; Структура</span><h4>Шесть папок по типам задач плюс мастер-шаблоны</h4><ul class="facts"><li>Шесть тематических разделов &#8212; папки по типам задач, а не по моделям</li><li>Три мастер-шаблона &#8212; каркасы для собственных промптов</li><li>Каждый микро-промпт &#8212; карточка с плейсхолдерами и примером</li><li>Навигация: меню разделов и якоря внутри лендинга</li></ul></section>
+            <section class="slide"><span class="kicker">04 &#183; Алгоритм</span><h4>Задача &#8594; промпт &#8594; плейсхолдеры &#8594; LLM &#8594; уточнение</h4><ol class="flow"><li>Сформулировать задачу и желаемый формат ответа</li><li>Выбрать микро-промпт в нужном разделе</li><li>Заполнить плейсхолдеры: контекст, ограничения, пример</li><li>Прогнать в LLM и получить черновик</li><li>Уточнить ограничения и повторить до рабочего результата</li></ol><p>Если готового микро-промпта нет &#8212; подключается мастер-шаблон: тот же алгоритм, но каркас собирается под задачу.</p></section>
+            <section class="slide"><span class="kicker">05 &#183; Анатомия</span><h4>Роль, задача, ограничения, формат</h4><ul class="facts"><li>Роль и контекст &#8212; кто отвечает и на каких данных</li><li>Задача &#8212; одно действие на промпт, без &#171;и ещё сделай&#187;</li><li>Ограничения &#8212; объём, стиль, запреты, критерии готовности</li><li>Формат ответа &#8212; таблица, список, код, план</li><li>Плейсхолдеры помечены явно и заполняются за один проход</li></ul></section>
+            <section class="slide"><span class="kicker">06 &#183; Адаптация</span><h4>Промпт &#8212; гипотеза, а не догма</h4><p>Примеры из жизни показывают, как промпт меняется под свой контекст: сменить предметную область, ужесточить ограничения, добавить пример желаемого ответа.</p><ul class="facts"><li>Одно изменение за итерацию &#8212; иначе эффект не атрибутируется</li><li>Удачная версия промпта сохраняется рядом с исходной</li><li>Нестабильный результат лечится примером ответа, а не новыми прилагательными</li></ul></section>
+            <section class="slide"><span class="kicker">07 &#183; Обратная связь</span><h4>&#171;Прислать промпт&#187; в один клик</h4><ul class="facts"><li>Email, Max и Telegram &#8212; кнопки прямо на лендинге</li><li>Присланные промпты проверяются и попадают в разделы с указанием автора</li><li>База растёт из практики, а не из генерации ради генерации</li></ul></section>
+            <section class="slide"><span class="kicker">08 &#183; Инженерия</span><h4>Статика, скорость, без бэкенда</h4><ul class="facts"><li>GitHub Pages, vanilla HTML/CSS/JS &#8212; без сборки и зависимостей</li><li>Копирование промпта &#8212; кнопка с toast-подтверждением</li><li>Адаптив, клавиатурная навигация и фокус-кольца</li><li>Reduced-motion: анимации отключаются, контент доступен полностью</li></ul></section>
+            <section class="slide"><span class="kicker">09 &#183; MVP в бою</span><h4>Публичный адрес</h4><p>Библиотека открыта: 18 микро-промптов, 3 мастер-шаблона, 6 разделов и кнопки обратной связи. Адрес статический &#8212; в отличие от серверных проектов портфолио, перезапуски ему не нужны.</p><div class="deck-actions"><a class="btn-cta" href="https://andreyobruch.github.io/prompt-library/" target="_blank" rel="noopener">Открыть проект &#8594;</a></div></section>
+            <section class="slide slide-final"><span class="kicker">10 &#183; Итог</span><h4>&#171;База, которой пользуются, а не которую коллекционируют&#187;</h4><p>Ценность библиотеки &#8212; не в количестве промптов, а в скорости от задачи до рабочего черновика. Единый формат карточки и правила адаптации превращают базу в инструмент, а не в архив закладок.</p><div class="deck-actions"><a class="btn-cta" href="https://andreyobruch.github.io/prompt-library/" target="_blank" rel="noopener">Открыть проект &#8594;</a><a class="btn-ghost" href="docs/prompts-presentation.html" target="_blank" rel="noopener">Презентация</a></div></section>
         </div>
     </template>
 
@@ -1126,102 +479,28 @@
                 <h3>Цифровой след</h3>
                 <p class="deck-lead">Агент ищет проверяемые следы предков в открытых архивах: вписываешь якоря из семейного документа &#8212; получаешь карточку записи с &#171;что найдено&#187;, &#171;почему сошлось&#187;, &#171;чего нет&#187; и ссылкой на первоисточник.</p>
                 <div class="chip-row">
+                    <span class="chip chip-req">в разработке &#183; по запросу</span>
                     <span class="chip">Нет источника &#8212; нет факта</span>
                     <span class="chip">27 карточек &#8594; 1 запись</span>
                     <span class="chip">Секция &#171;Чего нет&#187;</span>
                     <span class="chip">Уточнение без LLM</span>
                 </div>
                 <div class="deck-actions">
-                    <a class="btn-cta" href="https://andreyobruch.github.io/Digital-Footprint/" target="_blank" rel="noopener">Открыть проект &#8594;</a>
+                    <a class="btn-cta" href="contact.html">Запросить подключение &#8594;</a>
                     <a class="btn-ghost" href="docs/footprint-presentation.html" target="_blank" rel="noopener">Презентация</a>
                 </div>
+                <p class="deck-note">Контур агента подключается по запросу: напишите &#8212; подниму и пришлю рабочий адрес для просмотра.</p>
             </header>
-            <section class="slide">
-                <span class="kicker">01 &#183; Проблема</span>
-                <h4>Однофамильцы вместо предков</h4>
-                <p>Открытые военные и архивные базы возвращают десятки карточек на одну фамилию: одинаковые имена, разные судьбы. Без проверки семейная история превращается в набор догадок, а ошибка однофамильца &#8212; в &#171;факт&#187;.</p>
-            </section>
-            <section class="slide">
-                <span class="kicker">02 &#183; Идея</span>
-                <h4>Якоря из семейного документа</h4>
-                <p>Отчество, точная дата, место, звание или часть &#8212; якоря схлопывают шум однофамильцев: десятки карточек в открытых базах превращаются в одну проверяемую запись.</p>
-                <ul class="facts">
-                    <li>Каждый якорь имеет источник: документ, фото, семейная запись</li>
-                    <li>Контрольный кейс: 27 карточек &#8594; 1 точная запись</li>
-                    <li>Совпадение объясняется списком якорей, а не &#171;похожестью&#187;</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">03 &#183; Карточка записи</span>
-                <h4>Что найдено &#183; почему сошлось &#183; чего нет</h4>
-                <ol class="flow">
-                    <li>Что найдено &#8212; поля записи со ссылкой на первоисточник</li>
-                    <li>Почему сошлось &#8212; перечень совпавших якорей</li>
-                    <li>Чего нет &#8212; пустые поля и пустой скан показаны честно</li>
-                    <li>Ссылка на источник &#8212; скан или карточка базы, а не пересказ</li>
-                </ol>
-            </section>
-            <section class="slide">
-                <span class="kicker">04 &#183; Принцип</span>
-                <h4>Нет источника &#8212; нет факта</h4>
-                <p>&#171;Не найдено&#187; и &#171;чего не хватает&#187; &#8212; полноценные ответы, а не сбой. Карточка не заполняет пробелы правдоподобными версиями: пустое поле остаётся пустым, пока не появится источник.</p>
-            </section>
-            <section class="slide">
-                <span class="kicker">05 &#183; Диалог</span>
-                <h4>Один уточняющий вопрос вместо версии</h4>
-                <p>Если якорей мало, агент задаёт один уточняющий вопрос вместо того, чтобы гадать.</p>
-                <ul class="facts">
-                    <li>Уточнение без LLM &#8212; правила и словарь якорей</li>
-                    <li>Вопрос конкретен: дата, место, часть, документ</li>
-                    <li>Ответ сразу сужает поиск, без &#171;творческих&#187; гипотез</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">06 &#183; Источники</span>
-                <h4>Открытые архивы, а не пересказы</h4>
-                <ul class="facts">
-                    <li>Открытые военные и архивные базы &#8212; как первоисточники</li>
-                    <li>Каждое поле записи привязано к карточке базы или скану</li>
-                    <li>Поиск работает с документами прошлого, а не с профилями живых</li>
-                </ul>
-                <p class="deck-note">Источники &#8212; открытые архивы; персональные данные живых людей не собираются. Сделано человеком и ИИ-напарником.</p>
-            </section>
-            <section class="slide">
-                <span class="kicker">07 &#183; Инженерия</span>
-                <h4>Статический агент с локальной памятью</h4>
-                <ul class="facts">
-                    <li>GitHub Pages, vanilla HTML/CSS/JS &#8212; без сборки и зависимостей</li>
-                    <li>Сохранение: localStorage-заглушка &#8212; сессия поиска переживает перезагрузку</li>
-                    <li>Сопоставление якорей &#8212; детерминированные правила, воспроизводимый результат</li>
-                    <li>Клавиатура, фокус-кольца и reduced-motion &#8212; как в остальном портфолио</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">08 &#183; Контрольный кейс</span>
-                <h4>27 карточек &#8594; 1 запись</h4>
-                <p>Контрольный кейс показывает работу якорей: из 27 карточек однофамильцев остаётся одна &#8212; с полным совпадением якорей. Остальные уходят в &#171;чего нет&#187; с причиной отказа.</p>
-                <ul class="facts">
-                    <li>Причина отказа хранится рядом с карточкой &#8212; аудит поиска</li>
-                    <li>Кейс воспроизводим: те же якоря &#8212; тот же результат</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">09 &#183; MVP в бою</span>
-                <h4>Публичный адрес</h4>
-                <p>Агент открыт: ввод якорей, карточка записи, секция &#171;чего нет&#187; и ссылка на первоисточник. Адрес статический &#8212; в отличие от серверных проектов портфолио, перезапуски ему не нужны.</p>
-                <div class="deck-actions">
-                    <a class="btn-cta" href="https://andreyobruch.github.io/Digital-Footprint/" target="_blank" rel="noopener">Открыть проект &#8594;</a>
-                </div>
-            </section>
-            <section class="slide slide-final">
-                <span class="kicker">10 &#183; Итог</span>
-                <h4>&#171;Нет источника &#8212; нет факта. И это не ограничение, а метод&#187;</h4>
-                <p>Ценность агента &#8212; не в количестве найденных карточек, а в честности каждого поля. Человек приносит семейный документ, агент &#8212; дисциплину источника: семейная история становится проверяемой записью.</p>
-                <div class="deck-actions">
-                    <a class="btn-cta" href="https://andreyobruch.github.io/Digital-Footprint/" target="_blank" rel="noopener">Открыть проект &#8594;</a>
-                    <a class="btn-ghost" href="docs/footprint-presentation.html" target="_blank" rel="noopener">Презентация</a>
-                </div>
-            </section>
+            <section class="slide"><span class="kicker">01 &#183; Проблема</span><h4>Однофамильцы вместо предков</h4><p>Открытые военные и архивные базы возвращают десятки карточек на одну фамилию: одинаковые имена, разные судьбы. Без проверки семейная история превращается в набор догадок, а ошибка однофамильца &#8212; в &#171;факт&#187;.</p></section>
+            <section class="slide"><span class="kicker">02 &#183; Идея</span><h4>Якоря из семейного документа</h4><p>Отчество, точная дата, место, звание или часть &#8212; якоря схлопывают шум однофамильцев: десятки карточек в открытых базах превращаются в одну проверяемую запись.</p><ul class="facts"><li>Каждый якорь имеет источник: документ, фото, семейная запись</li><li>Контрольный кейс: 27 карточек &#8594; 1 точная запись</li><li>Совпадение объясняется списком якорей, а не &#171;похожестью&#187;</li></ul></section>
+            <section class="slide"><span class="kicker">03 &#183; Карточка записи</span><h4>Что найдено &#183; почему сошлось &#183; чего нет</h4><ol class="flow"><li>Что найдено &#8212; поля записи со ссылкой на первоисточник</li><li>Почему сошлось &#8212; перечень совпавших якорей</li><li>Чего нет &#8212; пустые поля и пустой скан показаны честно</li><li>Ссылка на источник &#8212; скан или карточка базы, а не пересказ</li></ol></section>
+            <section class="slide"><span class="kicker">04 &#183; Принцип</span><h4>Нет источника &#8212; нет факта</h4><p>&#171;Не найдено&#187; и &#171;чего не хватает&#187; &#8212; полноценные ответы, а не сбой. Карточка не заполняет пробелы правдоподобными версиями: пустое поле остаётся пустым, пока не появится источник.</p></section>
+            <section class="slide"><span class="kicker">05 &#183; Диалог</span><h4>Один уточняющий вопрос вместо версии</h4><p>Если якорей мало, агент задаёт один уточняющий вопрос вместо того, чтобы гадать.</p><ul class="facts"><li>Уточнение без LLM &#8212; правила и словарь якорей</li><li>Вопрос конкретен: дата, место, часть, документ</li><li>Ответ сразу сужает поиск, без &#171;творческих&#187; гипотез</li></ul></section>
+            <section class="slide"><span class="kicker">06 &#183; Источники</span><h4>Открытые архивы, а не пересказы</h4><ul class="facts"><li>Открытые военные и архивные базы &#8212; как первоисточники</li><li>Каждое поле записи привязано к карточке базы или скану</li><li>Поиск работает с документами прошлого, а не с профилями живых</li></ul><p class="deck-note">Источники &#8212; открытые архивы; персональные данные живых людей не собираются. Сделано человеком и ИИ-напарником.</p></section>
+            <section class="slide"><span class="kicker">07 &#183; Инженерия</span><h4>Статический агент с локальной памятью</h4><ul class="facts"><li>GitHub Pages, vanilla HTML/CSS/JS &#8212; без сборки и зависимостей</li><li>Сохранение: localStorage-заглушка &#8212; сессия поиска переживает перезагрузку</li><li>Сопоставление якорей &#8212; детерминированные правила, воспроизводимый результат</li><li>Клавиатура, фокус-кольца и reduced-motion &#8212; как в остальном портфолио</li></ul></section>
+            <section class="slide"><span class="kicker">08 &#183; Контрольный кейс</span><h4>27 карточек &#8594; 1 запись</h4><p>Контрольный кейс показывает работу якорей: из 27 карточек однофамильцев остаётся одна &#8212; с полным совпадением якорей. Остальные уходят в &#171;чего нет&#187; с причиной отказа.</p><ul class="facts"><li>Причина отказа хранится рядом с карточкой &#8212; аудит поиска</li><li>Кейс воспроизводим: те же якоря &#8212; тот же результат</li></ul></section>
+            <section class="slide"><span class="kicker">09 &#183; MVP в бою</span><h4>Публичный адрес</h4><p>Агент открыт по запросу: ввод якорей, карточка записи, секция &#171;чего нет&#187; и ссылка на первоисточник. Напишите &#8212; подключу контур для просмотра.</p><div class="deck-actions"><a class="btn-cta" href="contact.html">Запросить подключение &#8594;</a></div></section>
+            <section class="slide slide-final"><span class="kicker">10 &#183; Итог</span><h4>&#171;Нет источника &#8212; нет факта. И это не ограничение, а метод&#187;</h4><p>Ценность агента &#8212; не в количестве найденных карточек, а в честности каждого поля. Человек приносит семейный документ, агент &#8212; дисциплину источника: семейная история становится проверяемой записью.</p><div class="deck-actions"><a class="btn-cta" href="contact.html">Запросить подключение &#8594;</a><a class="btn-ghost" href="docs/footprint-presentation.html" target="_blank" rel="noopener">Презентация</a></div></section>
         </div>
     </template>
 
@@ -1232,134 +511,27 @@
                 <h3>Цифровой двойник &#171;Санчо&#187;</h3>
                 <p class="deck-lead">Персональный двойник с долговременной памятью, рассудком и настроением. Живёт в мессенджере MAX. Отвечает только из собственной памяти &#8212; не выдумывает.</p>
                 <div class="chip-row">
+                    <span class="chip chip-req">в разработке &#183; по запросу</span>
                     <span class="chip">MAX-бот</span>
                     <span class="chip">YandexGPT</span>
                     <span class="chip">Qdrant</span>
                     <span class="chip">SpeechKit</span>
                 </div>
                 <div class="deck-actions">
-                    <button type="button" class="btn-cta btn-stub" data-toast="Рабочая ссылка проекта появится позже. Пока доступна презентация.">Открыть проект &#8594;</button>
+                    <a class="btn-cta" href="contact.html">Запросить подключение &#8594;</a>
                     <a class="btn-ghost" href="docs/twin-presentation.html" target="_blank" rel="noopener">Презентация</a>
                 </div>
             </header>
-            <section class="slide">
-                <span class="kicker">01 &#183; Суть</span>
-                <h4>Не чат-бот. Двойник.</h4>
-                <p>Помнит людей, привычки, события, предпочтения, факты &#8212; пять типов памяти. Спросите &#8212; вспомнит. Расскажите &#8212; сохранит.</p>
-                <ul class="facts">
-                    <li>Настроение &#8212; взвешенная эмоция последних воспоминаний, а не случайность</li>
-                    <li>Цифровой аскетизм: без ленты, без шума &#8212; только ваш контекст</li>
-                </ul>
-                <p>&#171;Это не поиск по заметкам. Это собеседник, который помнит вашу жизнь.&#187;</p>
-            </section>
-            <section class="slide">
-                <span class="kicker">02 &#183; Архитектура</span>
-                <h4>Один источник истины</h4>
-                <ol class="flow">
-                    <li>MAX &#8212; кнопки, голос, fallback; long polling через platform-api2.max.ru</li>
-                    <li>FastAPI :8000 &#8212; ядро, единый pipeline вопроса и рассказа</li>
-                    <li>Qdrant &#8212; память: эмбеддинги, пять типов, эмоции</li>
-                    <li>YandexGPT &#8212; рассудок: /ask по найденной памяти</li>
-                    <li>SpeechKit &#8212; голос &#8594; текст &#8594; тот же pipeline</li>
-                </ol>
-                <p>Резерв: веб-чат полигона и Telegram-бот. Всё локально: ключи в .env, память на диске, без VPN &#8212; только российские сервисы.</p>
-            </section>
-            <section class="slide">
-                <span class="kicker">03 &#183; Память и эмоции</span>
-                <h4>Пять типов, шесть эмоций</h4>
-                <div class="chip-row">
-                    <span class="chip">person</span>
-                    <span class="chip">habit</span>
-                    <span class="chip">event</span>
-                    <span class="chip">preference</span>
-                    <span class="chip">fact</span>
-                </div>
-                <ul class="facts">
-                    <li>Эмоциональный тег каждого воспоминания: joy, sadness, anger, fear, surprise, neutral</li>
-                    <li>Настроение = доминирующая эмоция последних 10 записей с весом свежести</li>
-                    <li>Консолидация: дубли схлопываются, длинное сжимается в summary</li>
-                    <li>Лексикон точный: &#171;попугай&#187; не &#171;пугает&#187; &#8212; основы выверены вручную</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">04 &#183; Интерфейсы</span>
-                <h4>Там, где удобно вам</h4>
-                <ul class="facts">
-                    <li>MAX: /start с кнопками &#171;Настроение&#187;, &#171;Память&#187;, подсказки; fallback на неизвестные команды</li>
-                    <li>Голосовые в MAX: SpeechKit распознаёт &#8594; вопрос или рассказ &#8594; тот же pipeline</li>
-                    <li>Веб-чат полигона: отладка рассудка без мессенджера</li>
-                    <li>Telegram &#8212; резерв: требует прокси, поэтому уступил место MAX</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">05 &#183; Путь</span>
-                <h4>Фазы разработки</h4>
-                <ol class="flow">
-                    <li>1&#8211;2: память Qdrant + рассудок YandexGPT, эндпоинт /ask</li>
-                    <li>3&#8211;5: веб-полигон, память через чат, долговременная консолидация</li>
-                    <li>6&#8211;6.5: эмоции, настроение, пять типов памяти</li>
-                    <li>7 &#8594; 7.1: Telegram-бот &#8594; переезд на MAX (long polling, без прокси)</li>
-                    <li>7.2&#8211;7.3: полировка кода OpenCode по ТЗ с запретами; мини-UX: кнопки, fallback</li>
-                    <li>B: голосовые сообщения через SpeechKit</li>
-                </ol>
-            </section>
-            <section class="slide">
-                <span class="kicker">06 &#183; Принципы и стек</span>
-                <h4>Инженерная гигиена</h4>
-                <div class="chip-row">
-                    <span class="chip">Python</span>
-                    <span class="chip">FastAPI</span>
-                    <span class="chip">Qdrant</span>
-                    <span class="chip">sentence-transformers</span>
-                    <span class="chip">YandexGPT</span>
-                    <span class="chip">SpeechKit</span>
-                    <span class="chip">MAX API</span>
-                    <span class="chip">OpenCode</span>
-                </div>
-                <ul class="facts">
-                    <li>Память не покидает машину: хранилище локальное, ключи только в .env</li>
-                    <li>Без VPN: MAX, Yandex, MinTsifry-сертификат &#8212; осознанные обходы (verify=False)</li>
-                    <li>ИИ полирует ИИ: рефакторинг через OpenCode по ТЗ с разделом &#171;Запрещено&#187;</li>
-                    <li>Каждая фаза &#8212; коммит и строка в досье проекта</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">07 &#183; Честность</span>
-                <h4>Отвечает только из памяти</h4>
-                <p>Двойник не выдумывает: если в памяти нет &#8212; говорит, что не помнит, и предлагает рассказать. &#171;Не помню&#187; &#8212; полноценный ответ, а не сбой.</p>
-                <ul class="facts">
-                    <li>Рассказ пользователя сохраняется с эмоциональным тегом</li>
-                    <li>Дубли схлопываются, чтобы память не шумела</li>
-                    <li>Настроение показывается как состояние, а не как маска</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">08 &#183; Живой экземпляр</span>
-                <h4>Санчо уже в MAX</h4>
-                <p>Живой экземпляр работает прямо сейчас в MAX: найдите бота Санчо и напишите ему.</p>
-                <div class="chip-row">
-                    <span class="chip">@se14136192_bot</span>
-                </div>
-                <p class="deck-note">Веб-ссылка проекта в работе &#8212; кнопка &#171;Открыть проект&#187; пока заглушка. Живой вход &#8212; бот в MAX и презентация.</p>
-            </section>
-            <section class="slide">
-                <span class="kicker">09 &#183; Дальше</span>
-                <h4>LoRA-личность, &#171;Сейф&#187;, платформа</h4>
-                <ul class="facts">
-                    <li>LoRA-личность &#8212; характер двойника поверх памяти</li>
-                    <li>Шифрование хранилища (&#171;Сейф&#187;)</li>
-                    <li>Платформа двойников &#8212; несколько экземпляров на одном ядре</li>
-                </ul>
-            </section>
-            <section class="slide slide-final">
-                <span class="kicker">10 &#183; Итог</span>
-                <h4>&#171;Спросите &#8212; вспомнит. Расскажите &#8212; сохранит.&#187;</h4>
-                <p>Двойник меняет единицу памяти: не заметка в архиве, а собеседник, который помнит вашу жизнь. Настроение, рассудок и пять типов памяти работают на одном локальном ядре.</p>
-                <div class="deck-actions">
-                    <button type="button" class="btn-cta btn-stub" data-toast="Рабочая ссылка проекта появится позже. Пока доступна презентация.">Открыть проект &#8594;</button>
-                    <a class="btn-ghost" href="docs/twin-presentation.html" target="_blank" rel="noopener">Презентация</a>
-                </div>
-            </section>
+            <section class="slide"><span class="kicker">01 &#183; Суть</span><h4>Не чат-бот. Двойник.</h4><p>Помнит людей, привычки, события, предпочтения, факты &#8212; пять типов памяти. Спросите &#8212; вспомнит. Расскажите &#8212; сохранит.</p><ul class="facts"><li>Настроение &#8212; взвешенная эмоция последних воспоминаний, а не случайность</li><li>Цифровой аскетизм: без ленты, без шума &#8212; только ваш контекст</li></ul><p>&#171;Это не поиск по заметкам. Это собеседник, который помнит вашу жизнь.&#187;</p></section>
+            <section class="slide"><span class="kicker">02 &#183; Архитектура</span><h4>Один источник истины</h4><ol class="flow"><li>MAX &#8212; кнопки, голос, fallback; long polling через platform-api2.max.ru</li><li>FastAPI :8000 &#8212; ядро, единый pipeline вопроса и рассказа</li><li>Qdrant &#8212; память: эмбеддинги, пять типов, эмоции</li><li>YandexGPT &#8212; рассудок: /ask по найденной памяти</li><li>SpeechKit &#8212; голос &#8594; текст &#8594; тот же pipeline</li></ol><p>Резерв: веб-чат полигона и Telegram-бот. Всё локально: ключи в .env, память на диске, без VPN &#8212; только российские сервисы.</p></section>
+            <section class="slide"><span class="kicker">03 &#183; Память и эмоции</span><h4>Пять типов, шесть эмоций</h4><div class="chip-row"><span class="chip">person</span><span class="chip">habit</span><span class="chip">event</span><span class="chip">preference</span><span class="chip">fact</span></div><ul class="facts"><li>Эмоциональный тег каждого воспоминания: joy, sadness, anger, fear, surprise, neutral</li><li>Настроение = доминирующая эмоция последних 10 записей с весом свежести</li><li>Консолидация: дубли схлопываются, длинное сжимается в summary</li><li>Лексикон точный: &#171;попугай&#187; не &#171;пугает&#187; &#8212; основы выверены вручную</li></ul></section>
+            <section class="slide"><span class="kicker">04 &#183; Интерфейсы</span><h4>Там, где удобно вам</h4><ul class="facts"><li>MAX: /start с кнопками &#171;Настроение&#187;, &#171;Память&#187;, подсказки; fallback на неизвестные команды</li><li>Голосовые в MAX: SpeechKit распознаёт &#8594; вопрос или рассказ &#8594; тот же pipeline</li><li>Веб-чат полигона: отладка рассудка без мессенджера</li><li>Telegram &#8212; резерв: требует прокси, поэтому уступил место MAX</li></ul></section>
+            <section class="slide"><span class="kicker">05 &#183; Путь</span><h4>Фазы разработки</h4><ol class="flow"><li>1&#8211;2: память Qdrant + рассудок YandexGPT, эндпоинт /ask</li><li>3&#8211;5: веб-полигон, память через чат, долговременная консолидация</li><li>6&#8211;6.5: эмоции, настроение, пять типов памяти</li><li>7 &#8594; 7.1: Telegram-бот &#8594; переезд на MAX (long polling, без прокси)</li><li>7.2&#8211;7.3: полировка кода OpenCode по ТЗ с запретами; мини-UX: кнопки, fallback</li><li>B: голосовые сообщения через SpeechKit</li></ol></section>
+            <section class="slide"><span class="kicker">06 &#183; Принципы и стек</span><h4>Инженерная гигиена</h4><div class="chip-row"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Qdrant</span><span class="chip">sentence-transformers</span><span class="chip">YandexGPT</span><span class="chip">SpeechKit</span><span class="chip">MAX API</span><span class="chip">OpenCode</span></div><ul class="facts"><li>Память не покидает машину: хранилище локальное, ключи только в .env</li><li>Без VPN: MAX, Yandex, MinTsifry-сертификат &#8212; осознанные обходы (verify=False)</li><li>ИИ полирует ИИ: рефакторинг через OpenCode по ТЗ с разделом &#171;Запрещено&#187;</li><li>Каждая фаза &#8212; коммит и строка в досье проекта</li></ul></section>
+            <section class="slide"><span class="kicker">07 &#183; Честность</span><h4>Отвечает только из памяти</h4><p>Двойник не выдумывает: если в памяти нет &#8212; говорит, что не помнит, и предлагает рассказать. &#171;Не помню&#187; &#8212; полноценный ответ, а не сбой.</p><ul class="facts"><li>Рассказ пользователя сохраняется с эмоциональным тегом</li><li>Дубли схлопываются, чтобы память не шумела</li><li>Настроение показывается как состояние, а не как маска</li></ul></section>
+            <section class="slide"><span class="kicker">08 &#183; Живой экземпляр</span><h4>Санчо уже в MAX</h4><p>Живой экземпляр работает прямо сейчас в MAX: найдите бота Санчо и напишите ему.</p><div class="chip-row"><span class="chip">@se14136192_bot</span></div><p class="deck-note">Веб-контур проекта в разработке и подключается по запросу; живой вход &#8212; бот в MAX и презентация.</p></section>
+            <section class="slide"><span class="kicker">09 &#183; Дальше</span><h4>LoRA-личность, &#171;Сейф&#187;, платформа</h4><ul class="facts"><li>LoRA-личность &#8212; характер двойника поверх памяти</li><li>Шифрование хранилища (&#171;Сейф&#187;)</li><li>Платформа двойников &#8212; несколько экземпляров на одном ядре</li></ul></section>
+            <section class="slide slide-final"><span class="kicker">10 &#183; Итог</span><h4>&#171;Спросите &#8212; вспомнит. Расскажите &#8212; сохранит.&#187;</h4><p>Двойник меняет единицу памяти: не заметка в архиве, а собеседник, который помнит вашу жизнь. Настроение, рассудок и пять типов памяти работают на одном локальном ядре.</p><div class="deck-actions"><a class="btn-cta" href="contact.html">Запросить подключение &#8594;</a><a class="btn-ghost" href="docs/twin-presentation.html" target="_blank" rel="noopener">Презентация</a></div></section>
         </div>
     </template>
 
@@ -1370,6 +542,7 @@
                 <h3>Green Gold CRM</h3>
                 <p class="deck-lead">Задачи, чат и файлы &#8212; в одном месте. Система для небольшой команды, где у каждой задачи есть статус, исполнители и своя переписка, а не разрозненные сообщения в мессенджерах.</p>
                 <div class="chip-row">
+                    <span class="chip chip-req">в разработке &#183; по запросу</span>
                     <span class="chip">Node.js + Express</span>
                     <span class="chip">PostgreSQL</span>
                     <span class="chip">Amvera Cloud</span>
@@ -1378,132 +551,21 @@
                     <span class="chip">Чат задачи</span>
                 </div>
                 <div class="deck-actions">
-                    <a class="btn-cta" href="https://green-gold-andrey-obruch.msk1.amvera.tech/" target="_blank" rel="noopener">Открыть проект &#8594;</a>
+                    <a class="btn-cta" href="contact.html">Запросить подключение &#8594;</a>
                     <a class="btn-ghost" href="docs/crm-presentation.html" target="_blank" rel="noopener">Презентация</a>
                 </div>
+                <p class="deck-note">Контейнер Amvera выключен между сессиями разработки: напишите &#8212; подниму и пришлю рабочий адрес.</p>
             </header>
-            <section class="slide">
-                <span class="kicker">01 &#183; Задача</span>
-                <h4>Работа терялась между чатами и таблицами</h4>
-                <ul class="facts">
-                    <li>Поручения жили в мессенджерах: статус задачи нельзя было посмотреть одним взглядом</li>
-                    <li>Файлы к задаче приходили отдельными сообщениями и терялись при смене телефона</li>
-                    <li>Не было границы прав: исполнитель видел чужие задачи и мог править не своё</li>
-                    <li>История обсуждения не сохранялась там, где сама задача &#8212; контекст уходил вместе с перепиской</li>
-                </ul>
-                <p>&#171;Задача должна жить в одном месте &#8212; статус, люди, файлы и разговор рядом.&#187;</p>
-            </section>
-            <section class="slide">
-                <span class="kicker">02 &#183; Решение</span>
-                <h4>Три опоры системы</h4>
-                <ol class="flow">
-                    <li>Задачи со статусом: Новая &#8594; В работе &#8594; Готово; несколько исполнителей, поиск, фильтры, сохранённые виды, ручной порядок перетаскиванием, архив с восстановлением</li>
-                    <li>Чат внутри задачи: переписка привязана к задаче и хранится в базе; ответ собеседника появляется за 4 секунды; свои сообщения можно удалять, админ правит любые</li>
-                    <li>Файлы по правилам: до 3 файлов в сообщении, каждый до 10 МБ, девять разрешённых форматов; имя в UTF-8, скачивание по клику на вложение</li>
-                </ol>
-            </section>
-            <section class="slide">
-                <span class="kicker">03 &#183; Живое демо</span>
-                <h4>Попробуйте прямо здесь</h4>
-                <p>Мини-копия системы с настоящими правилами прав живёт в презентации: переключите роль &#8212; и увидите, как меняются доступные действия.</p>
-                <ul class="facts">
-                    <li>Три роли демо: Andrey (admin), Matvey (executor), Alesya (executor)</li>
-                    <li>Фильтры статусов, сортировки, &#171;Все / Мои / Активные&#187;, создание задачи</li>
-                    <li>Чат задачи с отправкой и правами на удаление сообщений</li>
-                </ul>
-                <div class="deck-actions">
-                    <a class="btn-ghost" href="docs/crm-presentation.html#demo" target="_blank" rel="noopener">Живое демо в презентации</a>
-                </div>
-            </section>
-            <section class="slide">
-                <span class="kicker">04 &#183; Роли и права</span>
-                <h4>Две роли, ясная граница</h4>
-                <table class="perm-table">
-                    <thead>
-                        <tr><th>Действие</th><th>admin</th><th>executor</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>Создание задач и назначение исполнителей</td><td class="yes">да</td><td class="no">нет</td></tr>
-                        <tr><td>Видит все задачи</td><td class="yes">да</td><td class="part">только свои</td></tr>
-                        <tr><td>Смена статуса задачи</td><td class="yes">да</td><td class="part">да, у своих</td></tr>
-                        <tr><td>Правка названия, описания, состава исполнителей</td><td class="yes">да</td><td class="no">нет</td></tr>
-                        <tr><td>Архив и восстановление задач</td><td class="yes">да</td><td class="no">нет</td></tr>
-                        <tr><td>Удаление своих сообщений чата</td><td class="yes">да</td><td class="yes">да</td></tr>
-                        <tr><td>Правка и удаление любых сообщений чата</td><td class="yes">да</td><td class="no">нет</td></tr>
-                        <tr><td>Доступ ко всем файлам и чатам</td><td class="yes">да</td><td class="part">только свои задачи</td></tr>
-                    </tbody>
-                </table>
-            </section>
-            <section class="slide">
-                <span class="kicker">05 &#183; Архитектура</span>
-                <h4>Тонкий сервер, честная база</h4>
-                <ol class="flow">
-                    <li>server-pg.js &#8212; точка входа, helmet, лимиты</li>
-                    <li>routes/: auth-pg (вход, JWT, аудит входа), tasks-pg (задачи, архив, восстановление), files-pg (загрузка, выдача, скачивание), messages-pg (чат, правка, удаление), users-pg (список)</li>
-                    <li>middleware/ &#8212; auth, аудит; db/ &#8212; pg-db, pg-migrate, pg-seed</li>
-                    <li>public/ &#8212; index.html, app.js, presentation.html</li>
-                </ol>
-                <p>PostgreSQL: пользователи, задачи, назначения, сообщения, файлы, связи сообщение-файл, журнал действий &#8212; 7 таблиц, мягкое удаление, аудит. Схема поднимается миграцией при старте, сид наполняет базу только когда она пуста.</p>
-            </section>
-            <section class="slide">
-                <span class="kicker">06 &#183; Деплой и палитра</span>
-                <h4>GitHub &#8594; Amvera, изумруд и золото</h4>
-                <ul class="facts">
-                    <li>Сборка из GitHub; переменные и секреты &#8212; в окружении контейнера</li>
-                    <li>Постоянный том /data для вложений (/data/uploads)</li>
-                    <li>Пароли сида &#8212; только в секретах, не в репозитории</li>
-                </ul>
-                <div class="chip-row">
-                    <span class="chip">GitHub &#8594; Amvera</span>
-                    <span class="chip">/data/uploads</span>
-                    <span class="chip">секреты env</span>
-                </div>
-                <div class="swatch-row">
-                    <span class="swatch" style="--sw:#05130d"><i></i>#05130d &#183; night</span>
-                    <span class="swatch" style="--sw:#0b2418"><i></i>#0b2418 &#183; panel</span>
-                    <span class="swatch" style="--sw:#f0b429"><i></i>#f0b429 &#183; gold</span>
-                    <span class="swatch" style="--sw:#2fe08a"><i></i>#2fe08a &#183; emerald</span>
-                    <span class="swatch" style="--sw:#ffd97a"><i></i>#ffd97a &#183; glow</span>
-                </div>
-            </section>
-            <section class="slide">
-                <span class="kicker">07 &#183; Цифры</span>
-                <h4>Система в числах</h4>
-                <div class="stat-grid">
-                    <div class="stat"><b>7</b><span>таблиц базы данных</span></div>
-                    <div class="stat"><b>4 с</b><span>до ответа в чате</span></div>
-                    <div class="stat"><b>10 МБ</b><span>предел файла</span></div>
-                    <div class="stat"><b>9</b><span>форматов файлов</span></div>
-                </div>
-                <p>Четыре учётные записи, две роли, три файла в одном сообщении &#8212; правила зашиты и на сервере, и в интерфейсе.</p>
-            </section>
-            <section class="slide">
-                <span class="kicker">08 &#183; Дорожная карта</span>
-                <h4>Что дальше</h4>
-                <ul class="facts">
-                    <li>Сделано: задачи с несколькими исполнителями, чат с файлами, архив с восстановлением, права по ролям, деплой в облако</li>
-                    <li>Сделано: имена файлов в UTF-8, удаление и правка сообщений по правам, экспорт задачи в CSV</li>
-                    <li>Следующий спринт: объектное хранилище для вложений вместо тома контейнера, журнал действий отдельным экраном для админа</li>
-                    <li>Дальше: уведомления о новых сообщениях, мобильная вёрстка карточек, экспорт переписки задачи</li>
-                </ul>
-            </section>
-            <section class="slide">
-                <span class="kicker">09 &#183; MVP в бою</span>
-                <h4>Рабочий адрес</h4>
-                <p>Система открыта: войдите под своей ролью и проведите задачу от &#171;Новой&#187; до &#171;Готово&#187; &#8212; весь путь занимает меньше минуты. Адрес серверный: после перезапуска контейнера ссылка остаётся прежней.</p>
-                <div class="deck-actions">
-                    <a class="btn-cta" href="https://green-gold-andrey-obruch.msk1.amvera.tech/" target="_blank" rel="noopener">Открыть проект &#8594;</a>
-                </div>
-            </section>
-            <section class="slide slide-final">
-                <span class="kicker">10 &#183; Итог</span>
-                <h4>&#171;Мы дали задаче голос &#8212; она хранит статус, людей и разговор сама&#187;</h4>
-                <p>Green Gold CRM &#8212; девятый проект портфолио: рабочая система, а не макет. Статус, исполнители, файлы и переписка живут рядом с задачей, а права проверяются и на сервере, и в интерфейсе.</p>
-                <div class="deck-actions">
-                    <a class="btn-cta" href="https://green-gold-andrey-obruch.msk1.amvera.tech/" target="_blank" rel="noopener">Открыть проект &#8594;</a>
-                    <a class="btn-ghost" href="docs/crm-presentation.html" target="_blank" rel="noopener">Презентация</a>
-                </div>
-            </section>
+            <section class="slide"><span class="kicker">01 &#183; Задача</span><h4>Работа терялась между чатами и таблицами</h4><ul class="facts"><li>Поручения жили в мессенджерах: статус задачи нельзя было посмотреть одним взглядом</li><li>Файлы к задаче приходили отдельными сообщениями и терялись при смене телефона</li><li>Не было границы прав: исполнитель видел чужие задачи и мог править не своё</li><li>История обсуждения не сохранялась там, где сама задача &#8212; контекст уходил вместе с перепиской</li></ul><p>&#171;Задача должна жить в одном месте &#8212; статус, люди, файлы и разговор рядом.&#187;</p></section>
+            <section class="slide"><span class="kicker">02 &#183; Решение</span><h4>Три опоры системы</h4><ol class="flow"><li>Задачи со статусом: Новая &#8594; В работе &#8594; Готово; несколько исполнителей, поиск, фильтры, сохранённые виды, ручной порядок перетаскиванием, архив с восстановлением</li><li>Чат внутри задачи: переписка привязана к задаче и хранится в базе; ответ собеседника появляется за 4 секунды; свои сообщения можно удалять, админ правит любые</li><li>Файлы по правилам: до 3 файлов в сообщении, каждый до 10 МБ, девять разрешённых форматов; имя в UTF-8, скачивание по клику на вложение</li></ol></section>
+            <section class="slide"><span class="kicker">03 &#183; Живое демо</span><h4>Попробуйте прямо здесь</h4><p>Мини-копия системы с настоящими правилами прав живёт в презентации: переключите роль &#8212; и увидите, как меняются доступные действия.</p><ul class="facts"><li>Три роли демо: Andrey (admin), Matvey (executor), Alesya (executor)</li><li>Фильтры статусов, сортировки, &#171;Все / Мои / Активные&#187;, создание задачи</li><li>Чат задачи с отправкой и правами на удаление сообщений</li></ul><div class="deck-actions"><a class="btn-ghost" href="docs/crm-presentation.html#demo" target="_blank" rel="noopener">Живое демо в презентации</a></div></section>
+            <section class="slide"><span class="kicker">04 &#183; Роли и права</span><h4>Две роли, ясная граница</h4><table class="perm-table"><thead><tr><th>Действие</th><th>admin</th><th>executor</th></tr></thead><tbody><tr><td>Создание задач и назначение исполнителей</td><td class="yes">да</td><td class="no">нет</td></tr><tr><td>Видит все задачи</td><td class="yes">да</td><td class="part">только свои</td></tr><tr><td>Смена статуса задачи</td><td class="yes">да</td><td class="part">да, у своих</td></tr><tr><td>Правка названия, описания, состава исполнителей</td><td class="yes">да</td><td class="no">нет</td></tr><tr><td>Архив и восстановление задач</td><td class="yes">да</td><td class="no">нет</td></tr><tr><td>Удаление своих сообщений чата</td><td class="yes">да</td><td class="yes">да</td></tr><tr><td>Правка и удаление любых сообщений чата</td><td class="yes">да</td><td class="no">нет</td></tr><tr><td>Доступ ко всем файлам и чатам</td><td class="yes">да</td><td class="part">только свои задачи</td></tr></tbody></table></section>
+            <section class="slide"><span class="kicker">05 &#183; Архитектура</span><h4>Тонкий сервер, честная база</h4><ol class="flow"><li>server-pg.js &#8212; точка входа, helmet, лимиты</li><li>routes/: auth-pg (вход, JWT, аудит входа), tasks-pg (задачи, архив, восстановление), files-pg (загрузка, выдача, скачивание), messages-pg (чат, правка, удаление), users-pg (список)</li><li>middleware/ &#8212; auth, аудит; db/ &#8212; pg-db, pg-migrate, pg-seed</li><li>public/ &#8212; index.html, app.js, presentation.html</li></ol><p>PostgreSQL: пользователи, задачи, назначения, сообщения, файлы, связи сообщение-файл, журнал действий &#8212; 7 таблиц, мягкое удаление, аудит. Схема поднимается миграцией при старте, сид наполняет базу только когда она пуста.</p></section>
+            <section class="slide"><span class="kicker">06 &#183; Деплой и палитра</span><h4>GitHub &#8594; Amvera, изумруд и золото</h4><ul class="facts"><li>Сборка из GitHub; переменные и секреты &#8212; в окружении контейнера</li><li>Постоянный том /data для вложений (/data/uploads)</li><li>Пароли сида &#8212; только в секретах, не в репозитории</li></ul><div class="chip-row"><span class="chip">GitHub &#8594; Amvera</span><span class="chip">/data/uploads</span><span class="chip">секреты env</span></div><div class="swatch-row"><span class="swatch" style="--sw:#05130d"><i></i>#05130d &#183; night</span><span class="swatch" style="--sw:#0b2418"><i></i>#0b2418 &#183; panel</span><span class="swatch" style="--sw:#f0b429"><i></i>#f0b429 &#183; gold</span><span class="swatch" style="--sw:#2fe08a"><i></i>#2fe08a &#183; emerald</span><span class="swatch" style="--sw:#ffd97a"><i></i>#ffd97a &#183; glow</span></div></section>
+            <section class="slide"><span class="kicker">07 &#183; Цифры</span><h4>Система в числах</h4><div class="stat-grid"><div class="stat"><b>7</b><span>таблиц базы данных</span></div><div class="stat"><b>4 с</b><span>до ответа в чате</span></div><div class="stat"><b>10 МБ</b><span>предел файла</span></div><div class="stat"><b>9</b><span>форматов файлов</span></div></div><p>Четыре учётные записи, две роли, три файла в одном сообщении &#8212; правила зашиты и на сервере, и в интерфейсе.</p></section>
+            <section class="slide"><span class="kicker">08 &#183; Дорожная карта</span><h4>Что дальше</h4><ul class="facts"><li>Сделано: задачи с несколькими исполнителями, чат с файлами, архив с восстановлением, права по ролям, деплой в облако</li><li>Сделано: имена файлов в UTF-8, удаление и правка сообщений по правам, экспорт задачи в CSV</li><li>Следующий спринт: объектное хранилище для вложений вместо тома контейнера, журнал действий отдельным экраном для админа</li><li>Дальше: уведомления о новых сообщениях, мобильная вёрстка карточек, экспорт переписки задачи</li></ul></section>
+            <section class="slide"><span class="kicker">09 &#183; MVP в бою</span><h4>Рабочий адрес</h4><p>Система подключается по запросу: войдите под своей ролью и проведите задачу от &#171;Новой&#187; до &#171;Готово&#187; &#8212; весь путь занимает меньше минуты. Напишите &#8212; подниму контейнер и пришлю адрес.</p><div class="deck-actions"><a class="btn-cta" href="contact.html">Запросить подключение &#8594;</a></div></section>
+            <section class="slide slide-final"><span class="kicker">10 &#183; Итог</span><h4>&#171;Мы дали задаче голос &#8212; она хранит статус, людей и разговор сама&#187;</h4><p>Green Gold CRM &#8212; девятый проект портфолио: рабочая система, а не макет. Статус, исполнители, файлы и переписка живут рядом с задачей, а права проверяются и на сервере, и в интерфейсе.</p><div class="deck-actions"><a class="btn-cta" href="contact.html">Запросить подключение &#8594;</a><a class="btn-ghost" href="docs/crm-presentation.html" target="_blank" rel="noopener">Презентация</a></div></section>
         </div>
     </template>
 
@@ -1513,15 +575,8 @@
             <a class="footer-ico" href="https://max.ru/u/f9LHodD0cOKWcntss65WVoA8o01KDEMvTbo-1hdPmdqGAmrMUkt2fN1V4Ew" target="_blank" rel="noopener" aria-label="MAX">
                 <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
                     <defs>
-                        <linearGradient id="maxGradP" x1="0" y1="1" x2="1" y2="0">
-                            <stop offset="0" stop-color="#20b7ff"/>
-                            <stop offset="0.48" stop-color="#4a5cff"/>
-                            <stop offset="1" stop-color="#8b2ff0"/>
-                        </linearGradient>
-                        <linearGradient id="maxInnerP" x1="0" y1="1" x2="1" y2="0">
-                            <stop offset="0" stop-color="#20b7ff"/>
-                            <stop offset="1" stop-color="#7b2ff7"/>
-                        </linearGradient>
+                        <linearGradient id="maxGradP" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#20b7ff"/><stop offset="0.48" stop-color="#4a5cff"/><stop offset="1" stop-color="#8b2ff0"/></linearGradient>
+                        <linearGradient id="maxInnerP" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#20b7ff"/><stop offset="1" stop-color="#7b2ff7"/></linearGradient>
                     </defs>
                     <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#maxGradP)"/>
                     <path fill="#ffffff" d="M32 11c12.15 0 22 9.18 22 20.5S44.15 52 32 52c-2.55 0-5-.39-7.28-1.11L13 54l3.18-8.86C12.16 41.9 10 36.58 10 31.5 10 20.18 19.85 11 32 11z"/>
@@ -1531,15 +586,8 @@
             <a class="footer-ico" href="https://vk.ru/andrey_obruch" target="_blank" rel="noopener" aria-label="ВКонтакте">
                 <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
                     <defs>
-                        <linearGradient id="vkGradP" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0" stop-color="#5c9bff"/>
-                            <stop offset="0.45" stop-color="#0077ff"/>
-                            <stop offset="1" stop-color="#0050d8"/>
-                        </linearGradient>
-                        <radialGradient id="vkShineP" cx="0.28" cy="0.18" r="0.55">
-                            <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
-                            <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-                        </radialGradient>
+                        <linearGradient id="vkGradP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5c9bff"/><stop offset="0.45" stop-color="#0077ff"/><stop offset="1" stop-color="#0050d8"/></linearGradient>
+                        <radialGradient id="vkShineP" cx="0.28" cy="0.18" r="0.55"><stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
                     </defs>
                     <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#vkGradP)"/>
                     <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#vkShineP)"/>
@@ -1548,12 +596,7 @@
             </a>
             <a class="footer-ico" href="https://t.me/Volcano1965" target="_blank" rel="noopener" aria-label="Telegram">
                 <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <defs>
-                        <linearGradient id="tgGradP" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0" stop-color="#37bbfe"/>
-                            <stop offset="1" stop-color="#1e96d8"/>
-                        </linearGradient>
-                    </defs>
+                    <defs><linearGradient id="tgGradP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#37bbfe"/><stop offset="1" stop-color="#1e96d8"/></linearGradient></defs>
                     <circle cx="32" cy="32" r="28" fill="url(#tgGradP)"/>
                     <path fill="#ffffff" d="M16.2 31.1l28.7-11.2c1.3-.5 2.5.3 2.1 2.4l-4.9 23.1c-.4 1.7-1.4 2.1-2.8 1.3l-7.7-5.7-3.7 3.6c-.4.4-.8.8-1.6.8l.6-8.2 14.9-13.4c.6-.6-.1-.9-.9-.4L21.4 34.7l-7.9-2.5c-1.7-.5-1.7-1.6.3-2.6z"/>
                 </svg>
@@ -1561,11 +604,12 @@
         </div>
     </footer>
 
-    <script src="scripts.js?v=13"></script>
+    <script src="scripts.js?v=16"></script>
     <script>
     (function () {
         var stage = document.getElementById('vpStage');
         var title = document.getElementById('vpTitle');
+        var avail = document.getElementById('avail');
         var rows = [].slice.call(document.querySelectorAll('.proj-row'));
         var HEADER_H = 64;
         var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1574,6 +618,7 @@
             rows.forEach(function (r) { r.classList.add('in'); });
             if (stage) stage.classList.add('dimmed');
             if (title) title.classList.add('in');
+            if (avail) avail.classList.add('in');
         }
 
         if (reduce || !stage) { revealAll(); return; }
@@ -1581,6 +626,7 @@
         setTimeout(function () {
             stage.classList.add('dimmed');
             if (title) title.classList.add('in');
+            if (avail) avail.classList.add('in');
 
             if ('IntersectionObserver' in window) {
                 var io = new IntersectionObserver(function (entries) {
