@@ -92,6 +92,7 @@ document.addEventListener('click', (e) => {
 /* ===== order feature (all pages that load scripts.js) ===== */
 const YANDEX_ORDER_FORM = 'https://forms.yandex.ru/u/6b229ce71f1eb5556376976c?iframe=1';
 const YANDEX_EMBED_JS = 'https://forms.yandex.ru/_static/embed.js';
+const FOOTER_H = 64;
 function loadEmbed() {
     if (document.getElementById('yaFormEmbed')) return;
     const s = document.createElement('script');
@@ -122,7 +123,8 @@ function initOrder() {
         + '.ord-body::-webkit-scrollbar{width:10px;}'
         + '.ord-body::-webkit-scrollbar-track{background:rgba(255,255,255,.05);}'
         + '.ord-body::-webkit-scrollbar-thumb{background:linear-gradient(#f0b429,#8a6a1f);border-radius:8px;border:2px solid rgba(0,0,0,.4);}'
-        + '.ord-frame{display:block;width:100%;border:0;background:#0E1411;}';
+        + '.ord-frame{display:block;width:100%;border:0;background:#0E1411;}'
+        + '@media (max-width:720px){.ord-head{padding-left:1.2rem;padding-right:1.2rem;}.ord-hero-btn{margin-left:0;margin-top:.7rem;}}';
     document.head.appendChild(st);
 
     const ov = document.createElement('div');
@@ -141,9 +143,24 @@ function initOrder() {
     const body = ov.querySelector('#ordBody');
 
     let lastFocus = null;
+    let io = null;
+
+    function trimFooter(iframe) {
+        if (io) io.disconnect();
+        let lastH = null;
+        io = new MutationObserver(() => {
+            const h = parseFloat(iframe.style.height) || 0;
+            if (h <= 0 || h === lastH) return;
+            lastH = h - FOOTER_H > 120 ? h - FOOTER_H : 120;
+            iframe.style.height = lastH + 'px';
+        });
+        io.observe(iframe, { attributes: true, attributeFilter: ['style'] });
+    }
 
     function renderFrame() {
-        body.innerHTML = '<iframe class="ord-frame" src="' + YANDEX_ORDER_FORM + '" title="Яндекс-форма заказа" allowtransparency="true"></iframe>';
+        body.innerHTML = '<iframe class="ord-frame" id="ordFrame" src="' + YANDEX_ORDER_FORM + '" title="Яндекс-форма заказа" allowtransparency="true"></iframe>';
+        const iframe = body.querySelector('#ordFrame');
+        trimFooter(iframe);
         loadEmbed();
         body.scrollTop = 0;
     }
@@ -158,6 +175,7 @@ function initOrder() {
     function close() {
         ov.classList.remove('open');
         document.body.style.overflow = '';
+        if (io) { io.disconnect(); io = null; }
         if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
     ov.querySelector('#ordClose').addEventListener('click', close);
