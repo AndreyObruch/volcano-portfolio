@@ -91,6 +91,15 @@ document.addEventListener('click', (e) => {
 });
 /* ===== order feature (all pages that load scripts.js) ===== */
 const YANDEX_ORDER_FORM = 'https://forms.yandex.ru/u/6b229ce71f1eb5556376976c?iframe=1';
+const YANDEX_EMBED_JS = 'https://forms.yandex.ru/_static/embed.js';
+function loadEmbed() {
+    if (document.getElementById('yaFormEmbed')) return;
+    const s = document.createElement('script');
+    s.id = 'yaFormEmbed';
+    s.src = YANDEX_EMBED_JS;
+    s.async = true;
+    document.head.appendChild(s);
+}
 function initOrder() {
     if (document.getElementById('ordOverlay')) return;
     const st = document.createElement('style');
@@ -109,8 +118,11 @@ function initOrder() {
         + '.ord-head h2{font-family:var(--font-display);font-weight:600;font-size:clamp(1.3rem,3vw,1.8rem);margin:.4rem 0 0;background:linear-gradient(180deg,#ffe9a8,#e0a92e);-webkit-background-clip:text;background-clip:text;color:transparent;}'
         + '.ord-close{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:999px;border:1px solid rgba(255,217,122,.5);background:rgba(6,26,18,.8);color:#fffdf2;font-size:1.25rem;cursor:pointer;z-index:2;}'
         + '.ord-close:hover{background:rgba(240,180,41,.3);}'
-        + '.ord-body{flex:1 1 auto;min-height:0;overflow:hidden;padding:0;display:flex;}'
-        + '.ord-frame{width:100%;height:100%;border:0;background:#0E1411;}';
+        + '.ord-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:0;scrollbar-width:thin;scrollbar-color:var(--gold) rgba(255,255,255,.06);}'
+        + '.ord-body::-webkit-scrollbar{width:10px;}'
+        + '.ord-body::-webkit-scrollbar-track{background:rgba(255,255,255,.05);}'
+        + '.ord-body::-webkit-scrollbar-thumb{background:linear-gradient(#f0b429,#8a6a1f);border-radius:8px;border:2px solid rgba(0,0,0,.4);}'
+        + '.ord-frame{display:block;width:100%;border:0;background:#0E1411;}';
     document.head.appendChild(st);
 
     const ov = document.createElement('div');
@@ -131,7 +143,9 @@ function initOrder() {
     let lastFocus = null;
 
     function renderFrame() {
-        body.innerHTML = '<iframe class="ord-frame" src="' + YANDEX_ORDER_FORM + '" title="Яндекс-форма заказа" loading="lazy" allowtransparency="true"></iframe>';
+        body.innerHTML = '<iframe class="ord-frame" src="' + YANDEX_ORDER_FORM + '" title="Яндекс-форма заказа" allowtransparency="true"></iframe>';
+        loadEmbed();
+        body.scrollTop = 0;
     }
     function open() {
         lastFocus = document.activeElement;
