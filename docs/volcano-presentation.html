@@ -11,9 +11,18 @@ body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",sy
 .bar{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:14px;
 padding:10px 20px;background:rgba(10,13,16,.94);border-bottom:1px solid var(--line)}
 .bar .eyebrow{flex:1}
+.bar-right{display:flex;align-items:center;gap:10px;margin-left:auto}
+.bar-right .eyebrow{flex:0 0 auto}
 .eyebrow{font:600 12px/1.5 Consolas,"Courier New",monospace;letter-spacing:.18em;color:var(--cyan);text-transform:uppercase}
 button{background:none;border:1px solid var(--gold);color:var(--gold);border-radius:999px;
 padding:6px 16px;font:12px Consolas,monospace;cursor:pointer}
+.out-link{font:600 12px/1.5 Consolas,"Courier New",monospace;letter-spacing:.1em;color:var(--gold);
+text-decoration:none;border-bottom:1px solid transparent;transition:color .2s,border-color .2s;white-space:nowrap}
+.out-link:hover{color:#fff;border-color:var(--gold)}
+button.out-close{width:34px;height:34px;padding:0;border:1px solid var(--gold);border-radius:999px;
+background:rgba(242,193,78,.1);color:var(--gold);font-size:18px;line-height:1;cursor:pointer;
+transition:background .2s,color .2s,transform .2s;flex:0 0 auto}
+button.out-close:hover{background:rgba(242,193,78,.28);color:#fff;transform:rotate(90deg)}
 .slide{display:none;max-width:960px;margin:0 auto;min-height:100vh;padding:90px 6vw 70px}
 .slide.on{display:block}
 h1{font-size:46px;line-height:1.1;color:var(--gold);margin:.2em 0 .3em}
@@ -48,8 +57,12 @@ body{background:#0a0d10}
 <body>
 <div class="bar">
   <span class="eyebrow">Проект 3 · Вулкан · торговый советник</span>
-  <span class="eyebrow" id="pg"></span>
-  <button onclick="window.print()">PDF</button>
+  <span class="bar-right">
+    <span class="eyebrow" id="pg"></span>
+    <button onclick="window.print()">PDF</button>
+    <a class="out-link" href="../index.html#projects">&#8592; В портфолио</a>
+    <button class="out-close" id="outClose" type="button" aria-label="Закрыть" title="Закрыть (Esc)">&#215;</button>
+  </span>
 </div>
 
 <section class="slide on">
@@ -163,9 +176,11 @@ function show(){s.forEach(function(el,k){el.classList.toggle('on',k===i)});
 document.getElementById('pg').textContent=(i+1)+' / '+s.length;window.scrollTo(0,0)}
 function go(d){i=Math.min(s.length-1,Math.max(0,i+d));show()}
 document.addEventListener('keydown',function(e){
-if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);if(e.key==='Escape')closeWindow()});
 function showToast(m){var t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('is-on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('is-on')},2600)}
 document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.btn-stub'):null;if(b){e.preventDefault();showToast(b.getAttribute('data-toast')||'')}});
+function closeWindow(){try{window.close()}catch(e){}setTimeout(function(){if(!window.closed){if(window.history.length>1){window.history.back()}else{window.location.href='../index.html#projects'}}},250)}
+document.getElementById('outClose').addEventListener('click',closeWindow);
 show();
 </script>
 </body>
