@@ -115,6 +115,7 @@
     .chip { font-family: var(--font-mono); font-size: .74rem; padding: .35rem .9rem; border: 1px solid rgba(255,217,122,.35); border-radius: 999px; color: #f2e8cf; background: rgba(240,180,41,.07); transition: border-color .25s, box-shadow .25s, transform .25s; }
     .chip:hover { border-color: var(--gold); box-shadow: 0 0 12px rgba(240,180,41,.35); transform: translateY(-2px); }
     .cta-row { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+    .cta-row .btn-cta { min-width: 240px; text-align: center; box-sizing: border-box; }
     .lightbox { position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; padding: 4vh 4vw; background: rgba(2,8,5,.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
     .lightbox.open { opacity: 1; visibility: visible; }
     .lb-frame { position: relative; max-width: min(1000px, 92vw); max-height: 88vh; display: flex; flex-direction: column; gap: .8rem; }
@@ -149,6 +150,7 @@
         .panel { padding: 1.4rem; }
         .site-footer .footer-ico, .site-footer .footer-ico svg { width: 38px; height: 38px; }
         .site-footer .footer-icons { gap: 1.1rem; }
+        .cta-row .btn-cta { min-width: 0; width: 100%; }
     }
     @media (prefers-reduced-motion: reduce) {
         .vp-sky, .vp-aurora, .vp-glow, .vp-flash, .vp-photo, .vp-bolt, .vp-meteors span, .vp-eruption, .vp-eruption::before, .vp-embers span { animation: none !important; }
@@ -362,8 +364,7 @@
             </section>
 
             <section class="cta-row reveal">
-                <a class="btn-cta" href="projects.html">Смотреть проекты</a>
-                <a class="btn-ghost" href="contact.html">Связаться</a>
+                <a class="btn-cta" href="contact.html">Связаться</a>
             </section>
         </div>
     </div>
