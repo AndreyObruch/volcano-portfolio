@@ -234,6 +234,15 @@ function initTop() {
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 }
+/* project-modal contact links -> open order form instead of navigating away */
+document.addEventListener('click', function (e) {
+    const a = e.target && e.target.closest ? e.target.closest('#modal a[href="contact.html"]') : null;
+    if (!a) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const navBtn = document.querySelector('.ord-nav-btn');
+    if (navBtn) navBtn.click();
+});
 
 initOrder();
 initTop();
