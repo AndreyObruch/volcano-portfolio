@@ -86,13 +86,12 @@ document.addEventListener('click', (e) => {
     if (stub) {
         e.preventDefault();
         e.stopPropagation();
-        showToast(stub.dataset.toast || 'Ссылка появится позже.');
+        showToast(stub.dataset.toast || '\u0421\u0441\u044b\u043b\u043a\u0430 \u043f\u043e\u044f\u0432\u0438\u0442\u0441\u044f \u043f\u043e\u0437\u0436\u0435.');
     }
 });
 /* ===== order feature (all pages that load scripts.js) ===== */
 const YANDEX_ORDER_FORM = 'https://forms.yandex.ru/u/6b229ce71f1eb5556376976c?iframe=1';
 const YANDEX_EMBED_JS = 'https://forms.yandex.ru/_static/embed.js';
-const FOOTER_H = 64;
 function loadEmbed() {
     if (document.getElementById('yaFormEmbed')) return;
     const s = document.createElement('script');
@@ -125,7 +124,11 @@ function initOrder() {
         + '.ord-body::-webkit-scrollbar-track{background:rgba(255,255,255,.05);}'
         + '.ord-body::-webkit-scrollbar-thumb{background:linear-gradient(#f0b429,#8a6a1f);border-radius:8px;border:2px solid rgba(0,0,0,.4);}'
         + '.ord-frame{display:block;width:100%;border:0;background:#0E1411;}'
-        + '@media (max-width:720px){.ord-head{padding-left:1.2rem;padding-right:1.2rem;}.btn-cta.ord-hero-btn{margin-left:0;margin-top:.7rem;}}';
+        + '@media (max-width:720px){.ord-head{padding-left:1.2rem;padding-right:1.2rem;}.btn-cta.ord-hero-btn{margin-left:0;margin-top:.7rem;}'
+        + '.header{padding:0 4%;}.logo img{height:28px;}'
+        + '.nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;justify-content:flex-start;gap:.4rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;}'
+        + '.nav::-webkit-scrollbar{display:none;}'
+        + '.nav a,.nav .ord-nav-btn{flex:0 0 auto;padding:.3rem .8rem;font-size:.8rem;white-space:nowrap;}}';
     document.head.appendChild(st);
 
     const ov = document.createElement('div');
@@ -133,11 +136,11 @@ function initOrder() {
     ov.id = 'ordOverlay';
     ov.setAttribute('role', 'dialog');
     ov.setAttribute('aria-modal', 'true');
-    ov.setAttribute('aria-label', 'Сделать заказ');
+    ov.setAttribute('aria-label', '\u0421\u0434\u0435\u043b\u0430\u0442\u044c \u0437\u0430\u043a\u0430\u0437');
     ov.innerHTML = ''
         + '<div class="ord-box">'
-        + '<button class="ord-close" id="ordClose" type="button" aria-label="Закрыть">&#215;</button>'
-        + '<div class="ord-head"><span class="ord-kicker">Volcano Portfolio &#183; заказ</span><h2>Сделать заказ</h2></div>'
+        + '<button class="ord-close" id="ordClose" type="button" aria-label="\u0417\u0430\u043a\u0440\u044b\u0442\u044c">&#215;</button>'
+        + '<div class="ord-head"><span class="ord-kicker">Volcano Portfolio &#183; \u0437\u0430\u043a\u0430\u0437</span><h2>\u0421\u0434\u0435\u043b\u0430\u0442\u044c \u0437\u0430\u043a\u0430\u0437</h2></div>'
         + '<div class="ord-body" id="ordBody"></div>'
         + '</div>';
     document.body.appendChild(ov);
@@ -152,14 +155,15 @@ function initOrder() {
         io = new MutationObserver(() => {
             const h = parseFloat(iframe.style.height) || 0;
             if (h <= 0 || h === lastH) return;
-            lastH = h - FOOTER_H > 120 ? h - FOOTER_H : 120;
+            const fh = window.innerWidth <= 720 ? 104 : 64;
+            lastH = h - fh > 120 ? h - fh : 120;
             iframe.style.height = lastH + 'px';
         });
         io.observe(iframe, { attributes: true, attributeFilter: ['style'] });
     }
 
     function renderFrame() {
-        body.innerHTML = '<iframe class="ord-frame" id="ordFrame" src="' + YANDEX_ORDER_FORM + '" title="Яндекс-форма заказа" allowtransparency="true"></iframe>';
+        body.innerHTML = '<iframe class="ord-frame" id="ordFrame" src="' + YANDEX_ORDER_FORM + '" title="\u042f\u043d\u0434\u0435\u043a\u0441-\u0444\u043e\u0440\u043c\u0430 \u0437\u0430\u043a\u0430\u0437\u0430" allowtransparency="true"></iframe>';
         const iframe = body.querySelector('#ordFrame');
         trimFooter(iframe);
         loadEmbed();
@@ -188,7 +192,7 @@ function initOrder() {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'ord-nav-btn';
-        b.textContent = 'Сделать заказ';
+        b.textContent = '\u0421\u0434\u0435\u043b\u0430\u0442\u044c \u0437\u0430\u043a\u0430\u0437';
         b.addEventListener('click', open);
         nav.appendChild(b);
     }
@@ -197,7 +201,7 @@ function initOrder() {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'btn-cta ord-hero-btn';
-        b.textContent = 'Сделать заказ';
+        b.textContent = '\u0421\u0434\u0435\u043b\u0430\u0442\u044c \u0437\u0430\u043a\u0430\u0437';
         b.addEventListener('click', open);
         hero.appendChild(b);
     }
@@ -207,7 +211,7 @@ function initOrder() {
         b.type = 'button';
         b.className = 'btn-cta ord-hero-btn';
         b.style.marginLeft = '0';
-        b.textContent = 'Сделать заказ';
+        b.textContent = '\u0421\u0434\u0435\u043b\u0430\u0442\u044c \u0437\u0430\u043a\u0430\u0437';
         b.addEventListener('click', open);
         cta.appendChild(b);
     }
