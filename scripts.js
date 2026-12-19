@@ -45,7 +45,7 @@ function simpleContent(card) {
         a.href = card.dataset.url;
         a.target = '_blank';
         a.rel = 'noopener';
-        a.textContent = 'Открыть проект';
+        a.textContent = '\u041e\u0442\u043a\u0440\u044b\u0442\u044c \u043f\u0440\u043e\u0435\u043a\u0442';
         wrap.append(a);
     }
     return wrap;
@@ -108,7 +108,7 @@ function initOrder() {
         + '#toast{z-index:500;}'
         + '.ord-nav-btn{display:inline-block;padding:.4rem 1.3rem;border:1px solid var(--gold);border-radius:999px;background:linear-gradient(180deg,rgba(240,180,41,.28),rgba(240,180,41,.14));color:#ffe9a8;font-size:.92rem;font-family:var(--font-body);cursor:pointer;box-shadow:0 0 14px rgba(240,180,41,.4),inset 0 0 8px rgba(255,233,168,.2);transition:background .3s,box-shadow .3s,transform .2s;}'
         + '.ord-nav-btn:hover{background:linear-gradient(180deg,rgba(240,180,41,.42),rgba(240,180,41,.2));color:#fff;box-shadow:0 0 20px rgba(255,217,122,.6);transform:translateY(-1px);}'
-        + '.btn-cta.ord-hero-btn{margin-left:.9rem;border-color:var(--gold);background:linear-gradient(180deg,rgba(240,180,41,.28),rgba(240,180,41,.14));color:#ffe9a8;box-shadow:0 0 14px rgba(240,180,41,.4),inset 0 0 8px rgba(255,233,168,.2);}'
+        + '.btn-cta.ord-hero-btn{border-color:var(--gold);background:linear-gradient(180deg,rgba(240,180,41,.28),rgba(240,180,41,.14));color:#ffe9a8;box-shadow:0 0 14px rgba(240,180,41,.4),inset 0 0 8px rgba(255,233,168,.2);}'
         + '.btn-cta.ord-hero-btn:hover{background:linear-gradient(180deg,rgba(240,180,41,.42),rgba(240,180,41,.2));color:#fff;box-shadow:0 0 20px rgba(255,217,122,.6);transform:translateY(-1px);}'
         + '.ord-overlay{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:4vh 4vw;background:rgba(2,8,5,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;}'
         + '.ord-overlay.open{opacity:1;visibility:visible;}'
@@ -124,11 +124,15 @@ function initOrder() {
         + '.ord-body::-webkit-scrollbar-track{background:rgba(255,255,255,.05);}'
         + '.ord-body::-webkit-scrollbar-thumb{background:linear-gradient(#f0b429,#8a6a1f);border-radius:8px;border:2px solid rgba(0,0,0,.4);}'
         + '.ord-frame{display:block;width:100%;border:0;background:#0E1411;}'
-        + '@media (max-width:720px){.ord-head{padding-left:1.2rem;padding-right:1.2rem;}.btn-cta.ord-hero-btn{margin-left:0;margin-top:.7rem;}'
+        + '.ord-top{position:fixed;right:18px;bottom:22px;z-index:350;width:46px;height:46px;display:flex;align-items:center;justify-content:center;border:1px solid var(--gold);border-radius:999px;background:rgba(6,26,18,.86);color:#ffe9a8;font-size:1.2rem;line-height:1;cursor:pointer;box-shadow:0 0 14px rgba(240,180,41,.4),inset 0 0 8px rgba(255,233,168,.18);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s,visibility .3s,transform .3s,background .3s,box-shadow .3s;pointer-events:none;}'
+        + '.ord-top.show{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto;}'
+        + '.ord-top:hover{background:rgba(240,180,41,.28);color:#fff;box-shadow:0 0 20px rgba(255,217,122,.6);}'
+        + '@media (max-width:720px){.ord-head{padding-left:1.2rem;padding-right:1.2rem;}.btn-cta.ord-hero-btn{margin-top:.7rem;}'
         + '.header{padding:0 4%;}.logo img{height:28px;}'
         + '.nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;justify-content:flex-start;gap:.4rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;}'
         + '.nav::-webkit-scrollbar{display:none;}'
-        + '.nav a,.nav .ord-nav-btn{flex:0 0 auto;padding:.3rem .8rem;font-size:.8rem;white-space:nowrap;}}';
+        + '.nav a,.nav .ord-nav-btn{flex:0 0 auto;padding:.3rem .8rem;font-size:.8rem;white-space:nowrap;}'
+        + '.ord-top{right:14px;bottom:16px;width:42px;height:42px;}}';
     document.head.appendChild(st);
 
     const ov = document.createElement('div');
@@ -216,6 +220,21 @@ function initOrder() {
         cta.appendChild(b);
     }
 }
+function initTop() {
+    if (document.getElementById('ordTop')) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'ordTop';
+    b.className = 'ord-top';
+    b.setAttribute('aria-label', '\u041d\u0430\u0432\u0435\u0440\u0445');
+    b.innerHTML = '&#8593;';
+    b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    document.body.appendChild(b);
+    const onScroll = () => b.classList.toggle('show', window.scrollY > 400);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+}
 
 initOrder();
+initTop();
 })();
